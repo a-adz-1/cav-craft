@@ -57,15 +57,4 @@ Wikimedia Commons: `docs/street_survey.csv` (159 streets surveyed; the rest foll
 street). About 30 landmarks (churches, pubs, the library, the lock, the water tower...) are built individually
 from their photos in `tools/landmarks.py`. Photos are reference only and are not in the repo or the world.
 
-## Rebuild
-    uv venv .venv && uv pip install --python .venv/bin/python numpy tifffile imagecodecs pyproj shapely pillow osmium scipy
-    # data: Geofabrik berkshire + oxfordshire .osm.pbf in .downloads/osm, EA LiDAR tiles (splitwater/.downloads/ea)
-    PROJ_NETWORK=ON .venv/bin/python tools/osm_extract.py .downloads/osm/*.osm.pbf build/osm.json
-    .venv/bin/python tools/lidar_mosaic.py ~/Projects/splitwater/.downloads/ea build/lidar.npz
-    .venv/bin/python tools/layers.py build/osm.json build/lidar.npz build/layers.npz
-    .venv/bin/python tools/build_world.py world/Cavcraft        # ~15 s
-    .venv/bin/python tools/test_anvil.py                        # format self-check
-    .venv/bin/python tools/render_world.py world/Cavcraft out.png 0.25   # top-down check from the saved files
-    .venv/bin/python tools/mc_view.py world/Cavcraft shot.png x y z yaw pitch   # screenshot in real Minecraft
-
 See BRIEF.md for the goals and PROGRESS.md for what was done and decided. Credits: CREDITS.md.
