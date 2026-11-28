@@ -5,7 +5,7 @@ All of Caversham (Heights, Emmer Green, Caversham Park Village, Lower Caversham)
 islands, Caversham Lakes with the beach, and a working Caversham Lock. Not Reading: the world stops just past the
 south bank. Y in the world = metres above sea level (Ordnance Datum).
 
-## Download and play (free)
+## Download and play
 1. Download **Cavcraft.zip** from the [latest release](https://github.com/a-adz-1/cav-craft/releases/latest).
 2. Unzip it. You get a folder called `Cavcraft`.
 3. Put that folder in your Minecraft Java `saves` folder:
