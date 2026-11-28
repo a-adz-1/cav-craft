@@ -44,6 +44,8 @@ Places worth a visit (`/tp x y z`):
 | Caversham Weir footbridge | `/tp 3993 40 4112` |
 | War memorial, Christchurch Meadows | `/tp 3262 44 3672` |
 | Environment Agency and Thames Water | `/tp 3812 50 4292` |
+| Albert Road Park | `/tp 2470 72 2370` |
+| Mapledurham Playing Fields | `/tp 1900 71 2580` |
 
 ![The whole world from above](docs/preview-world.png)
 
