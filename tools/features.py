@@ -1,6 +1,7 @@
 """Extra things stamped into the world on top of terrain and buildings: spawn, trees, bridges,
 the beach, the lock, swans. build_world calls setup() once, then each stamp per chunk."""
 import json
+import os
 
 import numpy as np
 
@@ -1910,27 +1911,46 @@ def winter_wonderland(G, P):
     # the giant wheel: 32 m across, in an x-y plane, A-frame legs, coloured gondolas, lights on the rim
     wx, wz = place(36, 10, 3, at(0.32))
     hx, hz, hy, R = wx + 18, wz + 5, g0 + 22, 16
-    for t in np.linspace(0, 2 * np.pi, 400, endpoint=False):
-        put(round(hx + R * np.cos(t)), round(hy + R * np.sin(t)), hz, "white_concrete")
-    for k in range(16):                                           # spokes
-        t = 2 * np.pi * k / 16
-        for r in np.arange(1, R, 0.5):
-            put(round(hx + r * np.cos(t)), round(hy + r * np.sin(t)), hz, "iron_bars", north="true", south="true",
-                east="false", west="false")
     colours = ["red", "blue", "yellow", "lime", "orange", "magenta", "light_blue", "white"]
-    for t in np.linspace(0, 2 * np.pi, 400, endpoint=False):    # coloured light ring just inside the rim
-        put(round(hx + (R - 1) * np.cos(t)), round(hy + (R - 1) * np.sin(t)), hz,
-            ["lime", "light_blue", "cyan", "light_blue"][int(t * 4) % 4] + "_stained_glass")
-    for k in range(32):                                           # lamps round the rim
-        t = 2 * np.pi * k / 32 + 0.05
-        put(round(hx + R * np.cos(t)), round(hy + R * np.sin(t)), hz, "sea_lantern")
-    for k in range(20):                                           # white gondolas hang just below the rim
-        t = 2 * np.pi * k / 20
-        gx, gy = round(hx + (R + 1) * np.cos(t)), round(hy + (R + 1) * np.sin(t)) - 2
-        for dz in (-1, 0, 1):
-            put(gx, gy, hz + dz, "white_concrete")
-            put(gx, gy + 1, hz + dz, "glass_pane", north="false", south="false", east="true", west="true")
-            put(gx, gy + 2, hz + dz, "smooth_quartz_slab", type="bottom")
+    if os.environ.get("WHEEL_BLOCKS"):      # the wheel built of blocks, which can't turn (for a Bedrock conversion)
+        for t in np.linspace(0, 2 * np.pi, 400, endpoint=False):
+            put(round(hx + R * np.cos(t)), round(hy + R * np.sin(t)), hz, "white_concrete")
+        for k in range(16):                                           # spokes
+            t = 2 * np.pi * k / 16
+            for r in np.arange(1, R, 0.5):
+                put(round(hx + r * np.cos(t)), round(hy + r * np.sin(t)), hz, "iron_bars", north="true", south="true",
+                    east="false", west="false")
+        for t in np.linspace(0, 2 * np.pi, 400, endpoint=False):    # coloured light ring just inside the rim
+            put(round(hx + (R - 1) * np.cos(t)), round(hy + (R - 1) * np.sin(t)), hz,
+                ["lime", "light_blue", "cyan", "light_blue"][int(t * 4) % 4] + "_stained_glass")
+        for k in range(32):                                           # lamps round the rim
+            t = 2 * np.pi * k / 32 + 0.05
+            put(round(hx + R * np.cos(t)), round(hy + R * np.sin(t)), hz, "sea_lantern")
+        for k in range(20):                                           # white gondolas hang just below the rim
+            t = 2 * np.pi * k / 20
+            gx, gy = round(hx + (R + 1) * np.cos(t)), round(hy + (R + 1) * np.sin(t)) - 2
+            for dz in (-1, 0, 1):
+                put(gx, gy, hz + dz, "white_concrete")
+                put(gx, gy + 1, hz + dz, "glass_pane", north="false", south="false", east="true", west="true")
+                put(gx, gy + 2, hz + dz, "smooth_quartz_slab", type="bottom")
+    else:
+        # the wheel as display entities that a datapack turns (tools/wheel.py), with a platform to board from
+        # and the lever that starts it
+        import lock
+        import wheel
+        for e in wheel.entities((hx + 0.5, hy + 0.5, hz + 0.5)):
+            lock.add_entity(G, dict(e, UUID=lock.uuid_ints()))
+        for x in range(hx - 3, hx + 4):
+            for z in (hz + 4, hz + 5):
+                put(x, g0 + 1, z, "smooth_quartz")
+                put(x, g0 + 2, z, "smooth_quartz")
+        for side, facing in ((-1, "east"), (1, "west")):
+            for z in (hz + 4, hz + 5):
+                put(hx + side * 4, g0 + 1, z, "smooth_quartz")
+                put(hx + side * 4, g0 + 2, z, "smooth_quartz_stairs", facing=facing, half="bottom", shape="straight")
+                put(hx + side * 5, g0 + 1, z, "smooth_quartz_stairs", facing=facing, half="bottom", shape="straight")
+        put(hx + 3, g0 + 3, hz + 5, "lever", face="floor", facing="north", powered="false")
+        G["wheel_lever"] = (3, g0 + 3 - hy, 5)          # from the hub block, for the datapack
     for dz in (-4, 4):                                            # A-frame legs to the hub, red and white
         for side in (-1, 1):
             for r in np.arange(0, 1, 0.02):

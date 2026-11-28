@@ -212,6 +212,9 @@ def main():
         n = sum(pool.map(build_region, jobs))
     sx, sy, sz = G["spawn"]
     anvil.write_level_dat(os.path.join(out, "level.dat"), "Cavcraft", (sx, sy, sz), (wid / 2, hgt / 2), max(wid, hgt) + 64)
+    if "wheel_lever" in G:
+        import wheel
+        wheel.write_pack(out, G["wheel_lever"])
     with open(os.path.join(out, "CREDITS.txt"), "w") as f:
         f.write(open("CREDITS.md").read())
     print(f"{n} chunks in {time.time() - t0:.0f}s -> {out}")
