@@ -1182,8 +1182,9 @@ def front_boundaries(G, P, bid, surface, buildings, styles, streets):
         n += 1
     # gate piers: the wall cell either side of a gap is a brick post with a stone cap
     for (x, y, z) in walls_at:
-        if any((nx * 7 + nz * 13) % 11 == 0 and (nx, y, nz) not in walls_at
-               for nx, nz in ((x + 1, z), (x - 1, z), (x, z + 1), (x, z - 1))):
+        if any(((x + dx) * 7 + (z + dz) * 13) % 11 == 0 and (x + dx, y, z + dz) not in walls_at
+               and (x - dx, y, z - dz) in walls_at             # the gap is in line with the wall, not beside it
+               for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1))):
             blocks[(x, y, z)] = P("bricks")
             blocks.setdefault((x, y + 1, z), P("smooth_stone_slab", type="bottom"))
     for k, v in list(connect(walls_at, "brick_wall", P).items()) + \

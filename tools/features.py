@@ -514,11 +514,27 @@ def streets(G, P):
     clear = [np.array(xz(*q)) for q, r in through.items() if r >= 3]          # main-road junctions
     clear += [np.array(xz(*nd["pt"])) for nd in osm["nodes"]
               if nd["tags"].get("highway") in ("crossing", "mini_roundabout", "traffic_signals")]
+    from scipy import ndimage
     from scipy.spatial import cKDTree
     clear_tree = cKDTree(np.array(clear))
+    central = [0, 0]                          # line cells within half a block of mid-road, and all measured
 
     def inside(x, z):
         return 0 <= x < Ww and 0 <= z < Hh and G["mask"][z, x]
+
+    def off_centre(p, normal):
+        """How far the middle of the road is from p, along the normal (nan beside a junction or car park)."""
+        r = []
+        for sgn in (1, -1):
+            j = 0
+            while j < 15:
+                q = p + normal * sgn * (j + 1)
+                qx, qz = int(round(q[0])), int(round(q[1]))
+                if not inside(qx, qz) or G["surface"][qz, qx] not in road_cls:
+                    break
+                j += 1
+            r.append(j)
+        return np.nan if max(r) >= 15 else (r[0] - r[1]) / 2
 
     for hw, t, raw, pts in ways:
         seg = np.diff(pts, axis=0)
@@ -526,6 +542,7 @@ def streets(G, P):
         total = float(L.sum())
         marked = (hw in MARKED or t.get("name") in lined) and t.get("junction") not in ("roundabout", "circular")
         walked = 0.0
+        cand = []
         for a, sg, ln_ in zip(pts[:-1], seg, L):
             if ln_ == 0:
                 continue
@@ -536,9 +553,9 @@ def streets(G, P):
                 x, z = int(round(p_[0])), int(round(p_[1]))
                 s_ = walked + k
                 if inside(x, z):
-                    if (marked and (s_ % 6) < 3 and 7 < s_ < total - 7 and G["surface"][z, x] in road_cls
+                    if (marked and 7 < s_ < total - 7 and G["surface"][z, x] in road_cls
                             and clear_tree.query(p_)[0] > 7):
-                        line_cells[z, x] = True
+                        cand.append((s_, p_, normal, off_centre(p_, normal)))
                     if hw in LIT and s_ % 25 < 1:
                         side = 1 if int(s_ // 25) % 2 else -1          # alternate sides, like real streets
                         q = p_ + normal * side * (LIT[hw] / 2 + 1)
@@ -551,6 +568,25 @@ def streets(G, P):
                             blocks[(lx, g + 4, lz)] = lamp
                             lamps += 1
             walked += ln_
+        # the line goes down the middle of the road as built, which is often a block or two off the mapped
+        # centre (parking bays, a widened side); the shift is smoothed along the road so the line doesn't wobble
+        if cand:
+            raw_off = np.array([c[3] for c in cand])
+            fill = np.nanmedian(raw_off) if np.isfinite(raw_off).any() else 0.0
+            sm = ndimage.median_filter(np.where(np.isfinite(raw_off), raw_off, fill), size=15, mode="nearest")
+            dash = {}                                      # one shift per dash, so a dash is never split in two
+            for (s_, *_), o in zip(cand, sm):
+                dash.setdefault(int(s_ // 6), o)
+            for s_, p_, normal, _ in cand:
+                if (s_ % 6) < 3:
+                    q = p_ + normal * np.floor(dash[int(s_ // 6)])
+                    x, z = int(round(q[0])), int(round(q[1]))
+                    if inside(x, z) and G["surface"][z, x] in road_cls:
+                        line_cells[z, x] = True
+                        left = off_centre(np.array([x, z], float), normal)
+                        if np.isfinite(left):
+                            central[0] += abs(left) <= 0.5
+                            central[1] += 1
         # give way where this road ends on a road at least as big that runs on through
         if raw[0] == raw[-1] or total < 12:
             continue
@@ -586,7 +622,8 @@ def streets(G, P):
         m = G["road_line"][z0:z0 + 16, x0:x0 + 16]
         if m.shape == (16, 16) and m.any():
             b[:] = np.where(m[None] & (Y == g), white, b)
-    print("street lamps:", lamps, "centre-line cells:", int(line_cells.sum()), "give-way lines:", give)
+    print("street lamps:", lamps, "centre-line cells:", int(line_cells.sum()), "give-way lines:", give,
+          "lines mid-road: %d of %d" % tuple(central))
     return [stamp, block_stamp(blocks)]
 
 
