@@ -17200,150 +17200,75 @@
  },
  "Putting Green": {
   "walls": [
+   "orange_brick",
+   "orange_brick",
    "red_brick",
    "red_brick",
-   "red_brick",
-   "red_brick",
-   "red_brick",
-   "red_brick",
-   "red_brick",
-   "red_brick",
-   "red_brick",
-   "red_brick",
-   "white_render",
-   "orange_brick"
+   "cream_render"
   ],
   "roof": [
-   "dark_tile",
-   "dark_tile",
-   "dark_tile",
-   "dark_tile",
-   "dark_tile",
-   "dark_tile",
    "brown_tile",
-   "brown_tile",
-   "brown_tile",
-   "brown_tile",
-   "brown_tile",
-   "red_tile"
+   "grey_tile",
+   "dark_tile",
+   "slate"
   ],
-  "tudor": 0,
-  "note": "Mostly detached red-brick bungalows and chalet bungalows with gabled or hipped tile roofs behind low red-brick walls and hedges, with a few modern red-brick detached houses near the Gorselands end; corner plots show long fenced gardens.",
-  "family": "postwar_council",
-  "source": "street view",
-  "upper": [
-   "white_render"
-  ],
-  "upper_p": 0.15,
-  "front": "wall"
+  "tudor": 0.0,
+  "note": "1980s onward closes and flats",
+  "family": "modern"
  },
  "The Fairway": {
   "walls": [
+   "orange_brick",
+   "orange_brick",
    "red_brick",
    "red_brick",
-   "red_brick",
-   "red_brick",
-   "red_brick",
-   "red_brick",
-   "red_brick",
-   "white_render",
-   "white_render",
-   "white_render",
-   "white_render",
-   "white_render"
+   "cream_render"
   ],
   "roof": [
-   "dark_tile",
-   "dark_tile",
-   "dark_tile",
-   "dark_tile",
-   "dark_tile",
-   "dark_tile",
-   "dark_tile",
-   "slate",
-   "slate",
+   "brown_tile",
    "grey_tile",
-   "grey_tile"
+   "dark_tile",
+   "slate"
   ],
-  "tudor": 0,
-  "note": "Views snapped to a Lyefield Court panorama: a 1980s red-brick sheltered/flat block with dark tiled roofs and tall chimneys, and a white-rendered gabled older house, among big trees and hedges.",
-  "family": "interwar_detached",
-  "source": "street view",
-  "upper": [
-   "white_render"
-  ],
-  "upper_p": 0.3,
-  "front": "hedge"
+  "tudor": 0.0,
+  "note": "1980s onward closes and flats",
+  "family": "modern"
  },
  "Michael King Way": {
   "walls": [
+   "orange_brick",
+   "orange_brick",
    "red_brick",
    "red_brick",
-   "red_brick",
-   "red_brick",
-   "red_brick",
-   "red_brick",
-   "red_brick",
-   "red_brick",
-   "red_brick",
-   "red_brick",
-   "red_brick",
-   "red_brick"
+   "cream_render"
   ],
   "roof": [
    "brown_tile",
-   "brown_tile",
-   "brown_tile",
-   "brown_tile",
-   "brown_tile",
-   "brown_tile",
-   "brown_tile",
+   "grey_tile",
    "dark_tile",
-   "dark_tile",
-   "dark_tile",
-   "dark_tile",
-   "dark_tile"
+   "slate"
   ],
-  "tudor": 0,
-  "note": "Seen only from the entrance: 1990s red-brick detached houses with gables behind thick hedges and big trees.",
-  "family": "modern",
-  "source": "street view",
-  "front": "hedge"
+  "tudor": 0.0,
+  "note": "1980s onward closes and flats",
+  "family": "modern"
  },
  "James Braid Drive": {
   "walls": [
+   "orange_brick",
+   "orange_brick",
    "red_brick",
    "red_brick",
-   "red_brick",
-   "red_brick",
-   "red_brick",
-   "red_brick",
-   "red_brick",
-   "red_brick",
-   "red_brick",
-   "red_brick",
-   "red_brick",
-   "red_brick"
+   "cream_render"
   ],
   "roof": [
    "brown_tile",
-   "brown_tile",
-   "brown_tile",
-   "brown_tile",
-   "brown_tile",
-   "brown_tile",
-   "brown_tile",
+   "grey_tile",
    "dark_tile",
-   "dark_tile",
-   "dark_tile",
-   "dark_tile",
-   "dark_tile"
+   "slate"
   ],
-  "tudor": 0,
-  "note": "Seen only from the entrance: 1990s red-brick detached houses with gables behind thick hedges and big trees.",
-  "family": "modern",
-  "source": "street view",
-  "front": "hedge"
+  "tudor": 0.0,
+  "note": "1980s onward closes and flats",
+  "family": "modern"
  },
  "Fox Crescent": {
   "walls": [
@@ -17382,41 +17307,21 @@
  },
  "Jono View": {
   "walls": [
+   "orange_brick",
+   "orange_brick",
    "red_brick",
    "red_brick",
-   "red_brick",
-   "red_brick",
-   "red_brick",
-   "red_brick",
-   "red_brick",
-   "white_render",
-   "white_render",
-   "white_render",
-   "white_render",
-   "white_render"
+   "cream_render"
   ],
   "roof": [
-   "dark_tile",
-   "dark_tile",
-   "dark_tile",
-   "dark_tile",
-   "dark_tile",
-   "dark_tile",
-   "dark_tile",
-   "slate",
-   "slate",
+   "brown_tile",
    "grey_tile",
-   "grey_tile"
+   "dark_tile",
+   "slate"
   ],
-  "tudor": 0,
-  "note": "Views snapped to a Lyefield Court panorama: a 1980s red-brick sheltered/flat block with dark tiled roofs and tall chimneys, and a white-rendered gabled older house, among big trees and hedges.",
-  "family": "interwar_detached",
-  "source": "street view",
-  "upper": [
-   "white_render"
-  ],
-  "upper_p": 0.3,
-  "front": "hedge"
+  "tudor": 0.0,
+  "note": "1980s onward closes and flats",
+  "family": "modern"
  },
  "Eagle Way": {
   "walls": [
@@ -17459,41 +17364,20 @@
  },
  "Saunders Drive": {
   "walls": [
+   "orange_brick",
+   "orange_brick",
    "red_brick",
    "red_brick",
-   "red_brick",
-   "red_brick",
-   "red_brick",
-   "red_brick",
-   "red_brick",
-   "red_brick",
-   "red_brick",
-   "red_brick",
-   "white_render",
-   "orange_brick"
+   "cream_render"
   ],
   "roof": [
-   "dark_tile",
-   "dark_tile",
-   "dark_tile",
-   "dark_tile",
-   "dark_tile",
-   "dark_tile",
    "brown_tile",
-   "brown_tile",
-   "brown_tile",
-   "brown_tile",
-   "brown_tile",
-   "red_tile"
+   "grey_tile",
+   "dark_tile",
+   "slate"
   ],
-  "tudor": 0,
-  "note": "Mostly detached red-brick bungalows and chalet bungalows with gabled or hipped tile roofs behind low red-brick walls and hedges, with a few modern red-brick detached houses near the Gorselands end; corner plots show long fenced gardens.",
-  "family": "postwar_council",
-  "source": "street view",
-  "upper": [
-   "white_render"
-  ],
-  "upper_p": 0.15,
-  "front": "wall"
+  "tudor": 0.0,
+  "note": "1980s onward closes and flats",
+  "family": "modern"
  }
 }
