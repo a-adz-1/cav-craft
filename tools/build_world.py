@@ -212,6 +212,7 @@ def main():
         n = sum(pool.map(build_region, jobs))
     sx, sy, sz = G["spawn"]
     anvil.write_level_dat(os.path.join(out, "level.dat"), "Cavcraft", (sx, sy, sz), (wid / 2, hgt / 2), max(wid, hgt) + 64)
+    json.dump(G.get("shop_audit", []), open("build/shops.json", "w"))   # for tools/shop_check.py
     if "wheel_lever" in G:
         import wheel
         wheel.write_pack(out, G["wheel_lever"])

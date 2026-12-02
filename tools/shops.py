@@ -102,6 +102,12 @@ T = {
     "health": ("service", ["smooth_quartz_slab"], ["spyglass", "glass_bottle", "paper", "milk_bucket", "bone"], [],
                ["cauldron"]),
 }
+T["pizzeria"] = ("tables", ["bricks", "dark_oak_slab"], ["pumpkin_pie", "pumpkin_pie", "bread", "potion",
+                                                        "mushroom_stew", "beetroot_soup", "cooked_beef",
+                                                        "honey_bottle", "wheat"], ["cake", "lantern", "candle"],
+                 ["smoker", "smoker", "barrel"])
+T["books"] = ("retail", ["bookshelf"], ["book", "writable_book", "enchanted_book", "book", "map", "paper"],
+              [], ["lectern", "chiseled_bookshelf", "cartography_table"])
 T["general"] = T["gift"]
 CATS = {"supermarket": "food", "convenience": "food", "kiosk": "food", "greengrocer": "food", "deli": "food",
         "frozen_food": "frozen", "bakery": "bakery", "butcher": "butcher", "alcohol": "alcohol",
@@ -111,7 +117,7 @@ CATS = {"supermarket": "food", "convenience": "food", "kiosk": "food", "greengro
         "laundry": "laundry", "gift": "gift", "jewelry": "jewelry", "music": "music", "hifi": "electronics",
         "computer": "electronics", "bicycle": "sports", "sports": "sports", "car_repair": "garage", "car": "garage",
         "boat": "boat", "carpet": "carpet", "furniture": "home", "houseware": "home", "kitchen": "home",
-        "fireplace": "fireplace", "art": "art", "frame": "art", "vacant": "vacant",
+        "fireplace": "fireplace", "art": "art", "books": "books", "frame": "art", "vacant": "vacant",
         "cafe": "cafe", "restaurant": "restaurant", "fast_food": "fast_food", "pub": "pub", "bar": "pub",
         "hairdresser": "salon", "beauty": "salon", "massage": "salon", "tattoo": "tattoo",
         "post_office": "post", "bank": "bank", "bookmaker": "bookmaker", "funeral_directors": "funeral",
@@ -123,6 +129,43 @@ BRANDS = [("tesco", "white_concrete"), ("waitrose", "green_concrete"), ("budgens
           ("sainsbury", "orange_concrete"), ("iceland", "red_concrete"), ("post office", "red_concrete"),
           ("domino", "blue_concrete"), ("subway", "lime_concrete"), ("coral", "blue_concrete"),
           ("oxfam", "lime_concrete"), ("age uk", "purple_concrete"), ("bkry", "black_concrete")]
+
+
+WAITROSE_OPEN = [(x, z) for x in (3382, 3383) for z in (3428, 3438, 3439, 3440, 3441)] + [(3383, 3442)]
+# shop fronts that are plain wall, not glazed: (x0, z0, x1, z1, panel block or None)
+PLAIN = [(3375, 3420, 3423, 3445, "green_terracotta"), (3360, 3440, 3412, 3492, None)]
+
+
+def plain_front(x, z):
+    """None if the cell's shop window stays; else the panel block for this cell, or "" for bare wall."""
+    for bx0, bz0, bx1, bz1, panel in PLAIN:
+        if bx0 <= x <= bx1 and bz0 <= z <= bz1:
+            return panel if panel and (x + z) % 6 in (1, 2, 3) else ""
+    return None
+
+
+# shops whose real doors are known: (name, map point, {doors: where they are, plain: no shop window})
+SPECIAL = [
+    # Fourbears Books, Prospect Street (the user's photo): white fascia, dark blue-grey shopfront, a library inside
+    # It isn't on the map: placed by its number, 23, two doors up from no. 21 in the long row (an estimate).
+    ("Fourbears Books", (3534, 3321), {"front": "cyan_terracotta", "fascia": "white_concrete",
+                                       "extent": (3520, 3319, 3560, 3323)}),
+    # Papa Gee, Prospect Street (the user's photo): bright red shopfront, black fascia, pizzeria and ristorante
+    ("Papa Gee", (3476, 3369), {"cat": "pizzeria", "front": "red_concrete", "fascia": "black_concrete",
+                                "sign": "Papa Gee Pizzeria & Ristorante"}),
+    # Waitrose, Church Street (the user, and their photo of the street face): brown brick to the road with green
+    # picture panels (PLAIN below) and the main entrance at its west end by the alley; the exit is onto that
+    # narrow alley down the west side, which is the way through from the car park to the street. The map's
+    # outline is built as wings: the street-face block is its own wing with a one-block skin wing round it, so
+    # the entrance and the way through to the main floor are cut by hand ("open").
+    ("Waitrose", (3395, 3433), {"r": 3, "force_doors": [(3382, 3429, "north"), (3383, 3429, "north")],
+                                "sign_out": 2, "labels": ["Entrance"], "open": WAITROSE_OPEN, "lintel": [(3382, 3428), (3383, 3428)],
+                                "clear": [(3382, 3437)]}),
+    ("Waitrose", (3386, 3453), {"doors": [(3370, 3462, "Exit")], "plain": True, "open": WAITROSE_OPEN,
+                                "clear": [(3382, 3442)],
+                                # the whole block east of the alley, bar the funeral director's corner
+                                "claim": [(3378, 3400, 3401, 3500), (3402, 3441, 3430, 3500)]}),
+]
 
 
 def category(tags):
@@ -151,22 +194,31 @@ def base_block(P, name):
         if name == "barrel" else P(name)
 
 
-def fit(G, P, blocks, inside, edge, bidcrop, x0, z0, fl, units, d_road, h, stats, top):
+def fit(G, P, blocks, inside, edge, bidcrop, x0, z0, fl, units, d_road, h, stats, top, blocked):
     """Fit out the ground floor (fl + 1 and fl + 2 are the room) for `units`: [(x, z, tags)], world coords."""
     Hh, Ww = inside.shape
     rng = np.random.default_rng(h % (2 ** 32))
-    inner = inside & ~edge
+    inner = inside & ~edge & ~blocked                       # blocked: a passage through the building
     if inner.sum() < 6:
         return
     zz, xx = np.mgrid[0:Hh, 0:Ww]
     near = np.argmin([(xx + x0 - ux) ** 2 + (zz + z0 - uz) ** 2 for ux, uz, _ in units], axis=0)
+    for k, (ux, uz, tags) in enumerate(units):               # floor a known shop really has: (x0, z0, x1, z1)
+        for n_, (sx, sz), v in SPECIAL:
+            if n_ == tags.get("name") and abs(sx - ux) + abs(sz - uz) < v.get("r", 80) and v is next(
+                    v2 for n2, (sx2, sz2), v2 in SPECIAL if n2 == n_ and abs(sx2 - ux) + abs(sz2 - uz) < v2.get("r", 80)):
+                for bx0, bz0, bx1, bz1 in v.get("claim", []):
+                    near[(xx + x0 >= bx0) & (xx + x0 <= bx1) & (zz + z0 >= bz0) & (zz + z0 <= bz1)] = k
+                if "extent" in v:                             # one unit of a row whose other shops aren't mapped
+                    bx0, bz0, bx1, bz1 = v["extent"]
+                    near[(near == k) & ~((xx + x0 >= bx0) & (xx + x0 <= bx1) & (zz + z0 >= bz0) & (zz + z0 <= bz1))] = -1
     # partition walls where two units meet
     part = np.zeros_like(inner)
     part[:, :-1] |= inner[:, :-1] & inner[:, 1:] & (near[:, :-1] != near[:, 1:])
     part[:-1, :] |= inner[:-1, :] & inner[1:, :] & (near[:-1, :] != near[1:, :])
     for a, c in np.argwhere(part):
         blocks[(x0 + c, fl + 1, z0 + a)] = blocks[(x0 + c, fl + 2, z0 + a)] = P("white_terracotta")
-    glazed = (P("glass_pane"), P("dark_oak_planks"))
+    glazed = (P("glass"), P("dark_oak_planks"))
     air = P("air")
 
     def at(m, a, c):
@@ -181,50 +233,118 @@ def fit(G, P, blocks, inside, edge, bidcrop, x0, z0, fl, units, d_road, h, stats
         u = lab == 1 + int(np.argmax(ndimage.sum(u, lab, range(1, n + 1))))
         if u.sum() < 4:
             continue
-        cat = category(tags)
+        special = next((v for n_, (sx, sz), v in SPECIAL if n_ == tags.get("name")
+                        and abs(sx - ux) + abs(sz - uz) < v.get("r", 80)), {})
+        cat = special.get("cat") or category(tags)
         layout, bases, items, tops, floor_things = T[cat]
-        colour = brand_colour(tags)
-        # --- the doorway: a straight bit of this unit's outside wall, level ground outside, nearest the road
-        best = None
-        for a, c in np.argwhere(edge & (near == k)):
+        colour = special.get("fascia") or brand_colour(tags)
+        if special.get("front"):                                    # the shopfront's frame in its own colour
+            for a, c in np.argwhere(edge & (near == k)):
+                for y in (fl + 1, fl + 2):
+                    if blocks.get((x0 + c, y, z0 + a)) == P("dark_oak_planks"):
+                        blocks[(x0 + c, y, z0 + a)] = P(special["front"])
+            glazed = glazed + (P(special["front"]),)
+        # --- the doorways: a straight bit of this unit's outside wall with level ground outside. One on the
+        # glazed front nearest the road, or one at each place a known shop really has them (SPECIAL).
+
+        def cand(a, c, slack=0):
+            """(facing, dx, dz) if the wall cell can be a doorway. slack 1 also takes a corner of a zigzag wall
+            (streets at an angle to the grid) and a one-block step at the door."""
+            if not at(edge, a, c) or blocked[a, c]:
+                return None
             outs = [(n_, d) for n_, d in DIRS.items() if not at(inside, a + d[1], c + d[0])]
-            if len(outs) != 1:
-                continue
-            name, (dx, dz) = outs[0]
-            X, Z = x0 + c + dx, z0 + a + dz
-            if not at(u, a - dz, c - dx) or not (0 <= a + dz < Hh and 0 <= c + dx < Ww) or bidcrop[a + dz, c + dx] \
-                    or G["water"][Z, X] > -999 or not -1 <= int(G["ground"][Z, X]) - fl <= 0:
-                continue
-            front = blocks.get((x0 + c, fl + 1, z0 + a)) in glazed
-            score = (not front, round(float(d_road[a, c])), (x0 + c - ux) ** 2 + (z0 + a - uz) ** 2)
-            if best is None or score < best[0]:
-                best = (score, a, c, name, dx, dz)
-        if best is None:
+            if len(outs) != 1 and not (slack and outs):
+                return None
+            for name, (dx, dz) in outs:
+                X, Z = x0 + c + dx, z0 + a + dz
+                if at(u, a - dz, c - dx) and 0 <= a + dz < Hh and 0 <= c + dx < Ww and not bidcrop[a + dz, c + dx] \
+                        and G["water"][Z, X] == -999 and -1 - slack <= int(G["ground"][Z, X]) - fl <= slack:
+                    return name, dx, dz
+            return None
+        doors = [(z_ - z0, x_ - x0, f_) + DIRS[f_] for x_, z_, f_ in special.get("force_doors", [])]
+        for target in special.get("doors", [] if doors else [None]):
+            best = None
+            for slack in (0, 1):
+                for a, c in np.argwhere(edge):
+                    v = cand(a, c, slack)
+                    if v is None or any(abs(a - d[0]) + abs(c - d[1]) < 6 for d in doors):
+                        continue
+                    front = blocks.get((x0 + c, fl + 1, z0 + a)) in glazed
+                    score = ((x0 + c - target[0]) ** 2 + (z0 + a - target[1]) ** 2,) if target else \
+                        (slack, not front, round(float(d_road[a, c])), (x0 + c - ux) ** 2 + (z0 + a - uz) ** 2)
+                    if best is None or score < best[0]:
+                        best = (score, a, c) + v
+            if best:
+                doors.append(best[1:])
+        if not doors:
             stats["shop_no_door"] = stats.get("shop_no_door", 0) + 1
+            G.setdefault("shop_audit", []).append({"name": tags.get("name"), "cat": cat, "at": [int(ux), int(uz)],
+                                                   "doors": []})
             continue
-        _, da, dc, dname, dx, dz = best
-        for y in (fl + 1, fl + 2):
-            blocks[(x0 + dc, y, z0 + da)] = air
-            blocks[(x0 + dc + dx, y, z0 + da + dz)] = air          # nothing in the way just outside
+        if special.get("plain"):                                    # a plain wall, not a shop window
+            for a, c in np.argwhere(edge & (near == k)):
+                if blocks.get((x0 + c, fl + 1, z0 + a)) in glazed:
+                    for y in (fl + 1, fl + 2, fl + 3):
+                        blocks.pop((x0 + c, y, z0 + a), None)
+                    if special.get("panels") and (x0 + c + z0 + a) % 6 in (1, 2, 3):   # picture panels in the brick
+                        blocks[(x0 + c, fl + 1, z0 + a)] = blocks[(x0 + c, fl + 2, z0 + a)] = P(special["panels"])
+        # shop windows only on the walls with a door in them: the sides and back are plain wall
+        faces = {d[2] for d in doors}
+        for a, c in np.argwhere(edge & (near == k)):
+            if blocks.get((x0 + c, fl + 1, z0 + a)) in glazed and not any(
+                    n_ in faces for n_, d in DIRS.items() if not at(inside, a + d[1], c + d[0])):
+                for y in (fl + 1, fl + 2, fl + 3):
+                    blocks.pop((x0 + c, y, z0 + a), None)
+        door_cells, audit_doors = set(), []
+        wood = "birch_door" if u.sum() > 150 else "dark_oak_door"
+        for da, dc, dname, dx, dz in doors:
+            leaves = [(da, dc, "left")]
+            a2, c2 = da + dx, dc - dz                               # the cell to the right, seen from inside
+            if u.sum() > 150 and cand(a2, c2) == (dname, dx, dz):   # big shops: double doors
+                leaves.append((a2, c2, "right"))
+            for a, c, hinge in leaves:
+                door_cells.add((a, c))
+                for y, half in ((fl + 1, "lower"), (fl + 2, "upper")):   # real doors, left open
+                    blocks[(x0 + c, y, z0 + a)] = P(wood, facing=dname, half=half, hinge=hinge, open="true",
+                                                    powered="false")
+                    blocks[(x0 + c + dx, y, z0 + a + dz)] = air     # nothing in the way just outside
+                blocks[(x0 + c, fl + 3, z0 + a)] = P(colour or "black_concrete")
+            audit_doors.append([int(x0 + dc), int(z0 + da), int(dx), int(dz)])
+            if tags.get("name"):
+                words, lines, cur = (special.get("sign") or tags["name"]).split(), [], ""
+                for w_ in words:
+                    if cur and len(cur) + len(w_) + 1 > 15:
+                        lines.append(cur)
+                        cur = w_
+                    else:
+                        cur = (cur + " " + w_).strip()
+                label = (special.get("labels") or [t_[2] for t_ in special.get("doors", []) if len(t_) > 2])[
+                    len(audit_doors) - 1:][:1]
+                so = special.get("sign_out", 1)
+                if (da, dc) != doors[0][:2] and "force_doors" in special:
+                    continue                                        # one sign over a hand-placed pair
+                SX, SZ = int(x0 + dc + dx * so), int(z0 + da + dz * so)
+                if so > 1:
+                    G.setdefault("shop_open", {})[(SX, int(fl) + 3, SZ)] = ("dark_oak_wall_sign", dname)
+                blocks[(SX, fl + 3, SZ)] = P("dark_oak_wall_sign", facing=dname)
+                G.setdefault("sign_texts", []).append((SX, int(fl) + 3, SZ, (lines + [cur])[:3 if label else 4] + label))
+        da, dc, dname, dx, dz = doors[0]
         entry = (da - dz, dc - dx)
-        if tags.get("name"):
-            words, lines, cur = tags["name"].split(), [], ""
-            for w_ in words:
-                if cur and len(cur) + len(w_) + 1 > 15:
-                    lines.append(cur)
-                    cur = w_
-                else:
-                    cur = (cur + " " + w_).strip()
-            SX, SZ = int(x0 + dc + dx), int(z0 + da + dz)
-            blocks[(SX, fl + 3, SZ)] = P("dark_oak_wall_sign", facing=dname)
-            G.setdefault("sign_texts", []).append((SX, int(fl) + 3, SZ, (lines + [cur])[:4]))
         if colour:                                                  # the brand's colour on this unit's fascia
             for a, c in np.argwhere(edge & (near == k)):
-                if blocks.get((x0 + c, fl + 1, z0 + a)) in glazed or (a, c) == (da, dc):
+                if blocks.get((x0 + c, fl + 1, z0 + a)) in glazed or (a, c) in door_cells:
                     blocks[(x0 + c, fl + 3, z0 + a)] = P(colour)
         # --- the room: clear it, then stands, counter, tables
         dist = np.hypot(zz - entry[0], xx - entry[1])
-        keep = dist < 2.5                                           # clear floor inside the door
+        keep = np.zeros_like(u)                                     # clear floor inside each door
+        for a, c, _, ddx, ddz in doors:
+            keep |= np.hypot(zz - (a - ddz), xx - (c - ddx)) < 2.5
+        for x_, z_ in special.get("clear", []):                     # and at a way through to the next wing
+            keep |= np.hypot(zz - (z_ - z0), xx - (x_ - x0)) < 2.5
+        for x_, z_ in special.get("open", []):                      # cut through walls, whichever wing they are
+            G.setdefault("shop_open", {})[(x_, int(fl) + 1, z_)] = G["shop_open"][(x_, int(fl) + 2, z_)] = "air"
+            if (x_, z_) in special.get("lintel", []):
+                G["shop_open"][(x_, int(fl) + 3, z_)] = colour or "black_concrete"
         ring = u & ndimage.binary_dilation(~u, structure=np.ones((3, 3), bool)) & ~keep
         for a, c in np.argwhere(ring):                              # nothing against the shop window
             if any(at(edge, a + d[1], c + d[0]) and blocks.get((x0 + c + d[0], fl + 1, z0 + a + d[1])) in glazed
@@ -243,16 +363,64 @@ def fit(G, P, blocks, inside, edge, bidcrop, x0, z0, fl, units, d_road, h, stats
             stands = ring & far                                     # the bar / counter along the back
         if not bases:
             stands = np.zeros_like(u)
-        walk = u & ~stands
+        # chairs, and tables between them
+        furn = {}
+        if layout != "retail":
+            core = u & ~stands & ~ndimage.binary_dilation(~u, structure=np.ones((3, 3), bool)) & ~keep
+            for a, c in np.argwhere(core):
+                if (x0 + c) % 3 == 0 and (z0 + a) % 3 == 0 and at(core, a, c - 1) and at(core, a, c + 1):
+                    if layout == "tables":
+                        furn[(a, c)] = "table"
+                        furn[(a, c - 1)], furn[(a, c + 1)] = "west", "east"
+                    else:
+                        furn[(a, c)] = "seat"
+        # every bit of floor must be reachable from a door: take out whatever stands in the way
+        solid = stands.copy()
+        for a, c in furn:
+            solid[a, c] = True
+        seeds = [(a - ddz, c - ddx) for a, c, _, ddx, ddz in doors] + \
+                [(z_ - z0, x_ - x0) for x_, z_ in special.get("clear", []) if at(u, z_ - z0, x_ - x0)]
+        for _ in range(400):
+            lab, _n = ndimage.label(u & ~solid)
+            ok = np.isin(lab, [lab[a, c] for a, c in seeds if lab[a, c]])
+            cut = u & ~solid & ~ok
+            if not cut.any() or not ok.any():
+                break
+            prev, todo, hit = {}, [tuple(v) for v in np.argwhere(ok)], None
+            seen_ = set(todo)
+            while todo and hit is None:                             # breadth-first out from the reachable floor
+                nxt = []
+                for a, c in todo:
+                    for d in DIRS.values():
+                        n2 = (a + d[1], c + d[0])
+                        if at(u, *n2) and n2 not in seen_:
+                            seen_.add(n2)
+                            prev[n2] = (a, c)
+                            if cut[n2]:
+                                hit = n2
+                                break
+                            nxt.append(n2)
+                    if hit:
+                        break
+                todo = nxt
+            if hit is None:
+                break
+            while hit in prev:                                      # clear the way back
+                solid[hit] = stands[hit] = False
+                furn.pop(hit, None)
+                hit = prev[hit]
+        walk = u & ~solid
         counter = set()
         if layout == "retail" and bases:                            # the till: two stands nearest the door
-            cand = sorted((float(dist[a, c]), a, c) for a, c in np.argwhere(ring))[:2]
-            counter = {(a, c) for _, a, c in cand}
+            near_door = sorted((float(dist[a, c]), a, c) for a, c in np.argwhere(ring))[:2]
+            counter = {(a, c) for _, a, c in near_door}
         placed = 0
         for a, c in np.argwhere(stands):
             X, Z = x0 + c, z0 + a
             face = next((n_ for n_, d in DIRS.items() if at(walk, a + d[1], c + d[0])), None)
-            if face is None:
+            if face is None:                                        # boxed in by other stands: a plain plinth
+                blocks[(X, fl + 1, Z)] = base_block(P, bases[0])
+                blocks[(X, fl + 2, Z)] = air
                 continue
             if (a, c) in counter:
                 blocks[(X, fl + 1, Z)] = P("polished_andesite")
@@ -265,12 +433,21 @@ def fit(G, P, blocks, inside, edge, bidcrop, x0, z0, fl, units, d_road, h, stats
                 blocks[(X, fl + 1, Z)] = P("barrel", facing="up", open="false") if name == "barrel" else \
                     P(name, facing=face) if name in ("smoker", "blast_furnace", "dispenser", "anvil", "loom",
                                                      "stonecutter") else \
-                    P("grindstone", face="floor", facing=face) if name == "grindstone" else P(name)
+                    P("grindstone", face="floor", facing=face) if name == "grindstone" else \
+                    P("lectern", facing=face, has_book="true", powered="false") if name == "lectern" else P(name)
                 blocks[(X, fl + 2, Z)] = air
+                if name == "smoker" and cat == "pizzeria":           # the pizza oven: lit, in a brick chimney
+                    blocks[(X, fl + 1, Z)] = P("smoker", facing=face, lit="true")
+                    blocks[(X, fl + 2, Z)] = P("bricks")
                 continue
             blocks[(X, fl + 1, Z)] = base_block(P, bases[(a + c) % len(bases)] if cat == "carpet"
                                                 else bases[int(aisle[a, c]) % len(bases)])
             blocks[(X, fl + 2, Z)] = air
+            if cat == "books" and not aisle[a, c]:                 # books to the ceiling round the walls
+                blocks[(X, fl + 2, Z)] = P("bookshelf")
+                if top[a, c] > fl + 4 and blocks.get((X, fl + 3, Z)) is None and u.sum() > 150:
+                    blocks[(X, fl + 3, Z)] = P("bookshelf")
+                continue
             if tops and r < 0.22:
                 name = tops[rng.integers(len(tops))]
                 blocks[(X, fl + 2, Z)] = P("cake", bites=0) if name == "cake" else \
@@ -281,22 +458,20 @@ def fit(G, P, blocks, inside, edge, bidcrop, x0, z0, fl, units, d_road, h, stats
             elif items and r < 0.9:
                 item_display(G, X, fl + 2, Z, items[rng.integers(len(items))], YAW[face])
                 stats["shop_items"] = stats.get("shop_items", 0) + 1
-        if layout != "retail":                                      # chairs, and tables between them
-            core = walk & ~ndimage.binary_dilation(~u, structure=np.ones((3, 3), bool)) & ~keep
-            for a, c in np.argwhere(core):
-                X, Z = x0 + c, z0 + a
-                if X % 3 == 0 and Z % 3 == 0 and at(core, a, c - 1) and at(core, a, c + 1):
-                    if layout == "tables":
-                        blocks[(X, fl + 1, Z)] = P("spruce_fence")
-                        blocks[(X, fl + 2, Z)] = P("spruce_pressure_plate")
-                        for dc_, f_ in ((-1, "west"), (1, "east")):
-                            blocks[(X + dc_, fl + 1, Z)] = P("oak_stairs", facing=f_, half="bottom", shape="straight")
-                    else:
-                        blocks[(X, fl + 1, Z)] = P("quartz_stairs", facing="north", half="bottom", shape="straight")
-                    walk[a, c] = False
+        for (a, c), what in furn.items():
+            X, Z = x0 + c, z0 + a
+            if what == "table":
+                blocks[(X, fl + 1, Z)] = P("spruce_fence")
+                cloths = ("red_carpet", "white_carpet", "green_carpet")   # a pizzeria's tricolour tablecloths
+                blocks[(X, fl + 2, Z)] = P(cloths[(X // 3 + Z // 3) % 3]) if cat == "pizzeria" else \
+                    P("spruce_pressure_plate")
+            elif what == "seat":
+                blocks[(X, fl + 1, Z)] = P("quartz_stairs", facing="north", half="bottom", shape="straight")
+            else:
+                blocks[(X, fl + 1, Z)] = P("oak_stairs", facing=what, half="bottom", shape="straight")
         if cat == "vacant":
             for a, c in np.argwhere(ring)[::7]:
-                blocks[(x0 + c, fl + 2, z0 + a)] = P("cobweb")
+                blocks[(x0 + c, fl + 3 if top[a, c] > fl + 3 else fl + 2, z0 + a)] = P("cobweb")
         for a, c in np.argwhere(walk):                              # hidden lights
             if (x0 + c) % 4 == 0 and (z0 + a) % 4 == 0:
                 blocks.setdefault((x0 + c, fl + 2, z0 + a), P("light", level=14, waterlogged="false"))
@@ -310,8 +485,16 @@ def fit(G, P, blocks, inside, edge, bidcrop, x0, z0, fl, units, d_road, h, stats
                     if top[a, c] >= fl + 5 and (x0 + c) % 4 == 0 and (z0 + a) % 4 == 0:
                         blocks[(x0 + c, fl + 4, z0 + a)] = P("light", level=14, waterlogged="false")
         stats["shop_units"] = stats.get("shop_units", 0) + 1
+        G.setdefault("shop_audit", []).append({
+            "name": tags.get("name"), "cat": cat, "at": [int(ux), int(uz)], "fl": int(fl), "doors": audit_doors,
+            "cells": [[int(x0 + c), int(z0 + a)] for a, c in np.argwhere(u)]})
         stats.setdefault("shop_kinds", {})
         stats["shop_kinds"][cat] = stats["shop_kinds"].get(cat, 0) + 1
+
+
+# shops the map doesn't have: (x, z, tags)
+EXTRA = [(3534, 3321, {"shop": "books", "name": "Fourbears Books"}),
+         (3395, 3433, {"shop": "supermarket", "name": "Waitrose"})]   # the street-face wing of the store
 
 
 def units_by_building(osm, bid, buildings, E0, N1):
@@ -320,7 +503,7 @@ def units_by_building(osm, bid, buildings, E0, N1):
     Hh, Ww = bid.shape
     iz, ix = ndimage.distance_transform_edt(bid == 0, return_indices=True)[1]
     out = {}
-    for nd in osm["nodes"]:
+    for nd in osm["nodes"] + [{"tags": t_, "pt": (x_ + E0, N1 - z_)} for x_, z_, t_ in EXTRA]:
         t = nd["tags"]
         if not (t.get("shop") or t.get("amenity") in SHOP_AMENITIES):
             continue

@@ -69,6 +69,9 @@ def setup(G, P, lidar):
     G["stamps"].append(school_treasure(G, P))
     G["stamps"].append(xmas_centre(G, P))
     G["stamps"].append(petrol_stations(G, P))
+    # ways cut by hand between a shop's wings (shops.SPECIAL): after everything the house builder wrote
+    G["stamps"].append(block_stamp({k: P(v) if isinstance(v, str) else P(v[0], facing=v[1])
+                                    for k, v in G.get("shop_open", {}).items()}))
     G["stamps"].append(duck_pond(G, P))
     marina(G, P)
     G["stamps"].insert(0, waterside(G, P))   # first, so swans, boats-in-lanes and bridges win
@@ -776,10 +779,21 @@ def furniture(G, P):
     blocks = {}
     n = {}
     red = P("red_concrete")
+    door_fronts = {(x_ + dx_, z_ + dz_) for s_ in G.get("shop_audit", []) for x_, z_, dx_, dz_ in s_["doors"]}
     for nd in osm["nodes"]:
         t = nd["tags"]
         x, z = xz(*nd["pt"])
         if not (0 <= z < Hh and 0 <= x < Ww) or not G["mask"][z, x] or G["water"][z, x] != -999:
+            continue
+        if G["building"][z, x]:                              # mapped just inside a wall: stand it outside
+            out = np.argwhere(G["building"][max(z - 3, 0):z + 4, max(x - 3, 0):x + 4] == 0)
+            if not len(out):
+                continue
+            j = np.argmin(((out - [min(z, 3), min(x, 3)]) ** 2).sum(1))
+            z, x = int(out[j][0] + max(z - 3, 0)), int(out[j][1] + max(x - 3, 0))
+            if not G["mask"][z, x] or G["water"][z, x] != -999:
+                continue
+        if (x, z) in door_fronts:                             # not in a shop's doorway
             continue
         g = int(G["ground"][z, x])
         a, hw, bar = t.get("amenity"), t.get("highway"), t.get("barrier")
@@ -1673,10 +1687,18 @@ def crossings(G, P):
     d = S[:, 2:] - S[:, :2]
     blocks = {}
     stripes = []
-    zebras = signals = 0
+    zebras = signals = pelicans = dropped = 0
+    rails = set()
+    # a signal-controlled pedestrian crossing is mapped as the crossing itself plus a signal node on each
+    # approach: that is one crossing with two poles, not three sets of lights
+    ped = np.array([xz(*n_["pt"]) for n_ in osm["nodes"] if n_["tags"].get("highway") == "crossing"
+                    and n_["tags"].get("crossing") == "traffic_signals"] or [(-999, -999)], float)
     for nd in osm["nodes"]:
         t = nd["tags"]
         hw = t.get("highway")
+        if hw == "traffic_signals" and np.hypot(*(ped - xz(*nd["pt"])).T).min() < 25:
+            dropped += 1
+            continue
         zebra = hw == "crossing" and (t.get("crossing_ref") in ("zebra", "parallel") or t.get("crossing") in ("zebra", "marked", "uncontrolled"))
         signal = hw == "traffic_signals" or (hw == "crossing" and t.get("crossing") == "traffic_signals")
         if not (zebra or signal):
@@ -1720,6 +1742,59 @@ def crossings(G, P):
                     if 0 <= tz_ < Hh and 0 <= tx_ < Ww and s[tz_, tx_] in (5, 9) and not G["building"][tz_, tx_]:
                         blocks[(tx_, int(ground[tz_, tx_]), tz_)] = P("red_terracotta")
             zebras += 1
+        elif hw == "crossing":
+            # a pelican/puffin: two rows of studs across the road where people cross and red tactile paving;
+            # away from junctions also a stop line 5 m back on each approach (on its own half of the road: we
+            # drive on the left), zig-zags down both kerbs for 8 m and guard rails along the pavement edge.
+            # The approach markings follow the road itself, station by station, so they stay on it round a
+            # bend or on a road at an angle to the grid.
+            at_junction = (np.hypot(*(ped - xz(*nd["pt"])).T) < 40).sum() > 1
+            for c in range(-kerbs[1][2] + 1, kerbs[0][2]):
+                for a in (-2, 2):
+                    cx, cz = x + vx * c + ax_[0] * a, z + vz * c + ax_[1] * a
+                    if c % 2 == 0 and 0 <= cz < Hh and 0 <= cx < Ww and road[cz, cx]:
+                        stripes.append((cx, int(ground[cz, cx]), cz))
+            for cx, cz, r in kerbs:
+                for a in (-1, 0, 1):
+                    tx_, tz_ = cx + ax_[0] * a, cz + ax_[1] * a
+                    if 0 <= tz_ < Hh and 0 <= tx_ < Ww and s[tz_, tx_] in (5, 9) and not G["building"][tz_, tx_]:
+                        blocks[(tx_, int(ground[tz_, tx_]), tz_)] = P("red_terracotta")
+            tx, tz = (ux, uz) if ux * ax_[0] + uz * ax_[1] > 0 else (-ux, -uz)   # the road's own direction, along +A
+            m_ = max(abs(tx), abs(tz))
+            left = -1 if ax_ == (1, 0) else 1                 # which way across is the left of traffic heading +A
+
+            def station(a):
+                """The road centre a blocks along, and how far each kerb is from it: (px, pz, {side: r})."""
+                px, pz = int(round(x + tx / m_ * a)), int(round(z + tz / m_ * a))
+                if not (0 <= pz < Hh and 0 <= px < Ww) or not road[pz, px]:
+                    return None
+                out = {}
+                for sgn in (1, -1):
+                    for r in range(1, 16):
+                        cx, cz = px + vx * r * sgn, pz + vz * r * sgn
+                        if not (0 <= cz < Hh and 0 <= cx < Ww) or not road[cz, cx]:
+                            out[sgn] = r
+                            break
+                return (px, pz, out) if len(out) == 2 else None
+            for a in ([] if at_junction else list(range(-13, -3)) + list(range(4, 14))):
+                st = station(a)
+                if st is None:
+                    continue
+                px, pz, rr = st
+                if abs(a) == 5:                               # stop line: the approaching lane's half
+                    side = left if a < 0 else -left
+                    for c in range(0, rr[side]):
+                        cx, cz = px + vx * c * side, pz + vz * c * side
+                        stripes.append((cx, int(ground[cz, cx]), cz))
+                for sgn in (1, -1):
+                    if abs(a) >= 6 and rr[sgn] >= 3:          # zig-zag: in and out along the kerb
+                        cx, cz = px + vx * sgn * (rr[sgn] - 1 - a % 2), pz + vz * sgn * (rr[sgn] - 1 - a % 2)
+                        stripes.append((cx, int(ground[cz, cx]), cz))
+                    if abs(a) <= 9:                           # guard rail on the pavement edge
+                        rx, rz = px + vx * sgn * rr[sgn], pz + vz * sgn * rr[sgn]
+                        if 0 <= rz < Hh and 0 <= rx < Ww and s[rz, rx] in (5, 9) and not G["building"][rz, rx]:
+                            rails.add((rx, int(ground[rz, rx]) + 1, rz))
+            pelicans += 1
         else:
             signals += 1
         for cx, cz, r in kerbs:
@@ -1742,7 +1817,10 @@ def crossings(G, P):
                                                    east="none", west="none")
                 blocks[(sx_, g + 3, sz_)] = P("black_concrete")
                 blocks[(sx_, g + 4, sz_)] = P("black_concrete")
-    print(f"crossings: {zebras} zebras, {signals} signal poles pairs")
+    for cell, blk in __import__("houses").connect(rails, "iron_bars", P, wall=False).items():
+        blocks.setdefault(cell, blk)
+    print(f"crossings: {zebras} zebras, {pelicans} signal crossings, {signals} junction signal pole pairs, "
+          f"{dropped} approach signals folded into their crossing")
     base = block_stamp(blocks)
     white, wslab = P("white_concrete"), P("smooth_quartz_slab", type="bottom")
     road_slab = P("polished_deepslate_slab", type="bottom")

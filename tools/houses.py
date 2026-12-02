@@ -503,7 +503,15 @@ def prepare(G, P, layers, lidar, buildings):
                 shop_names.setdefault(buildings[bid[zz_, xx_]]["id"], tt["name"])
     import shops
     from box import E0 as _E0, N1 as _N1
-    shop_units = shops.units_by_building(json.load(open("build/osm.json")), bid, buildings, _E0, _N1)
+    _osm = json.load(open("build/osm.json"))
+    shop_units = shops.units_by_building(_osm, bid, buildings, _E0, _N1)
+    # ways mapped as passing through a building (an alley under the upper floors): 2 wide
+    from PIL import Image, ImageDraw
+    _img = Image.new("L", (W, H), 0)
+    for ln in _osm["lines"]:
+        if ln["tags"].get("tunnel") == "building_passage":
+            ImageDraw.Draw(_img).line([(p_[0] - _E0, _N1 - p_[1]) for p_ in ln["pts"]], fill=1, width=2)
+    passage = np.asarray(_img).astype(bool)
     comp, ncomp = ndimage.label(bid > 0)
     lead = ndimage.minimum(bid, comp, index=np.arange(1, ncomp + 1)) if ncomp else np.zeros(0)
 
@@ -634,8 +642,13 @@ def prepare(G, P, layers, lidar, buildings):
             front = edge & ndimage.binary_dilation(roadish[z0:z1, x0:x1], iterations=4)
             for zl, xl in zip(*np.nonzero(front)):
                 X, Z = x0 + xl, z0 + zl
-                blocks[(X, fl + 1, Z)] = P("glass_pane") if (X + Z) % 4 else P("dark_oak_planks")
-                blocks[(X, fl + 2, Z)] = P("glass_pane") if (X + Z) % 4 else P("dark_oak_planks")
+                pf = shops.plain_front(X, Z)
+                if pf is not None:                           # a plain brick front (Waitrose), with picture panels
+                    if pf:
+                        blocks[(X, fl + 1, Z)] = blocks[(X, fl + 2, Z)] = P(pf)
+                    continue
+                blocks[(X, fl + 1, Z)] = P("glass") if (X + Z) % 4 else P("dark_oak_planks")
+                blocks[(X, fl + 2, Z)] = P("glass") if (X + Z) % 4 else P("dark_oak_planks")
                 blocks[(X, fl + 3, Z)] = P(shop_colour)
                 if lm and lm.get("canopy"):   # a canopy over the shop windows, one block out
                     for dx_c, dz_c in DIRS.values():
@@ -771,10 +784,12 @@ def prepare(G, P, layers, lidar, buildings):
                                                                 shape="straight")
         # inside: a staircase up to the first floor along one wall, and a few furnishings per floor
         stair_xz = set()
+        pas = passage[z0:z1, x0:x1] & inside
+        pas_wall = ndimage.binary_dilation(pas, structure=np.ones((3, 3), bool)) & inside & ~pas & ~edge
         if i in shop_units and ws != 1:                      # a shop: fitted out for what it sells, no stairs
             rd = roadish[z0:z1, x0:x1]
             shops.fit(G, P, blocks, inside, edge, bid[z0:z1, x0:x1] != 0, x0, z0, fl, shop_units[i],
-                      ndimage.distance_transform_edt(~rd) if rd.any() else np.zeros(rd.shape), h, stats, top)
+                      ndimage.distance_transform_edt(~rd) if rd.any() else np.zeros(rd.shape), h, stats, top, pas | pas_wall)
         elif kind in HOUSE_KINDS and not big and not lm and ey - fl >= 5:
             stats["two_storey"] = stats.get("two_storey", 0) + 1
             inner = inside & ~edge
@@ -811,6 +826,15 @@ def prepare(G, P, layers, lidar, buildings):
             stats["big_stairs"] = stats.get("big_stairs", 0) + n
             stats["side_doors"] = stats.get("side_doors", 0) + side_doors(
                 P, blocks, G, inside, edge, bid, x0, z0, fl, DOORS[(h >> 9) % len(DOORS)])
+        if pas.any():                                         # the passage: paved, open at both ends, walled
+            for zl, xl in zip(*np.nonzero(pas_wall)):
+                for y in (fl + 1, fl + 2):
+                    blocks[(x0 + xl, y, z0 + zl)] = P(WALLS[wname])
+            for zl, xl in zip(*np.nonzero(pas)):
+                blocks[(x0 + xl, fl, z0 + zl)] = P("stone_bricks")
+                for y in (fl + 1, fl + 2):
+                    blocks[(x0 + xl, y, z0 + zl)] = P("air")
+            stats["passages"] = stats.get("passages", 0) + 1
         # flat-roofed blocks: a parapet round the roof edge, a plant room on top of the big ones, and balconies
         # on apartment blocks (a slab ledge + glass rail under every other upper-floor window row)
         if rkind == "flat" and not lm and kind not in ("garage", "garages", "shed", "hut", "carport"):
