@@ -1,4 +1,5 @@
-"""Find dodgy glass in the built world: panes and iron bars whose arms don't match what is next to them.
+"""Find dodgy glass in the built world: panes, iron bars, walls and fences whose arms don't match what is
+next to them.
 
     .venv/bin/python tools/glass_check.py world/Cavcraft [out.json]
 
@@ -8,7 +9,9 @@ Three kinds, per block:
   dangling a bent, T or cross-shaped piece with an arm pointing at air, a door, a fence...: glass sticking
            out into nothing (the open ends of a straight piece are fine)
   gap      no arm towards the same block next to it: a slit in the glass
-A pane or bar standing alone with no arms is a pole, which the game draws the same way; those are only counted.
+A bar, wall or fence standing alone with no arms is a pole, which the game draws the same way; those are only
+counted. So is a wall or fence post beside another when the builder wrote its arms out as none (a headstone, a
+table leg, a bollard): only one left with no arms given at all counts. A glass pane with no arms always counts.
 Prints totals per block and the worst 40 places (32-block squares) with one example each; exits 1 if any."""
 import collections
 import glob
@@ -39,12 +42,10 @@ DIRS = (("north", 0, -1), ("south", 0, 1), ("east", 1, 0), ("west", -1, 0))
 
 def kind(name):
     """1 pane or bars, 2 connects (full block, wall), 0 doesn't, 3 can't tell from the name."""
-    if name.endswith("_pane") or name == "iron_bars":
+    if name.endswith(("_pane", "_wall", "_fence")) or name == "iron_bars":
         return 1
     if name in NO or name in FLOWERS or name.endswith(NO_END):
         return 0
-    if name.endswith("_wall"):
-        return 2
     return 3 if name.endswith(MAYBE_END) else 2
 
 
@@ -59,7 +60,7 @@ def region_chunks(path):
 
 
 def main(world, out=None):
-    pal, names, kinds, arms = {}, [], [], []          # one palette for the whole world
+    pal, names, kinds, arms, bare = {}, [], [], [], []          # one palette for the whole world
 
     def pid(e):
         props = e.get("Properties", {})
@@ -68,7 +69,8 @@ def main(world, out=None):
             pal[key] = len(names)
             names.append(e["Name"][10:])
             kinds.append(kind(names[-1]))
-            arms.append([props.get(d) == "true" for d, _, _ in DIRS])
+            arms.append([props.get(d, "none") not in ("false", "none") for d, _, _ in DIRS])   # walls: low/tall
+            bare.append(not any(d in props for d, _, _ in DIRS))
         return pal[key]
     found = []                                         # (kind of fault, block, x, y, z)
     for path in sorted(glob.glob(os.path.join(world, "region", "r.*.mca"))):
@@ -90,6 +92,8 @@ def main(world, out=None):
                 vol[y:y + 16, lz * 16:lz * 16 + 16, lx * 16:lx * 16 + 16] = ids[idx].reshape(16, 16, 16)
         K, A = np.array(kinds, np.uint8), np.array(arms, bool)
         N = np.unique(names, return_inverse=True)[1]
+        G = np.array([n.endswith("_pane") for n in names])
+        F, B = np.array([n.endswith(("_wall", "_fence")) for n in names]), np.array(bare)
         ys, zs, xs = np.nonzero(K[vol] == 1)
         if not len(ys):
             continue
@@ -109,6 +113,9 @@ def main(world, out=None):
         fault[(~a & (nk == 1)).any(1)] = 3
         fault[~a.any(1)] = 4
         fault[~a.any(1) & (nk == 1).any(1)] = 1
+        me = vol[ys, zs, xs]
+        fault[(fault == 1) & F[me] & ~B[me]] = 4       # a wall or fence post written out arm by arm is meant
+        fault[~a.any(1) & G[me]] = 1                   # a glass pane is never meant as a pole
         for i in np.nonzero(fault)[0]:
             found.append((KINDS[fault[i] - 1], names[vol[ys[i], zs[i], xs[i]]],
                           int(rx * 512 + xs[i]), int(ys[i] + Y0), int(rz * 512 + zs[i])))

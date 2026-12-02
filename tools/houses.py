@@ -225,7 +225,7 @@ def furnish(P, blocks, inner, edge, x0, z0, fl, ey, stair_cells, h):
     rng.shuffle(free)
     for a, c in free:
         if ok(a, c - 1) and ok(a, c + 1):
-            blocks.setdefault((x0 + c, fl + 1, z0 + a), P("spruce_fence"))
+            blocks.setdefault((x0 + c, fl + 1, z0 + a), P("spruce_fence", north="false", south="false", east="false", west="false"))    # a table leg
             blocks.setdefault((x0 + c, fl + 2, z0 + a), P("spruce_pressure_plate"))
             blocks.setdefault((x0 + c - 1, fl + 1, z0 + a), P("oak_stairs", facing="west", half="bottom", shape="straight"))
             blocks.setdefault((x0 + c + 1, fl + 1, z0 + a), P("oak_stairs", facing="east", half="bottom", shape="straight"))
@@ -730,8 +730,8 @@ def prepare(G, P, layers, lidar, buildings):
                                 frame = abs(zl - zc) + abs(xl - xc) == 3 or (y - fl) % 4 == 0
                                 blocks[(x0 + xl, y, z0 + zl)] = P(WALLS[lm["walls"]]) if frame else P(lm["glass_bay"])
             if lm.get("parapet"):
-                for zl, xl in zip(*np.nonzero(edge)):
-                    blocks[(x0 + xl, int(top[zl, xl]) + 1, z0 + zl)] = P(lm["parapet"], up="true")
+                blocks.update(connect({(x0 + xl, int(top[zl, xl]) + 1, z0 + zl) for zl, xl in zip(*np.nonzero(edge))},
+                                      lm["parapet"], P))
             if lm.get("yews"):
                 # flint wall + a row of clipped yew drums along the nearest road, 2 m inside it
                 rd = np.isin(surface[z0:z1, x0:x1], (3, 5))

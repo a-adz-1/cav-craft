@@ -174,6 +174,11 @@ BRIDGE_WIDTH = {"primary": 11, "secondary": 10, "tertiary": 8, "residential": 6,
                 "service": 4, "footway": 3, "cycleway": 4, "path": 3, "pedestrian": 4, "steps": 3}
 
 
+# the footway along Caversham Weir and its two 2 m side spurs: weirs() builds that walkway itself; a second deck
+# here put its railings across the first and blocked it (found by glass_check)
+WEIR_WALK = ("w32781514", "w1435657146", "w695107052", "w695107053")
+
+
 def bridge_setup(G, lidar):
     from scipy import ndimage
     dsm = np.nan_to_num(lidar["dsm"], nan=-999.0)
@@ -188,7 +193,7 @@ def bridge_setup(G, lidar):
     for br in sorted(json.load(open("build/bridges.json")), key=lambda b: b["tags"].get("highway") in FOOT):
         t = br["tags"]
         hw = t.get("highway")
-        if hw not in BRIDGE_WIDTH:
+        if hw not in BRIDGE_WIDTH or br["id"] in WEIR_WALK:
             continue
         pts = np.array([xz(e, n) for e, n in br["pts"]], float)
         seg = np.diff(pts, axis=0)
@@ -286,16 +291,18 @@ def bridge_setup(G, lidar):
 
 def bridge_stamp(G, P):
     road, foot, under = P("gray_concrete"), P("smooth_stone"), P("stone_bricks")
-    wall = P("stone_brick_wall")
-    # footbridge railings: bars with arms towards the next railing cell at the same height
-    railm = (G["br_deck"] > -999) & G["br_edge"] & (G["br_kind"] == 2)
+    # parapets and footbridge railings: arms towards the next edge cell of the same kind at the same height
+    railm = (G["br_deck"] > -999) & G["br_edge"]
     arm = np.zeros(railm.shape, np.uint8)
     for i, (dx, dz) in enumerate(DIRS.values()):
         to = np.s_[max(dz, 0):railm.shape[0] + min(dz, 0), max(dx, 0):railm.shape[1] + min(dx, 0)]
         at = np.s_[max(-dz, 0):railm.shape[0] + min(-dz, 0), max(-dx, 0):railm.shape[1] + min(-dx, 0)]
-        arm[at] |= (railm[at] & railm[to] & (G["br_deck"][at] == G["br_deck"][to])).astype(np.uint8) << i
+        arm[at] |= (railm[at] & railm[to] & (G["br_deck"][at] == G["br_deck"][to]) &
+                    ((G["br_kind"][at] == 2) == (G["br_kind"][to] == 2))).astype(np.uint8) << i
     rails = np.array([P("iron_bars", **{d: str(bool(c >> i & 1)).lower() for i, d in enumerate(DIRS)})
                       for c in range(16)])
+    walls = np.array([P("stone_brick_wall", up=str(c not in (3, 12)).lower(),       # 3, 12: a straight run
+                        **{d: "low" if c >> i & 1 else "none" for i, d in enumerate(DIRS)}) for c in range(16)])
     concrete = P("light_gray_concrete")
     Y_MIN = -64
 
@@ -315,7 +322,8 @@ def bridge_stamp(G, P):
         b[:] = np.where(on & (Y >= d - 1) & (Y < d), under, b)
         a = G["br_arch"][z0:z0 + 16, x0:x0 + 16]
         b[:] = np.where(on & (a > -999) & (Y >= a) & (Y < d - 1), concrete, b)
-        b[:] = np.where(on & e & (Y == d + 1), np.where(k == 2, rails[arm[z0:z0 + 16, x0:x0 + 16]], wall)[None], b)
+        ar = arm[z0:z0 + 16, x0:x0 + 16]
+        b[:] = np.where(on & e & (Y == d + 1), np.where(k == 2, rails[ar], walls[ar])[None], b)
         # last, or the headroom clearing wipes them: a half slab on the lower side of each one-block step makes a ramp
         za, xa = max(0, z0 - 1), max(0, x0 - 1)
         D = G["br_deck"][za:z0 + 17, xa:x0 + 17]
@@ -389,9 +397,11 @@ def join_panes(stamps):
     for blocks in [b for b in STAMPED if not any(b is o for o in order)] + order:
         allb.update(blocks)
 
-    def pane(blk):
+    def pane(blk):                  # also walls and fences left with no arms given at all
         name, props = P.entries[blk]
-        return (name[10:], dict(props or ())) if name.endswith("_pane") or name == "minecraft:iron_bars" else None
+        props = dict(props or ())
+        bare = name.endswith(("_wall", "_fence")) and not set(props) & set(DIRS)
+        return (name[10:], props) if name.endswith("_pane") or name == "minecraft:iron_bars" or bare else None
     is_pane = {blk: pane(blk) for blk in set(allb.values())}
     for blocks in STAMPED:
         for (x, y, z), blk in blocks.items():
@@ -408,7 +418,13 @@ def join_panes(stamps):
                     arms[d] = arms[d] and nb is not None and glass_check.kind(P.entries[nb][0][10:]) == 2
             if not (arms["north"] == arms["south"] != arms["east"] == arms["west"]):
                 arms = {d: v and nbs[d] is not None for d, v in arms.items()}
-            blocks[(x, y, z)] = P(name, **{**pr, **{d: str(v).lower() for d, v in arms.items()}})
+            if name.endswith("_wall"):
+                if any(arms.values()):
+                    straight = arms["north"] == arms["south"] != arms["east"] == arms["west"]
+                    blocks[(x, y, z)] = P(name, up=str(not straight).lower(),
+                                          **{d: "low" if v else "none" for d, v in arms.items()})
+            elif not name.endswith("_fence") or any(arms.values()):
+                blocks[(x, y, z)] = P(name, **{**pr, **{d: str(v).lower() for d, v in arms.items()}})
 
 
 def block_stamp(blocks):

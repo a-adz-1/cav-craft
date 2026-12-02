@@ -58,7 +58,7 @@ PLANTS = {
     "grass": [(0.08, P("short_grass")), (0.004, P("dandelion")), (0.004, P("poppy"))],
     "woodland": [(0.15, P("fern")), (0.05, P("short_grass"))],
     "scrub": [(0.25, P("sweet_berry_bush", age=3)), (0.1, P("short_grass"))],
-    "cemetery": [(0.02, P("cobblestone_wall"))],
+    "cemetery": [(0.02, P("cobblestone_wall", up="true", north="none", south="none", east="none", west="none"))],   # headstones
     "farmland": [(1.0, P("wheat", age=7))],
     "allotment": [(0.5, P("carrots", age=7)), (0.5, P("potatoes", age=7))],
     "wetland": [(0.3, P("short_grass"))],

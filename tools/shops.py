@@ -461,7 +461,7 @@ def fit(G, P, blocks, inside, edge, bidcrop, x0, z0, fl, units, d_road, h, stats
         for (a, c), what in furn.items():
             X, Z = x0 + c, z0 + a
             if what == "table":
-                blocks[(X, fl + 1, Z)] = P("spruce_fence")
+                blocks[(X, fl + 1, Z)] = P("spruce_fence", north="false", south="false", east="false", west="false")     # a table leg
                 cloths = ("red_carpet", "white_carpet", "green_carpet")   # a pizzeria's tricolour tablecloths
                 blocks[(X, fl + 2, Z)] = P(cloths[(X // 3 + Z // 3) % 3]) if cat == "pizzeria" else \
                     P("spruce_pressure_plate")
