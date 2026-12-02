@@ -853,6 +853,7 @@ def prepare(G, P, layers, lidar, buildings):
                                 blocks[(x0 + c_, int(top[a_, c_]) + 2, z0 + a_)] = P("light_gray_concrete")
             if kind == "apartments" and ry - fl >= 8:
                 front = edge & ndimage.binary_dilation(roadish[z0:z1, x0:x1], iterations=15)
+                balc = {}
                 for zl, xl in zip(*np.nonzero(front)):
                     for name, (dx, dz) in DIRS.items():
                         a_, c_ = zl + dz, xl + dx
@@ -861,9 +862,13 @@ def prepare(G, P, layers, lidar, buildings):
                             for y in range(fl + 3, ry - 1, 3):
                                 if ((x0 + xl) + (z0 + zl)) % 4 in (1, 2):
                                     blocks.setdefault((x0 + c_, y, z0 + a_), P("smooth_stone_slab", type="top"))
-                                    blocks.setdefault((x0 + c_, y + 1, z0 + a_), P(
-                                        "glass_pane", north="true", south="true", east="true", west="true"))
+                                    balc.setdefault((x0 + c_, y + 1, z0 + a_), dx == 0)
                             break
+                for (X, y, Z), ew in balc.items():                 # balcony glass: along the wall, bent at corners
+                    nb = {k for k, (dx, dz) in DIRS.items() if (X + dx, y, Z + dz) in balc}
+                    along = {"east", "west"} if ew else {"north", "south"}
+                    blocks.setdefault((X, y, Z), P("glass_pane", **{k: str(k in (nb if nb - along else along)).lower()
+                                                                    for k in DIRS}))
         # Tudor beams on the upper storey for some streets
         if tudor:
             zz, xx = np.nonzero(edge)

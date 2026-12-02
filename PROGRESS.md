@@ -429,3 +429,9 @@ Pushed 643d1ae, uploaded the rebuilt world to release v0.1 (43 MB), and swapped 
   - **Signal crossings**: a pedestrian crossing is mapped as the crossing plus a signal node on each approach, which built six poles and no markings. Now one crossing: two poles, two rows of studs, red tactile paving and, away from junctions, half-width stop lines on the correct lane, zig-zags along both kerbs and guard rails, all following the road's own line. All 30 zebra and signal crossings reviewed from above. road_check 0 drops.
   - Not seen in the game this round (the user's launcher was open, so no mc_view): Waitrose front, Papa Gee, Fourbears, the crossings' rails and poles.
   - Released the shop review build (pushed 5daf346, uploaded, swapped onto the server; datapack unchanged). No errors in the server log after the load.
+- 2026-12-02: **Glass check**. New `tools/glass_check.py world/Cavcraft` reads the built world and lists panes and iron bars whose arms don't match their neighbours (post / dangling / gap; lone poles are only counted). First run: 3,119 real faults. Causes and fixes:
+  - Footbridge railings (bridge_stamp) were bare bars, so every railing was a row of sticks: now armed towards the next railing cell.
+  - Flat-block balconies (houses.py) used plus-shaped panes sticking out into the air: now a sheet along the wall, bent at corners.
+  - Riverside rails, weir rails, the Winter Wonderland yellow balcony rails (the same bare-pane mistake as the old shopfronts, 18 blocks), goal nets: one `join_panes` pass over every feature stamp joins same-block neighbours and trims arms that point at nothing.
+  - After: 27 faults, all on the Caversham Weir footbridge where the bridge railing and the weir railing run side by side (a doubled rail; needs a look in the game). road_check 0 drops; shop_check unchanged (156 of 157 fine).
+  - Not seen in the game (launcher open); eye_view can't show arms.

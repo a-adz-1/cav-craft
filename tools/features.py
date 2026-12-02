@@ -6,6 +6,9 @@ import os
 import numpy as np
 
 from box import E0, N1
+import glass_check
+
+DIRS = {"north": (0, -1), "south": (0, 1), "east": (1, 0), "west": (-1, 0)}   # (dx, dz)
 
 
 def xz(e, n):
@@ -13,6 +16,9 @@ def xz(e, n):
 
 
 def setup(G, P, lidar):
+    global PAL
+    PAL = P
+    STAMPED.clear()
     G["stamps"] = []
     G["block_entities"] = {}
     import lock
@@ -82,6 +88,7 @@ def setup(G, P, lidar):
         G["trees"] = t[~((t[:, 0] >= bx0 - r) & (t[:, 0] <= bx1 + r) & (t[:, 1] >= bz0 - r) & (t[:, 1] <= bz1 + r))]
     print("trees:", len(G["trees"]))
     G["stamps"].append(tree_stamp(G, P))
+    join_panes(G["stamps"])
 
 
 # ---- trees from the EA vegetation object model ------------------------------------------------
@@ -279,7 +286,16 @@ def bridge_setup(G, lidar):
 
 def bridge_stamp(G, P):
     road, foot, under = P("gray_concrete"), P("smooth_stone"), P("stone_bricks")
-    wall, rail = P("stone_brick_wall"), P("iron_bars")
+    wall = P("stone_brick_wall")
+    # footbridge railings: bars with arms towards the next railing cell at the same height
+    railm = (G["br_deck"] > -999) & G["br_edge"] & (G["br_kind"] == 2)
+    arm = np.zeros(railm.shape, np.uint8)
+    for i, (dx, dz) in enumerate(DIRS.values()):
+        to = np.s_[max(dz, 0):railm.shape[0] + min(dz, 0), max(dx, 0):railm.shape[1] + min(dx, 0)]
+        at = np.s_[max(-dz, 0):railm.shape[0] + min(-dz, 0), max(-dx, 0):railm.shape[1] + min(-dx, 0)]
+        arm[at] |= (railm[at] & railm[to] & (G["br_deck"][at] == G["br_deck"][to])).astype(np.uint8) << i
+    rails = np.array([P("iron_bars", **{d: str(bool(c >> i & 1)).lower() for i, d in enumerate(DIRS)})
+                      for c in range(16)])
     concrete = P("light_gray_concrete")
     Y_MIN = -64
 
@@ -299,7 +315,7 @@ def bridge_stamp(G, P):
         b[:] = np.where(on & (Y >= d - 1) & (Y < d), under, b)
         a = G["br_arch"][z0:z0 + 16, x0:x0 + 16]
         b[:] = np.where(on & (a > -999) & (Y >= a) & (Y < d - 1), concrete, b)
-        b[:] = np.where(on & e & (Y == d + 1), np.where(k == 2, rail, wall)[None], b)
+        b[:] = np.where(on & e & (Y == d + 1), np.where(k == 2, rails[arm[z0:z0 + 16, x0:x0 + 16]], wall)[None], b)
         # last, or the headroom clearing wipes them: a half slab on the lower side of each one-block step makes a ramp
         za, xa = max(0, z0 - 1), max(0, x0 - 1)
         D = G["br_deck"][za:z0 + 17, xa:x0 + 17]
@@ -360,14 +376,52 @@ def swans(G, P, n=14):
     return block_stamp(blocks)
 
 
+PAL = None      # the build's palette, set in setup
+STAMPED = []    # every block_stamp's blocks, so join_panes can see across them
+
+
+def join_panes(stamps):
+    """Panes and bars get an arm to each neighbour of the same block, in any stamp. One written with all four
+    arms (or none) keeps only the arms that touch something stamped; a lone one ends up a pole. A piece that
+    ends up bent or T-shaped loses the arms that point at nothing. See tools/glass_check.py."""
+    P, allb = PAL, {}
+    order = [st.blocks for st in stamps if hasattr(st, "blocks")]      # later stamps win, as in the world
+    for blocks in [b for b in STAMPED if not any(b is o for o in order)] + order:
+        allb.update(blocks)
+
+    def pane(blk):
+        name, props = P.entries[blk]
+        return (name[10:], dict(props or ())) if name.endswith("_pane") or name == "minecraft:iron_bars" else None
+    is_pane = {blk: pane(blk) for blk in set(allb.values())}
+    for blocks in STAMPED:
+        for (x, y, z), blk in blocks.items():
+            if not is_pane.get(blk):
+                continue
+            name, pr = is_pane[blk]
+            arms = {d: pr.get(d) == "true" for d in DIRS}
+            lazy = len(set(arms.values())) == 1
+            nbs = {d: allb.get((x + dx, y, z + dz)) for d, (dx, dz) in DIRS.items()}
+            for d, nb in nbs.items():
+                if nb is not None and (is_pane.get(nb) or ("",))[0] == name:
+                    arms[d] = True
+                elif lazy:
+                    arms[d] = arms[d] and nb is not None and glass_check.kind(P.entries[nb][0][10:]) == 2
+            if not (arms["north"] == arms["south"] != arms["east"] == arms["west"]):
+                arms = {d: v and nbs[d] is not None for d, v in arms.items()}
+            blocks[(x, y, z)] = P(name, **{**pr, **{d: str(v).lower() for d, v in arms.items()}})
+
+
 def block_stamp(blocks):
+    STAMPED.append(blocks)
     by_chunk = {}
-    for (x, y, z), blk in blocks.items():
-        by_chunk.setdefault((x // 16, z // 16), []).append((x, y, z, blk))
 
     def stamp(b, x0, z0, g, w, s, Y):
+        if not by_chunk:                                   # on first use: join_panes has run by then
+            for (x, y, z), blk in blocks.items():
+                by_chunk.setdefault((x // 16, z // 16), []).append((x, y, z, blk))
         for x, y, z, blk in by_chunk.get((x0 // 16, z0 // 16), ()):
             b[y + 64, z - z0, x - x0] = blk
+    stamp.blocks = blocks
     return stamp
 
 
