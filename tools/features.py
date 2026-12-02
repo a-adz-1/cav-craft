@@ -68,6 +68,8 @@ def setup(G, P, lidar):
     G["stamps"].append(play_parks(G, P))
     G["stamps"].append(school_treasure(G, P))
     G["stamps"].append(xmas_centre(G, P))
+    G["stamps"].append(petrol_stations(G, P))
+    G["stamps"].append(duck_pond(G, P))
     marina(G, P)
     G["stamps"].insert(0, waterside(G, P))   # first, so swans, boats-in-lanes and bridges win
     G["trees"] = find_trees(G, lidar["vom"])
@@ -3110,4 +3112,219 @@ def xmas_centre(G, P):
             blocks[(tree[0], g + 12, tree[1])] = P("glowstone")       # the star
             blocks[(tree[0], g + 13, tree[1])] = P("end_rod", facing="up")
     print(f"christmas centre: {strings} strings of lights, town tree at {tree}")
+    return block_stamp(blocks)
+
+
+# ---- petrol stations: a canopy in the brand's colours, pump islands, a price sign -------------------------
+
+# (brand on the sign, OSM canopy outline, upper fascia, lower fascia, pump, sign top)
+STATIONS = [("BP", "w631955634", "green_concrete", "lime_concrete", "green_concrete", "yellow_concrete"),
+            ("Shell", "w137471467", "yellow_concrete", "red_concrete", "yellow_concrete", "red_concrete"),
+            ("Esso", "w140485428", "white_concrete", "light_blue_concrete", "light_blue_concrete", "red_concrete"),
+            ("Esso", "w163753459", "white_concrete", "light_blue_concrete", "light_blue_concrete", "red_concrete")]
+
+
+def petrol_stations(G, P):
+    """The mapped canopies were never built (a roof with no walls isn't a house). Each is now a flat white roof
+    6 m up with a two-colour fascia and lights under it; the strips between the mapped lanes are raised pump
+    islands with a pump every 4 m and a column at each end; a price sign stands by the main road."""
+    from scipy import ndimage
+    blocks = {}
+    surf, ground = G["surface"], G["ground"]
+    for brand, cid, upper, lower, pump_c, cap in STATIONS:
+        m = area_mask(G, cid)
+        zs, xs = np.nonzero(m)
+        if not len(zs):
+            print("petrol station", cid, "outside the world")
+            continue
+        g = int(ground[m].max())
+        rim = m & ~ndimage.binary_erosion(m)
+        for z, x in zip(zs, xs):
+            if rim[z, x]:
+                blocks[(x, g + 6, z)] = P(lower)
+                blocks[(x, g + 7, z)] = P(upper)
+            else:
+                blocks[(x, g + 7, z)] = P("sea_lantern") if x % 3 == 0 and z % 3 == 0 else P("white_concrete")
+        # islands: what isn't lane under the canopy (kept 2 in from its edge)
+        isl = ndimage.binary_erosion(m, iterations=2) & ~np.isin(surf, (3, 4, 5, 6)) & (G["building"] == 0)
+        lab, n = ndimage.label(isl)
+        pumps = 0
+        for k in range(1, n + 1):
+            cz, cx = np.nonzero(lab == k)
+            if len(cz) < 6:
+                continue
+            pts = np.c_[cx, cz].astype(float)
+            c = pts.mean(0)
+            major, minor = np.linalg.svd(pts - c, full_matrices=False)[2][:2]
+            t, o = (pts - c) @ major, (pts - c) @ minor
+            for z, x in zip(cz, cx):                                  # the island's paving
+                blocks[(x, int(ground[z, x]), z)] = P("smooth_stone")
+                blocks[(x, int(ground[z, x]) + 1, z)] = P("air")     # no grass or flowers growing through it
+            for off in (np.arange(o.min() + 3, o.max() - 2, 8) if np.ptp(o) > 7 else [0.0]):
+                line = np.abs(o - off) < 0.71
+                if line.sum() < 5:
+                    continue
+                lt = t[line]
+                for s in np.arange(np.ceil(lt.min()), lt.max() + 0.01):
+                    j = np.argmin(np.abs(t - s) + 9 * np.abs(o - off))
+                    x, z = int(cx[j]), int(cz[j])
+                    y = int(ground[z, x])
+                    step = int(round(s - lt.min()))
+                    if step in (0, int(np.ptp(lt))):                  # a column at each end
+                        for yy in range(y + 1, g + 7):
+                            blocks[(x, yy, z)] = P("white_concrete")
+                    elif step % 4 == 2:
+                        blocks[(x, y + 1, z)] = P("smooth_stone")
+                        blocks[(x, y + 2, z)] = P(pump_c)
+                        blocks[(x, y + 3, z)] = P("smooth_stone_slab", type="bottom")
+                        side = ("north", "south") if abs(major[0]) > abs(major[1]) else ("west", "east")
+                        for f in side:                                # a nozzle on each lane side
+                            dx, dz = {"north": (0, -1), "south": (0, 1), "east": (1, 0), "west": (-1, 0)}[f]
+                            blocks.setdefault((x + dx, y + 2, z + dz), P("lever", face="wall", facing=f, powered="false"))
+                        pumps += 1
+                    else:
+                        blocks[(x, y + 1, z)] = P("smooth_stone_slab", type="bottom")
+        # the price sign: on open ground near the canopy, as close to the main road as it gets
+        z0, z1, x0, x1 = zs.min() - 14, zs.max() + 15, xs.min() - 14, xs.max() + 15
+        sub = (slice(max(z0, 0), z1), slice(max(x0, 0), x1))
+        main = surf[sub] == 3
+        if main.any():
+            d, (iz, ix) = ndimage.distance_transform_edt(~main, return_indices=True)
+            ok = np.isin(surf[sub], (1, 9)) & (G["building"][sub] == 0) & (G["water"][sub] == -999) & (d >= 2)
+            if ok.any():
+                a, b_ = np.unravel_index(np.argmin(np.where(ok, d, 1e9)), d.shape)
+                x, z = sub[1].start + b_, sub[0].start + a
+                ddx, ddz = ix[a, b_] - b_, iz[a, b_] - a
+                rot = (4 if ddx < 0 else 12) if abs(ddx) > abs(ddz) else (8 if ddz < 0 else 0)
+                y = int(ground[z, x])
+                for yy, name in zip(range(y + 1, y + 8), ("white_concrete", "white_concrete", upper, lower, upper,
+                                                          lower, cap)):
+                    blocks[(x, yy, z)] = P(name)
+                fx, fz = (int(np.sign(ddx)), 0) if abs(ddx) > abs(ddz) else (0, int(np.sign(ddz)))
+                face = {(1, 0): "east", (-1, 0): "west", (0, 1): "south", (0, -1): "north"}[(fx, fz)]
+                blocks[(x + fx, y + 2, z + fz)] = P("oak_wall_sign", facing=face)
+                import lock
+                G["block_entities"].setdefault((int(x + fx) // 16, int(z + fz) // 16), []).append(lock.sign_entity(
+                    int(x + fx), y + 2, int(z + fz), [brand, "Unleaded 135.9", "Diesel 142.9", "Open 24 hours"]))
+        G.setdefault("no_trees", []).append((int(xs.min()) - 1, int(zs.min()) - 1, int(xs.max()) + 1, int(zs.max()) + 1))
+        print(f"petrol station {brand} {cid}: canopy {m.sum()} m2 at y {g + 7}, {pumps} pumps")
+    return block_stamp(blocks)
+
+
+# ---- Emmer Green duck pond ---------------------------------------------------------------------------------
+
+def duck_pond(G, P):
+    """The village pond: a muddy, reedy margin, lilies near the edge, a little island with a duck house and a
+    small tree, a post-and-rail fence on the road side, benches looking over the water, a sign, ducks
+    (chickens: the game has no duck) and frogs."""
+    from scipy import ndimage
+    import houses
+    import lock
+    rng = np.random.default_rng(57)
+    m = area_mask(G, "w29266590")
+    w, ground, surf = G["water"], G["ground"], G["surface"]
+    zs, xs = np.nonzero(m)
+    z0, z1, x0, x1 = zs.min() - 12, zs.max() + 13, xs.min() - 12, xs.max() + 13
+    sl = (slice(z0, z1), slice(x0, x1))
+    water = w[sl] > -999
+    wl = int(np.median(w[sl][water]))
+    d_in = ndimage.distance_transform_edt(water)             # into the pond from its edge
+    d_out = ndimage.distance_transform_edt(~water)           # out from the water
+    d_road = ndimage.distance_transform_edt(~np.isin(surf[sl], (3, 4, 5, 6)))
+    open_ = (G["building"][sl] == 0) & np.isin(surf[sl], (1,))
+    near_w = d_out < 3.5
+    rail = ~near_w & ndimage.binary_dilation(near_w, structure=np.ones((3, 3), bool))   # an unbroken line of cells
+    blocks = {}
+    fence = set()
+    for a, c in np.argwhere(np.ones_like(water)):
+        x, z, g = x0 + c, z0 + a, int(ground[z0 + a, x0 + c])
+        r = rng.random()
+        if water[a, c]:
+            blocks[(x, g, z)] = P("mud") if r < 0.5 else P("clay") if r < 0.7 else P("gravel")
+            if d_in[a, c] <= 4 and r < 0.3:
+                blocks[(x, wl + 1, z)] = P("lily_pad")
+            elif wl - g <= 2 and r > 0.6:
+                blocks[(x, g + 1, z)] = P("seagrass")
+        elif open_[a, c] and d_out[a, c] <= 2.5:             # the margin
+            blocks[(x, g, z)] = P("mud") if r < 0.25 else P("coarse_dirt") if r < 0.45 else P("moss_block") \
+                if r < 0.6 else P("grass_block", snowy="false")
+            r2 = rng.random()
+            if d_out[a, c] <= 1 and g == wl and r2 < 0.45:
+                for yy in range(g + 1, g + 2 + int(rng.integers(1, 3))):
+                    blocks[(x, yy, z)] = P("sugar_cane", age=0)
+            elif r2 < 0.2:
+                blocks[(x, g + 1, z)] = P("large_fern", half="lower")
+                blocks[(x, g + 2, z)] = P("large_fern", half="upper")
+            elif r2 < 0.32:
+                blocks[(x, g + 1, z)] = P(("cornflower", "blue_orchid", "oxeye_daisy", "fern")[int(rng.integers(4))])
+        elif open_[a, c] and rail[a, c] and d_road[a, c] < 14 and (x + z) % 11:
+            fence.add((x, g + 1, z))                          # post and rail on the road side, with gaps
+    blocks.update(houses.connect(fence, "oak_fence", P, wall=False))
+    # the island, in the widest part of the pond
+    a, c = np.unravel_index(np.argmax(d_in), d_in.shape)
+    ix, iz = x0 + c, z0 + a
+    for dz in range(-4, 5):
+        for dx in range(-4, 5):
+            rr = np.hypot(dx, dz) + rng.uniform(-0.4, 0.4)
+            if rr > 3.6 or not water[a + dz, c + dx]:
+                continue
+            x, z = ix + dx, iz + dz
+            for yy in range(int(ground[z, x]) + 1, wl + 1):
+                blocks[(x, yy, z)] = P("dirt")
+            if rr > 2.6:                                      # a reedy rim, level with the water
+                blocks[(x, wl, z)] = P("mud")
+                if rng.random() < 0.6:
+                    blocks[(x, wl + 1, z)] = P("sugar_cane", age=0)
+                    blocks[(x, wl + 2, z)] = P("sugar_cane", age=0)
+                else:
+                    blocks.pop((x, wl + 1, z), None)
+            else:
+                blocks[(x, wl + 1, z)] = P("grass_block", snowy="false") if rng.random() < 0.7 else P("moss_block")
+                blocks.pop((x, wl + 2, z), None)
+    # duck house: a little hut on legs with a ramp
+    for dx in (0, 1):
+        blocks[(ix + dx, wl + 2, iz)] = P("spruce_planks")
+        blocks[(ix + dx, wl + 3, iz)] = P("spruce_slab", type="bottom")
+    blocks[(ix, wl + 2, iz)] = P("spruce_trapdoor", facing="south", half="bottom", open="true")
+    blocks[(ix + 1, wl + 2, iz + 1)] = P("spruce_stairs", facing="north", half="bottom", shape="straight")
+    for yy in range(wl + 2, wl + 5):                           # a small tree behind it
+        blocks[(ix - 1, yy, iz - 1)] = P("oak_log", axis="y")
+    for dz in range(-2, 3):
+        for dx in range(-2, 3):
+            for dy in (0, 1, 2):
+                if abs(dx) + abs(dz) + dy * 1.2 <= 3.2 and (dx, dz, dy) != (0, 0, 0):
+                    blocks.setdefault((ix - 1 + dx, wl + 4 + dy, iz - 1 + dz), P("oak_leaves", persistent="true"))
+    # benches on the road side, backs to the road, and a sign
+    ring = np.argwhere(open_ & (d_out >= 4) & (d_out < 5))
+    ring = ring[np.argsort(d_road[ring[:, 0], ring[:, 1]])]
+    seats = []
+    for a2, c2 in ring:
+        if len(seats) == 4 or any(abs(a2 - s[0]) + abs(c2 - s[1]) < 9 for s in seats):
+            continue
+        seats.append((a2, c2))
+        x, z, g = x0 + c2, z0 + a2, int(ground[z0 + a2, x0 + c2])
+        ddx, ddz = c - c2, a - a2                              # towards the island
+        back = ("west" if ddx > 0 else "east") if abs(ddx) > abs(ddz) else ("north" if ddz > 0 else "south")
+        along = (0, 1) if back in ("west", "east") else (1, 0)
+        for k in (-1, 0, 1) if len(seats) < 4 else ():
+            xx, zz = x + along[0] * k, z + along[1] * k
+            blocks[(xx, int(ground[zz, xx]) + 1, zz)] = P("spruce_stairs", facing=back, half="bottom", shape="straight")
+        if len(seats) == 4:
+            sign_post(G, P, blocks, x, g + 1, z, {"west": 12, "east": 4, "north": 0, "south": 8}[back],
+                      ["Emmer Green", "Pond", "Please don't", "feed bread"])
+    # ducks and frogs
+    spots = np.argwhere(water & (d_in <= 3)) 
+    n = {"chicken": 0, "frog": 0}
+    for kind, count in (("chicken", 8), ("frog", 3)):
+        for a2, c2 in spots[rng.choice(len(spots), count, replace=False)]:
+            e = {"id": "minecraft:" + kind, "Pos": [x0 + c2 + 0.5, float(wl + 1), z0 + a2 + 0.5],
+                 "Motion": [0.0, 0.0, 0.0], "Rotation": [anvil_float(rng.uniform(0, 360)), anvil_float(0)],
+                 "UUID": lock.uuid_ints(), "OnGround": lock.anvil.Byte(0), "Air": lock.anvil.Short(300),
+                 "FallDistance": anvil_float(0), "Fire": lock.anvil.Short(-1), "Health": anvil_float(4 if kind == "chicken" else 10),
+                 "PersistenceRequired": lock.anvil.Byte(1), "Invulnerable": lock.anvil.Byte(1), "PortalCooldown": 0}
+            if kind == "chicken":
+                e["CustomName"] = "Duck"
+            lock.add_entity(G, e)
+            n[kind] += 1
+    print(f"duck pond: island at {ix},{iz}, water level {wl}, {len(fence)} fence posts, {len(seats) - 1} benches, {n}")
     return block_stamp(blocks)

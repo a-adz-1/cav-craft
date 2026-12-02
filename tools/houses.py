@@ -501,6 +501,9 @@ def prepare(G, P, layers, lidar, buildings):
             xx_, zz_ = int(nd["pt"][0] - _E0), int(_N1 - nd["pt"][1])
             if 0 <= zz_ < H and 0 <= xx_ < W and bid[zz_, xx_]:
                 shop_names.setdefault(buildings[bid[zz_, xx_]]["id"], tt["name"])
+    import shops
+    from box import E0 as _E0, N1 as _N1
+    shop_units = shops.units_by_building(json.load(open("build/osm.json")), bid, buildings, _E0, _N1)
     comp, ncomp = ndimage.label(bid > 0)
     lead = ndimage.minimum(bid, comp, index=np.arange(1, ncomp + 1)) if ncomp else np.zeros(0)
 
@@ -619,7 +622,7 @@ def prepare(G, P, layers, lidar, buildings):
         # shopfronts: glazed ground floor with a coloured fascia on the road side of shops, pubs, cafés
         shop_colour = (lm or {}).get("shopfront")
         fascias = st.get("fascias") or FASCIAS      # the street's own, where Street View saw them
-        if not shop_colour and (kind in ("retail", "commercial", "supermarket") or t.get("shop") or
+        if not shop_colour and (kind in ("retail", "commercial", "supermarket") or t.get("shop") or i in shop_units or
                                 t.get("amenity") in ("pub", "cafe", "restaurant", "bar", "fast_food", "bank",
                                                      "pharmacy", "post_office")):
             shop_colour = fascias[(h >> 7) % len(fascias)]
@@ -768,7 +771,11 @@ def prepare(G, P, layers, lidar, buildings):
                                                                 shape="straight")
         # inside: a staircase up to the first floor along one wall, and a few furnishings per floor
         stair_xz = set()
-        if kind in HOUSE_KINDS and not big and not lm and ey - fl >= 5:
+        if i in shop_units and ws != 1:                      # a shop: fitted out for what it sells, no stairs
+            rd = roadish[z0:z1, x0:x1]
+            shops.fit(G, P, blocks, inside, edge, bid[z0:z1, x0:x1] != 0, x0, z0, fl, shop_units[i],
+                      ndimage.distance_transform_edt(~rd) if rd.any() else np.zeros(rd.shape), h, stats, top)
+        elif kind in HOUSE_KINDS and not big and not lm and ey - fl >= 5:
             stats["two_storey"] = stats.get("two_storey", 0) + 1
             inner = inside & ~edge
             cells = np.argwhere(inner & ndimage.binary_dilation(edge))   # just inside the walls
