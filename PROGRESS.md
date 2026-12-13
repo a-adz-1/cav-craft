@@ -576,3 +576,12 @@ Pushed 643d1ae, uploaded the rebuilt world to release v0.1 (43 MB), and swapped 
   Also skipped: owner-blurred homes on Netley Close (14, 23) and Chaucer Close 12-24, where every view shows the same gable end.
 - 1517 homes now carry a seen look; the build counts 1696 walls from sight and 182 hidden halves.
   The checks are unchanged.
+
+### Emmer Green and the Heights house by house: four more streets (2026-12-13)
+- Street View, home by home: Galsworthy Drive 65 (1960s link-detached and terraces, many with white upper
+  panels), Buckingham Drive 25 (council semis and flats; green tile-hung upper floors), Scott Close 15
+  (tile-hung 1960s terraces, 1980s brick terraces), Uplands Road 26 (Edwardian red brick with bays, some boarded and rendered).
+- New wall `green_tile_hung` (green terracotta) for the Buckingham Drive council houses.
+- Skipped: Scott Close 8-10 and 47-53, where every view shows the same gable end.
+- 1648 homes now carry a seen look; the build counts 1843 walls from sight and 198 hidden halves.
+  The checks are unchanged.
