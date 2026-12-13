@@ -519,3 +519,12 @@ Pushed 643d1ae, uploaded the rebuilt world to release v0.1 (43 MB), and swapped 
   upper storeys, cream-rendered mock-Tudor.
 - houses.py: a half of a semi or terrace that couldn't be seen takes its seen partner's look; a seen mock-Tudor
   upper keeps its own colour; seen corner dressings beat the street's random ones.
+
+### Caversham Heights house by house: the Woodcote Road side (2026-12-13)
+- Street View, home by home: Woodcote Road 70, Upper Woodcote Road 48, Woodcote Way 67, The Warren 11 (mostly
+  hidden in trees), St Peter's Avenue 34. Views from a panorama more than 45 m away are skipped (some OSM
+  homes snap to the wrong stretch of road). 473 homes now carry a seen look; the build counts 524 walls from
+  sight plus 52 hidden halves that take their partner's.
+- house_seen.py merge reads the street's .tsv; repeated house numbers (St Peter's Avenue spans three roads)
+  are told apart as "number/last five digits of the OSM id".
+- Checks: road 0 drops; shops 158/157/1/0; doors 1 blocked; glass 1 (all as before).

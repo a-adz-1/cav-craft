@@ -6,8 +6,8 @@
     house_seen.py merge <Street_Name>                # reads .downloads/ref/sv/houses/<Street>_seen.txt
         -> docs/house_looks.json (walls, upper, tudor, quoins, roof_seen; seen = street_view)
 
-seen.txt lines: number walls upper tudor quoins roof, "-" for none or unseen; the number is the label in the
-thumbs file (or the end of the osm id for an unnumbered house). Images stay in .downloads, never committed.
+seen.txt lines: number walls upper tudor quoins roof, "-" for none or unseen; the number is the gallery label: the
+house number, or "number/" plus the end of the osm id where a number repeats or is missing. Images stay in .downloads, never committed.
 """
 import csv
 import json
@@ -43,15 +43,15 @@ def thumbs(street, panos_fn):
 
 
 def merge(street):
-    rows = list(csv.DictReader(open(f"{DIR}/{street}_thumbs.tsv"), delimiter="\t"))
-    num2osm = {r["number"]: r["osm"] for r in rows if r["number"]}
+    rows = list(csv.DictReader(open(f"{DIR}/{street}.tsv"), delimiter="\t"))
+    num2osm = {r["number"]: r["osm"] for r in rows if r["number"] and sum(q["number"] == r["number"] for q in rows) == 1}
     d = json.load(open(LOOKS))
     n = 0
     for ln in open(f"{DIR}/{street}_seen.txt"):
         if ln.startswith("#") or not ln.strip():
             continue
         num, walls, upper, tudor, quoins, roof = ln.split()
-        o = num2osm.get(num) or next(r["osm"] for r in rows if r["osm"].endswith(num))
+        o = num2osm.get(num) or next(r["osm"] for r in rows if r["osm"].endswith(num.split("/")[-1]))
         e = d.setdefault(o, {})
         for k in ("walls", "upper", "tudor", "quoins", "roof_seen"):
             e.pop(k, None)
