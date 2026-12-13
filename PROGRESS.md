@@ -453,3 +453,4 @@ Pushed 643d1ae, uploaded the rebuilt world to release v0.1 (43 MB), and swapped 
   - **St Anne's Well** redone from the user's photos: a round brick drum (wall corners) two courses high with a pale plaque above the drinking bowl, a domed iron cage, a round brick step to walk round, a close-board fence behind, a bench and the big tree beside it; stood a few blocks west on level ground. README teleport /tp 3168 56 3161.
   - Checks: road_check 0 drops; shop_check 157/156/1/0; glass_check 49 faults in 25 places (unchanged); door_check 95 (from 1,314). Looked at in the game: the well, Star Road, a Church Street pavement.
   - Show-and-tell book, poster and flyer now use in-game photos (docs/showtell/).
+  - Book: the school page now says "It has a big playground and a games court." (user: no need to mention solar panels).

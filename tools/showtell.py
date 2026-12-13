@@ -23,7 +23,7 @@ INK = (30, 34, 30)
 PAGES = [
     ("town", "My town in Minecraft", "This is Caversham in Minecraft.", "It was made from real maps of our town."),
     ("school", "The Heights Primary School", "This is The Heights Primary School.",
-     "It has a green roof with solar panels."),
+     "It has a big playground and a games court."),
     ("wonderland", "Winter Wonderland", "This is Winter Wonderland.", "It has a big wheel and an ice rink."),
     ("lock", "Caversham Lock", "This is Caversham Lock.", "It lifts boats up and down the river."),
     ("centre", "Caversham centre", "This is the middle of Caversham.", "It has shops and a clock tower."),
