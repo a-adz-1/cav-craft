@@ -1062,7 +1062,32 @@ def prepare(G, P, layers, lidar, buildings):
     missed = [b_ for b_ in buildings[1:] if b_ and b_["id"] not in plaqued
               and (b_["tags"].get("addr:housenumber") or b_["tags"].get("addr:housename"))
               and b_["tags"].get("building") in HOUSE_KINDS]
-    print("numbered homes without a plaque:", len(missed), [b_["id"] for b_ in missed[:12]])
+    # the rest (too small or odd for a front door): a plaque on the outside wall nearest a road or path
+    rd_d, (rd_z, rd_x) = ndimage.distance_transform_edt(~roadish, return_indices=True)
+    idx_of = {b_["id"]: i_ for i_, b_ in enumerate(buildings) if b_}
+    late = 0
+    for b_ in missed:
+        zz, xx = np.nonzero(bid == idx_of[b_["id"]])
+        best = None
+        for z, x in zip(zz, xx):
+            for name, (dx, dz) in DIRS.items():
+                X, Z = x + dx, z + dz
+                if not (0 <= Z < H and 0 <= X < W) or bid[Z, X] or (X, int(base[z, x]) + 2, Z) in blocks:
+                    continue
+                d_ = rd_d[Z, X]
+                if best is None or d_ < best[0]:
+                    best = (d_, X, Z, name, int(base[z, x]))
+        if best:
+            t = b_["tags"]
+            num = t.get("addr:housenumber")
+            lines = [w_ for w_ in (t.get("addr:housename") or "").split()][:2] + ([num_text(num)] if num else [])
+            _, X, Z, name, fl = best
+            blocks[(X, fl + 2, Z)] = P("dark_oak_wall_sign", facing=name)
+            G.setdefault("sign_texts", []).append((int(X), fl + 2, int(Z), lines, "white"))
+            plaqued.add(b_["id"])
+            late += 1
+    missed = [b_ for b_ in missed if b_["id"] not in plaqued]
+    print("late plaques:", late, "numbered homes without a plaque:", len(missed), [b_["id"] for b_ in missed[:12]])
     print("roofs:", stats)
     G["h_blocks"] = blocks
     front_paths(G, surface, bid)

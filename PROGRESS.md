@@ -473,3 +473,12 @@ Pushed 643d1ae, uploaded the rebuilt world to release v0.1 (43 MB), and swapped 
   brick pier where a wall is cut short; no kerb slabs on the pavement in front (new `G["no_kerb"]` boxes).
 - The fence skips buildings and doorways. Book photo retaken. Checks: road 0, shops 157/156/1/0, glass 49, doors 40.
 - 2026-12-13 Released the realism pass 2 and well build: pushed a0ae111, Cavcraft.zip (45 MB) uploaded to v0.1, swapped onto the server (nobody in Cavcraft; no log errors).
+
+### Joined-up fences and walls, last plaques (2026-12-13)
+- Mapped fences and walls are drawn 4-connected (a diagonal step gets its corner) and scraps under 3 blocks between
+  gaps are dropped; they skip car parks as well as roads and paving.
+- They're stamped after the allotments, so crop beds no longer cut the cobblestone walls into pieces.
+- Skate parks mapped with a fence (Clayfield Copse) get one joined all round the rim instead of the ramps cutting it up.
+- Catch-all plaques: homes too small or odd for a front door get a number/name sign on the outside wall nearest a
+  road. Numbered homes without a plaque: 21 -> 2.
+- Checks: road 0 drops; shops 157/156/1/0; glass 49 -> 18 faults; doors 38 one-way of 11,347.

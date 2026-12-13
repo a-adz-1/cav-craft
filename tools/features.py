@@ -49,7 +49,7 @@ def setup(G, P, lidar):
     G["stamps"].append(swans(G, P))
     G["stamps"].extend(streets(G, P))
     G["stamps"].append(credits_sign(G, P))
-    G["stamps"].append(barriers(G, P))
+    bar_stamp = barriers(G, P)
     G["stamps"].append(structures(G, P, lidar))
     moorings(G, P)
     animals(G, P)
@@ -63,6 +63,7 @@ def setup(G, P, lidar):
     G["stamps"].append(car_parks(G, P))
     G["stamps"].insert(1, countryside(G, P))
     G["stamps"].append(allotments(G, P))
+    G["stamps"].append(bar_stamp)        # mapped fences and walls after the allotments, so crops don't cut them
     G["stamps"].append(crossings(G, P))
     G["stamps"].append(island_paths(G, P))
     G["stamps"].append(winter_wonderland(G, P))
@@ -737,18 +738,33 @@ def barriers(G, P):
     conn = {kinds["wall"][0]: {}, kinds["fence"][0]: {}}
     for ln in osm["lines"]:
         k = kinds.get(ln["tags"].get("barrier"))
-        if not k:
+        if not k or ln["tags"].get("sport") == "skateboard":            # the skate park draws its own
             continue
         blk, height = k
         pts = np.array([xz(e, n) for e, n in ln["pts"]], float)
+        path = []                    # the line's cells in order, 4-connected (a diagonal step gets its corner)
         for a, b in zip(pts[:-1], pts[1:]):
             L = max(1, int(np.hypot(*(b - a)) * 2))
             for t in np.linspace(0, 1, L + 1):
                 x, z = (int(round(v)) for v in a + (b - a) * t)
-                if not (0 <= x < Ww and 0 <= z < Hh) or not G["mask"][z, x]:
+                if path and (x, z) == path[-1]:
                     continue
-                if G["water"][z, x] != -999 or G["building"][z, x] or G["surface"][z, x] in (3, 4, 9):
-                    continue    # never across water, houses or roads (gaps where OSM crosses them)
+                if path and abs(x - path[-1][0]) == 1 == abs(z - path[-1][1]):
+                    path.append((x, path[-1][1]))
+                path.append((x, z))
+        runs, run = [], []           # stretches between gaps (water, houses, roads, paving)
+        for x, z in path:
+            if (0 <= x < Ww and 0 <= z < Hh) and G["mask"][z, x] and G["water"][z, x] == -999 \
+                    and not G["building"][z, x] and G["surface"][z, x] not in (3, 4, 8, 9):
+                run.append((x, z))
+            elif run:
+                runs.append(run)
+                run = []
+        runs.append(run)
+        for run in runs:
+            if len(set(run)) < 3:     # a scrap left between two gaps: a lone post, not a fence
+                continue
+            for x, z in run:
                 g = int(G["ground"][z, x])
                 for dy in range(1, height + 1):
                     if blk in conn:
@@ -1473,8 +1489,15 @@ def leisure(G, P):
             uu = (np.stack([xs, zs], 1) - c) @ vt[0]
             vv = (np.stack([xs, zs], 1) - c) @ vt[1]
             ax = int(np.argmax(np.abs(vt[0])))                         # long axis is x (0) or z (1)
+            from scipy import ndimage
+            rim = inside & ~ndimage.binary_erosion(inside, np.ones((3, 3), bool))   # its own fence, joined all round
+            fence = {}
             for z, x, u, v in zip(zs, xs, uu, vv):
                 x, z = int(x), int(z)
+                if rim[z, x] and t.get("barrier") == "fence":             # only where one is mapped
+                    blocks[(x, g, z)] = P("smooth_stone")
+                    fence[(x, g + 1, z)] = True
+                    continue
                 for y in range(g + 1, g + 4):
                     blocks.setdefault((x, y, z), P("air"))
                 blocks[(x, g, z)] = P("smooth_stone")
@@ -1491,6 +1514,8 @@ def leisure(G, P):
                 elif abs(u) < 2.5 and abs(v - 2) < 0.5:
                     blocks[(x, g + 1, z)] = P("iron_bars", north="false", south="false", east="false", west="false",
                                               waterlogged="false")
+            import houses
+            blocks.update(houses.connect(fence, "oak_fence", P, wall=False))
             G["surface"][inside] = 9                                    # paved: no grass tufts
             stats["skate parks"] = stats.get("skate parks", 0) + 1
         elif kind == "swimming_pool":
