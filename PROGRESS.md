@@ -482,3 +482,4 @@ Pushed 643d1ae, uploaded the rebuilt world to release v0.1 (43 MB), and swapped 
 - Catch-all plaques: homes too small or odd for a front door get a number/name sign on the outside wall nearest a
   road. Numbered homes without a plaque: 21 -> 2.
 - Checks: road 0 drops; shops 157/156/1/0; glass 49 -> 18 faults; doors 38 one-way of 11,347.
+- 2026-12-13 Released the joined-up fences and plaques build: pushed 84246d1, Cavcraft.zip (45 MB) uploaded to v0.1, swapped onto the server (both players were in finnland; no log errors).
