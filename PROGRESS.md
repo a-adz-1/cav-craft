@@ -554,3 +554,11 @@ Pushed 643d1ae, uploaded the rebuilt world to release v0.1 (43 MB), and swapped 
   Chase 25. Highdown Avenue has almost no Street View coverage, so it was skipped. Eric Avenue 24 and 26 are owner-blurred and skipped.
   1365 homes now carry a seen look; the build counts 1519 walls from sight and 157 hidden halves.
 - Checks: road 0 drops; shops 158/157/1/0; doors 1 blocked; glass 1 (unchanged).
+
+### Miller & Carter, Kidmore Road, made to match Street View (2026-12-13)
+- Street View shows a 1920s roadhouse: charcoal-painted centre block with white sash windows and a gold name board,
+  red-brick wings either side, red-brown clay-tile hipped roofs, two full storeys.
+- Landmark now: polished-deepslate centre with brick wings, measured along the whole building's long axis
+  so the LiDAR-split wings agree. Granite clay-tile roof (new `clay_tile`) so the roof no longer blends into the walls.
+  Eaves forced to 7 m (the LiDAR read 5.6 under the overhang). No glazed shopfront, just the name sign in yellow.
+- Checks unchanged: road 0 drops; shops 158/157/1/0; doors 1 blocked; glass 1.

@@ -26,6 +26,7 @@ ROOFS = {
     "red_tile": ("bricks", "brick_stairs", "brick_slab"),
     "dark_tile": ("red_nether_bricks", "red_nether_brick_stairs", "red_nether_brick_slab"),
     "brown_tile": ("mud_bricks", "mud_brick_stairs", "mud_brick_slab"),
+    "clay_tile": ("granite", "granite_stairs", "granite_slab"),
     "grey_tile": ("cobbled_deepslate", "cobbled_deepslate_stairs", "cobbled_deepslate_slab"),
     "flat": ("gray_concrete", None, None),
     "felt": ("blackstone", "blackstone_stairs", "blackstone_slab"),
@@ -35,7 +36,7 @@ WALLS = {
     "white_render": "white_concrete", "cream_render": "smooth_sandstone", "pebbledash": "diorite",
     "stone": "stone_bricks", "concrete": "light_gray_concrete", "timber": "spruce_planks",
     "tile_hung": "red_terracotta", "glass": "light_blue_stained_glass", "flint": "andesite",
-    "sandstone": "smooth_sandstone", "painted_teal": "cyan_terracotta", "weatherboard": "birch_planks",
+    "sandstone": "smooth_sandstone", "painted_teal": "cyan_terracotta", "painted_grey": "polished_deepslate", "weatherboard": "birch_planks",
 }
 FASCIAS = ["black_concrete", "blue_concrete", "green_concrete", "red_concrete", "white_concrete", "cyan_concrete",
            "gray_concrete", "purple_concrete", "orange_concrete"]
@@ -604,6 +605,7 @@ def prepare(G, P, layers, lidar, buildings):
         return z0, z1, x0, x1, inside, fl, top - fl, edge, bid[z0:z1, x0:x1] > 0
 
     shared = shared_roofs(buildings, bid, crop)
+    wings_axis = {}
     for i in range(1, n):
         c_ = crop(i)
         if c_ is None:
@@ -620,6 +622,8 @@ def prepare(G, P, layers, lidar, buildings):
             # landmarks: gabled; a tower's height mustn't set the nave's ridge
             rkind, eave, ridge, d = fit_roof(rel, inside, edge, attached, force=lm.get("roof_kind", "gable"),
                                              ridge_pct=70 if "tower" in lm else 95)
+            if lm.get("eave") and eave >= 5:            # LiDAR eaves read low under deep overhangs; single-storey backs stay
+                eave, ridge = lm["eave"], max(ridge, lm["eave"] + 3)
         elif i in shared:
             rkind, eave, ridge = shared[i][0], shared[i][1] - fl, shared[i][2] - fl
             d = fit_roof(rel, inside, edge, attached, force=rkind)[3] if rkind != "flat" else np.zeros_like(rel)
@@ -686,6 +690,22 @@ def prepare(G, P, layers, lidar, buildings):
         roofY[sub] = np.where(inside, top, roofY[sub])
         base[sub] = np.where(inside, fl, base[sub])
         wallmat[sub] = np.where(inside, P(WALLS[wname]), wallmat[sub])
+        if lm and lm.get("wings"):          # brick wings either side of a painted centre block: measured along the
+            wg = lm["wings"]                 # whole building's long axis, so every split-off wing agrees
+            if b["id"] not in wings_axis:
+                ids = [j for j in range(1, len(buildings)) if buildings[j]["id"] == b["id"]]
+                zz_, xx_ = np.nonzero(np.isin(bid, ids))
+                pts_ = np.c_[xx_, zz_].astype(float)
+                m_ = pts_.mean(0)
+                ax_ = np.linalg.eigh((pts_ - m_).T @ (pts_ - m_))[1][:, -1]
+                wings_axis[b["id"]] = (m_, ax_, np.abs((pts_ - m_) @ ax_).max())
+            m_, ax_, L_ = wings_axis[b["id"]]
+            zz_, xx_ = np.nonzero(inside)
+            along = (np.c_[x0 + xx_, z0 + zz_] - m_) @ ax_
+            far = np.abs(along) > wg["centre"] * L_
+            wm_ = wallmat[sub].copy()
+            wm_[zz_[far], xx_[far]] = P(WALLS[wg["walls"]])
+            wallmat[sub] = wm_
         if uname and uname != wname:
             upmat[sub] = np.where(inside, P(WALLS[uname]), upmat[sub])
         # grey-brick terraces: red brick band at every floor and over the windows
@@ -729,6 +749,8 @@ def prepare(G, P, layers, lidar, buildings):
                     if pf:
                         blocks[(X, fl + 1, Z)] = blocks[(X, fl + 2, Z)] = P(pf)
                     continue
+                if lm and lm.get("sign_only"):              # sash windows, just the name board
+                    continue
                 blocks[(X, fl + 1, Z)] = P("glass") if (X + Z) % 4 else P("dark_oak_planks")
                 blocks[(X, fl + 2, Z)] = P("glass") if (X + Z) % 4 else P("dark_oak_planks")
                 blocks[(X, fl + 3, Z)] = P(shop_colour)
@@ -759,7 +781,8 @@ def prepare(G, P, layers, lidar, buildings):
                                 else:
                                     cur = (cur + " " + w_).strip()
                             lines = ([l_ for l_ in lines + [cur] if l_][:3 if snum else 4]) + ([snum] if snum else [])
-                            G.setdefault("sign_texts", []).append((SX, int(fl) + 3, SZ, lines))
+                            G.setdefault("sign_texts", []).append((SX, int(fl) + 3, SZ, lines) +
+                                                                  (((lm or {}).get("sign_colour"),) if (lm or {}).get("sign_colour") else ()))
                             stats["named"] = stats.get("named", 0) + 1
                             if snum:
                                 plaqued.add(b["id"])

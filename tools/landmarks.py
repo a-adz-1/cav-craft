@@ -108,10 +108,13 @@ LANDMARKS = {
     # parapet, flat roof
     "w140485594": {"name": "New Testament Church Of God", "walls": "cream_render", "roof": "flat",
                    "dress": "smooth_quartz", "windows": "house", "band": 4, "parapet": "sandstone_wall"},
-    # Miller & Carter (The Grosvenor), Kidmore Road (Mapillary): a 1920s roadhouse, red brick with a white
-    # rendered centre and upper storey, dark plain-tile hipped roofs, brick stacks
-    "w150801312": {"name": "Miller & Carter", "walls": "red_brick", "upper": "white_render", "roof": "dark_tile",
-                   "roof_kind": "hip", "dress": "bricks", "windows": "house", "stacks": 10},
+    # Miller & Carter (The Grosvenor), Kidmore Road (Street View): a 1920s roadhouse whose centre block is
+    # painted charcoal with white sash windows and a gold name board, red-brick wings either side, red-brown
+    # clay plain-tile hipped roofs, brick stacks
+    "w150801312": {"name": "Miller & Carter", "walls": "painted_grey",
+                   "wings": {"walls": "red_brick", "centre": 0.35},
+                   "roof": "clay_tile", "roof_kind": "hip", "eave": 7, "dress": "bricks", "windows": "house", "stacks": 10,
+                   "shopfront": "gray_concrete", "sign_only": True, "sign_colour": "yellow"},
     # Reading Crematorium, All Hallows Road (Commons photos; 1932): red brick with brick quoins, red clay
     # tiled roofs, a lead-covered dome with a lantern over the chapel
     "w80222820": {"name": "Reading Crematorium", "walls": "red_brick", "roof": "red_tile", "roof_kind": "hip",
