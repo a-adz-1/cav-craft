@@ -472,3 +472,4 @@ Pushed 643d1ae, uploaded the rebuilt world to release v0.1 (43 MB), and swapped 
 - A clear lawn round it: neighbours' garden walls and hedges cleared (features' air beats the houses' stamp), with a
   brick pier where a wall is cut short; no kerb slabs on the pavement in front (new `G["no_kerb"]` boxes).
 - The fence skips buildings and doorways. Book photo retaken. Checks: road 0, shops 157/156/1/0, glass 49, doors 40.
+- 2026-12-13 Released the realism pass 2 and well build: pushed a0ae111, Cavcraft.zip (45 MB) uploaded to v0.1, swapped onto the server (nobody in Cavcraft; no log errors).
