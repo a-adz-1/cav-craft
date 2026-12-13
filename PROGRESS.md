@@ -562,3 +562,7 @@ Pushed 643d1ae, uploaded the rebuilt world to release v0.1 (43 MB), and swapped 
   so the LiDAR-split wings agree. Granite clay-tile roof (new `clay_tile`) so the roof no longer blends into the walls.
   Eaves forced to 7 m (the LiDAR read 5.6 under the overhang). No glazed shopfront, just the name sign in yellow.
 - Checks unchanged: road 0 drops; shops 158/157/1/0; doors 1 blocked; glass 1.
+- Follow-up: one central front gable (charcoal, white quartz coping, 9 wide) carries the yellow "Miller & Carter
+  Steakhouse" board instead of the fascia sign (`gables` takes `count` and `cope`, and returns the apex spot). New window
+  style `sash` puts a white head and sill on each window. White sides as well read as pillars, so they were dropped.
+  The checks are unchanged.

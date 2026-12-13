@@ -765,7 +765,7 @@ def prepare(G, P, layers, lidar, buildings):
                 # the shop's real name on a sign on the fascia, facing the street
                 sname = t.get("name") or (shop_names.get(b["id"]) if not b.get("part") else None)
                 snum = num_text(t.get("addr:housenumber"))
-                if sname or snum:
+                if (sname or snum) and not (lm or {}).get("gables", {}).get("sign"):   # else it goes on the gable
                     fz, fx = np.argwhere(front)[len(np.argwhere(front)) // 2]
                     for name_, (dx, dz) in DIRS.items():
                         a_, c_ = fz + dz, fx + dx
@@ -788,7 +788,7 @@ def prepare(G, P, layers, lidar, buildings):
                                 plaqued.add(b["id"])
                             break
         church = kind in ("church", "chapel") or t.get("amenity") == "place_of_worship" or bool(lm and lm.get("church"))
-        ws = {"lancet": 1, "tall": 2}.get(lm.get("windows"), 0) if lm else (1 if church else 2 if st.get("family") == "school" else 0)
+        ws = {"lancet": 1, "tall": 2, "sash": 4}.get(lm.get("windows"), 0) if lm else (1 if church else 2 if st.get("family") == "school" else 0)
         if kind in ("garage", "garages"):
             ws = 3   # no windows
         if ws:
@@ -850,8 +850,14 @@ def prepare(G, P, layers, lidar, buildings):
                         for dy in range(2, 6):
                             blocks[(x0 + xl, g0 + dy, z0 + zl)] = P("spruce_leaves", persistent="true")
             if lm.get("gables") and not b.get("part"):
+                gs = lm["gables"]
+                cen = [] if gs.get("sign") else None
                 landmarks.gables(P, blocks, inside, edge, bid, x0, z0, top, P(WALLS[wname]), P(full),
-                                 P(lm["dress"] or WALLS[wname]), lm["gables"])
+                                 P(gs.get("cope") or lm["dress"] or WALLS[wname]), gs, cen)
+                for SX, SY, SZ, side in (cen or [])[:1]:          # the name board up on the gable
+                    blocks[(SX, SY, SZ)] = P("dark_oak_wall_sign", facing=side)
+                    G.setdefault("sign_texts", []).append((SX, SY, SZ, gs["sign"]) +
+                                                          ((lm["sign_colour"],) if lm.get("sign_colour") else ()))
             if lm.get("ivy"):
                 ivy(P, blocks, edge, bid, G["ground"], x0, z0, fl, top, lm["ivy"])
             if lm.get("stacks"):
@@ -1212,6 +1218,7 @@ def stamp_factory(G, P):
     global STAINED
     STAINED = np.array([P(c + "_stained_glass") for c in ("blue", "red", "yellow", "blue", "purple", "light_blue")])
     sill_block = P("smooth_stone")
+    white = P("smooth_quartz")
     proud = P("smooth_stone_slab", type="top", waterlogged="false")
     glass, floor = P("gray_stained_glass"), P("oak_planks")   # reads dark from outside like real windows, lets daylight in
     by_chunk = {}
@@ -1246,7 +1253,7 @@ def stamp_factory(G, P):
             Z = np.arange(16)[None, :, None] + z0
             ws = G["h_win"][sl][None]
             outer = G["h_out"][sl][None]
-            win = G["h_wok"][sl][None] & (ws == 0) & ((rel % 3 == 1) | (rel % 3 == 2))
+            win = G["h_wok"][sl][None] & ((ws == 0) | (ws == 4)) & ((rel % 3 == 1) | (rel % 3 == 2))
             # churches: tall narrow lancets; civic: tall mullioned pairs
             win |= outer & (ws == 1) & (rel >= 2) & (rel <= 5) & ((X + Z) % 3 == 1)
             win |= outer & (ws == 2) & ((rel % 4 == 1) | (rel % 4 == 2) | (rel % 4 == 3)) & ((X + Z) % 3 != 0)
@@ -1254,6 +1261,13 @@ def stamp_factory(G, P):
             b[:] = np.where(placed, glass, b)
             # churches: stained glass in the lancets
             b[:] = np.where(placed & (ws == 1), STAINED[(X * 7 + Y * 3 + Z * 5) % len(STAINED)], b)
+            # sash windows: a white head and sill on each (white sides too read as pillars between windows)
+            sash = placed & (ws == 4)
+            if sash.any():
+                ring = np.zeros_like(sash)
+                ring[1:] |= sash[:-1]
+                ring[:-1] |= sash[1:]
+                b[:] = np.where(ring & ~placed & walls[None] & ((b == wall[None]) | (b == up[None])), white, b)
             # pale sills under and lintels over the windows, on brick walls only
             brickish = np.isin(wall, BRICK_WALLS)[None]
             lintel, sill = np.zeros_like(placed), np.zeros_like(placed)

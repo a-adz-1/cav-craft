@@ -113,8 +113,10 @@ LANDMARKS = {
     # clay plain-tile hipped roofs, brick stacks
     "w150801312": {"name": "Miller & Carter", "walls": "painted_grey",
                    "wings": {"walls": "red_brick", "centre": 0.35},
-                   "roof": "clay_tile", "roof_kind": "hip", "eave": 7, "dress": "bricks", "windows": "house", "stacks": 10,
-                   "shopfront": "gray_concrete", "sign_only": True, "sign_colour": "yellow"},
+                   "roof": "clay_tile", "roof_kind": "hip", "eave": 7, "dress": "bricks", "stacks": 10,
+                   "shopfront": "gray_concrete", "sign_only": True, "sign_colour": "yellow", "windows": "sash",
+                   "gables": {"sides": ["east"], "width": 9, "depth": 5, "count": 1, "cope": "smooth_quartz",
+                              "sign": ["Miller &", "Carter", "Steakhouse"]}},
     # Reading Crematorium, All Hallows Road (Commons photos; 1932): red brick with brick quoins, red clay
     # tiled roofs, a lead-covered dome with a lantern over the chapel
     "w80222820": {"name": "Reading Crematorium", "walls": "red_brick", "roof": "red_tile", "roof_kind": "hip",
@@ -279,9 +281,10 @@ def dressings(P, blocks, inside, edge, x0, z0, fl, topgrid, spec):
                 blocks[(x0 + xl, y, z0 + zl)] = dress
 
 
-def gables(P, blocks, inside, edge, bid, x0, z0, topgrid, wall, roof, cope, spec):
+def gables(P, blocks, inside, edge, bid, x0, z0, topgrid, wall, roof, cope, spec, centres=None):
     """Gables standing up from the eaves along the straight stretches of the walls facing spec["sides"]: a
-    triangle of wall `width` wide with a window, a coping, and a short ridge running back into the roof."""
+    triangle of wall `width` wide with a window, a coping, and a short ridge running back into the roof.
+    spec["count"] caps the gables per wall (centred); centres collects (x, y, z, side) just outside each apex wall."""
     side_dirs = {"north": (0, -1), "south": (0, 1), "east": (1, 0), "west": (-1, 0)}
     w, depth = spec.get("width", 7), spec.get("depth", 4)
     half = w // 2
@@ -300,7 +303,7 @@ def gables(P, blocks, inside, edge, bid, x0, z0, topgrid, wall, roof, cope, spec
                 if k == len(pos) or pos[k] != pos[k - 1] + 1:
                     seg = pos[start:k]
                     start = k
-                    count = len(seg) // (w + 2)
+                    count = min(len(seg) // (w + 2), spec.get("count", 99))
                     gap = (len(seg) - count * w) // (count + 1) if count else 0
                     for g in range(count):
                         first = seg[0] + gap * (g + 1) + w * g
@@ -310,7 +313,9 @@ def gables(P, blocks, inside, edge, bid, x0, z0, topgrid, wall, roof, cope, spec
                             for y in range(base, base + rise):
                                 blocks[(x0 + xl, y, z0 + zl)] = wall
                             if j == half:
-                                for y in range(base + 1, base + rise - 1):
+                                if centres is not None:
+                                    centres.append((int(x0 + xl + dx), int(base + 1), int(z0 + zl + dz), side))
+                                for y in range(base + 1 + (centres is not None), base + rise - 1):
                                     blocks[(x0 + xl, y, z0 + zl)] = P("gray_stained_glass")
                             blocks[(x0 + xl, base + rise, z0 + zl)] = cope
                             for d in range(1, depth + 1):
