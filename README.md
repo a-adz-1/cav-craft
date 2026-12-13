@@ -47,7 +47,7 @@ Places worth a visit (`/tp x y z`):
 | Clearwater Court (Thames Water) | `/tp 3735 50 4235` |
 | Albert Road Park | `/tp 2470 72 2370` |
 | The Heights Primary School | `/tp 1845 73 2375` |
-| St Anne's Well, Priest Hill | `/tp 3173 56 3163` |
+| St Anne's Well, Priest Hill | `/tp 3168 56 3161` |
 | Mapledurham Playing Fields | `/tp 1900 71 2580` |
 
 ![The whole world from above](docs/preview-world.png)

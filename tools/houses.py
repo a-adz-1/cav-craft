@@ -314,6 +314,33 @@ def big_interior(P, blocks, inside, edge, top, x0, z0, fl, school):
     return flights
 
 
+def doorstep(P, blocks, G, X, Z, dx, dz, fl, name):
+    """Steps outside a door (X, Z; outward dx, dz; floor block fl) to the ground in front, up to two blocks
+    above or below the floor: stone stairs climbing towards the door, or away from it out of a sunk doorway,
+    with headroom cleared and a block under any step that would float."""
+    g = G["ground"]
+    lvl = fl                                                     # the top block the next cell needs
+    for k in (1, 2):
+        sx, sz = X + dx * k, Z + dz * k
+        if not (0 <= sz < g.shape[0] and 0 <= sx < g.shape[1]) or G["building"][sz, sx]:
+            return
+        g0 = int(g[sz, sx])
+        if g0 == lvl:
+            return
+        if g0 < lvl:                                             # ground lower: a step up towards the door
+            blocks[(sx, lvl, sz)] = P("stone_brick_stairs", facing=OPP[name], half="bottom", shape="straight",
+                                      waterlogged="false")
+            for y in range(g0 + 1, lvl):
+                blocks[(sx, y, sz)] = P("stone_bricks")
+            lvl -= 1
+        else:                                                    # ground higher: a step up away from the door
+            blocks[(sx, lvl + 1, sz)] = P("stone_brick_stairs", facing=name, half="bottom", shape="straight",
+                                          waterlogged="false")
+            for y in range(lvl + 2, lvl + 4):
+                blocks[(sx, y, sz)] = P("air")
+            lvl += 1
+
+
 def side_doors(P, blocks, G, inside, edge, bid, x0, z0, fl, door):
     """Big buildings: a door in the middle of each side (N, S, E, W) as well as the front one, where the wall
     is straight and the ground outside is level with the floor. Returns how many."""
@@ -339,6 +366,7 @@ def side_doors(P, blocks, G, inside, edge, bid, x0, z0, fl, door):
         for y in (fl + 1, fl + 2):
             blocks[(X - dx, y, Z - dz)] = P("air")
         G.setdefault("doorsteps", []).append((X + dx, fl, Z + dz))
+        doorstep(P, blocks, G, X, Z, dx, dz, fl, name)
         placed += 1
     return placed
 
@@ -953,6 +981,7 @@ def prepare(G, P, layers, lidar, buildings):
                             for y in (fl + 1, fl + 2):
                                 blocks[(X - dx, y, Z - dz)] = P("air")
                         G.setdefault("doorsteps", []).append((X + dx, fl, Z + dz))
+                        doorstep(P, blocks, G, X, Z, dx, dz, fl, name)
                         # porch canopy over the door: a slab hood on brackets (Victorian/Edwardian), a tiled
                         # lean-to porch (1930s), a flat timber canopy (1960s)
                         fam = st.get("family")
@@ -1298,6 +1327,9 @@ def garden_life(G, P, bid, surface, buildings, d, iz, ix, road, house, droad):
         cells = [(z + a, x + b) for a in (0, 1, 2) for b in (0, 1, 2)]
         if not all(0 <= a < back.shape[0] and 0 <= b < back.shape[1] and back[a, b] and owner[a, b] == i
                    for a, b in cells):
+            continue
+        fz, fx = z - 1, x + 1                                      # in front of the door: open, level grass
+        if not (0 <= fz and back[fz, fx] and int(ground[fz, fx]) == g and (fx, g + 1, fz) not in blocks):
             continue
         for a, b in cells:
             hollow = (a, b) == (z + 1, x + 1)

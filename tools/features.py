@@ -142,6 +142,17 @@ def tree_stamp(G, P):
     def stamp(b, x0, z0, g, w, s, Y):
         X = np.arange(16)[None, None, :] + x0
         Z = np.arange(16)[None, :, None] + z0
+        # headroom: no leaves within 4 m over a road, 3 m over pavements, paths and paving (as Arnis does),
+        # and none below 2 m anywhere (doorways, garden sheds and paths stay clear; crowns don't sit on the
+        # ground) or inside a building
+        over = np.where(np.isin(s, (3, 4)), 4, np.where(np.isin(s, (5, 6, 8, 9)), 3, 2))
+        bld = np.zeros((16, 16), bool)
+        part = G["building"][z0:z0 + 16, x0:x0 + 16] > 0
+        bld[:part.shape[0], :part.shape[1]] = part
+        solid = b != 0                                   # under a building's roof, not over it: crowns may overhang
+        roof = b.shape[0] - 1 - np.argmax(solid[::-1], axis=0)
+        clear = (Y <= (g + over)[None]) | (bld & solid.any(0))[None] & (np.arange(b.shape[0])[:, None, None]
+                                                                         <= roof[None])
         for x, z, gy, h, r, kind in buckets.get((x0 // 16, z0 // 16), ()):
             x, z, gy, h, kind = int(x), int(z), int(gy), int(h), int(kind)
             if kind == 2:   # spruce: a cone
@@ -156,7 +167,7 @@ def tree_stamp(G, P):
                 # ragged edge: the outer shell is patchy so neighbouring crowns don't merge into one sheet
                 noise = ((X * 73 + Y * 37 + Z * 151 + x * 7) % 10) / 10.0
                 leaf = (q <= 0.7) | ((q <= 1.0) & (noise < 0.6))
-            put = leaf & (b == 0)
+            put = leaf & (b == 0) & ~clear
             b[put] = leaves[kind]
             if x0 <= x < x0 + 16 and z0 <= z < z0 + 16:
                 top = int(min(gy + h - 1, max(cy, gy + 2)))
@@ -1533,25 +1544,64 @@ def leisure(G, P):
             if "highway" in t:                              # the bus stop named after the well is not a well
                 continue
             if nd["id"] == "n5764226378":
-                # St Anne's Well, Priest Hill (Street View): a square stone well-head on the pavement, a pale
-                # inscription stone facing the road, red brick above, a domed iron grille over the dry shaft,
-                # a drinking bowl at its foot and a bench beside it
-                for dx in (-1, 0, 1):
-                    for dz in (-1, 0, 1):
-                        ring = dx or dz
-                        blocks[(x + dx, g, z + dz)] = P("stone_bricks" if ring else "coarse_dirt")
-                        if ring:
-                            blocks[(x + dx, g + 1, z + dz)] = P("chiseled_stone_bricks" if (dx, dz) == (0, -1)
-                                                                else "stone_bricks")
-                            blocks[(x + dx, g + 2, z + dz)] = P("bricks")
-                        blocks[(x + dx, g + 3, z + dz)] = P("iron_trapdoor", facing="north", open="false",
-                                                            half="bottom" if ring else "top", powered="false",
-                                                            waterlogged="false")
-                blocks[(x + 1, g + 1, z - 2)] = P("cauldron")
-                for dx in (2, 3):
-                    blocks[(x + dx, g + 1, z)] = P("spruce_stairs", facing="south", half="bottom", shape="straight",
-                                                   waterlogged="false")
-            elif t.get("tourism") != "attraction":
+                # St Anne's Well, Priest Hill (the user's photo): a round brick drum with a pale stone plaque
+                # facing the road, a domed iron cage over the dry shaft, a drinking bowl at its foot, on a raised
+                # round base you can walk right round; a close-board fence behind and a bench beside it. Stood two blocks
+                # forward and five west of the mapped point, which is hard against the squared house behind: there the
+                # ground is level and the base covers pavement, not road.
+                cx, cz = x - 5, z - 2
+                b = int(G["ground"][cz - 2:cz + 3, cx - 2:cx + 3].max())
+                G.setdefault("no_trees", []).append((cx - 5, cz - 3, cx + 5, cz + 3))
+                for dx in range(-2, 3):
+                    for dz in range(-2, 3):
+                        if abs(dx) == 2 == abs(dz):
+                            continue
+                        drum = max(abs(dx), abs(dz)) == 1
+                        inner = dx == 0 == dz
+                        blocks[(cx + dx, b, cz + dz)] = P("coarse_dirt" if inner else "bricks")
+                        corner = abs(dx) == 1 == abs(dz)
+                        for y in (b + 1, b + 2):                        # two courses, so the plaque clears the bowl
+                            blocks[(cx + dx, y, cz + dz)] = (
+                                P("brick_wall", up="true", north="none", south="none", east="none", west="none",
+                                  waterlogged="false") if corner else P("bricks")) if drum \
+                                else P("air") if inner or y > b + 1 \
+                                else P("brick_slab", type="bottom", waterlogged="false")   # the round step
+                        blocks[(cx + dx, b + 3, cz + dz)] = P(
+                            "iron_bars", north=str(dz > -1).lower(), south=str(dz < 1).lower(),
+                            west=str(dx > -1).lower(), east=str(dx < 1).lower(),
+                            waterlogged="false") if drum or inner else P("air")
+                for dx, dz in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)):    # the dome's crown
+                    blocks[(cx + dx, b + 4, cz + dz)] = P(
+                        "iron_bars", north=str(dz == 0 or dz > 0).lower() if dx == 0 else "false",
+                        south=str(dz == 0 or dz < 0).lower() if dx == 0 else "false",
+                        west=str(dx == 0 or dx > 0).lower() if dz == 0 else "false",
+                        east=str(dx == 0 or dx < 0).lower() if dz == 0 else "false", waterlogged="false")
+                blocks[(cx, b + 2, cz - 1)] = P("smooth_quartz")
+                blocks[(cx, b + 2, cz - 2)] = P("birch_wall_sign", facing="north", waterlogged="false")
+                G["block_entities"].setdefault((cx // 16, (cz - 2) // 16), []).append(lock.sign_entity(
+                    cx, b + 2, cz - 2, ["THE HOLY WELL", "OF S. ANNE", "healing waters", "for pilgrims"]))
+                blocks[(cx, b + 1, cz - 2)] = P("cauldron")
+                for fx in range(cx - 6, cx + 7):                       # the fence, two high
+                    fg = int(G["ground"][cz + 3, fx])
+                    for y in (fg + 1, fg + 2):
+                        blocks[(fx, y, cz + 3)] = P("spruce_fence", north="false", south="false",
+                                                    west=str(fx > cx - 6).lower(), east=str(fx < cx + 6).lower(),
+                                                    waterlogged="false")
+                for bx in (cx + 3, cx + 4):
+                    blocks[(bx, int(G["ground"][cz + 2, bx]) + 1, cz + 2)] = P(
+                        "spruce_stairs", facing="south", half="bottom", shape="straight", waterlogged="false")
+                tx, tz = cx - 4, cz + 1                                # the big tree beside it (second photo)
+                tg = int(G["ground"][tz, tx])
+                for ddx in range(-3, 4):
+                    for ddy in range(-2, 4):
+                        for ddz in range(-3, 4):
+                            if ddx * ddx + ddy * ddy * 2 + ddz * ddz <= 10 and tz + ddz < cz + 4:
+                                blocks[(tx + ddx, tg + 8 + ddy, tz + ddz)] = P("oak_leaves", persistent="true")
+                for y in range(tg + 1, tg + 8):
+                    blocks[(tx, y, tz)] = P("oak_log", axis="y")
+                stats["named spots"] = stats.get("named spots", 0) + 1
+                continue
+            if t.get("tourism") != "attraction":
                 for dx in (-1, 0, 1):
                     for dz in (-1, 0, 1):
                         blocks[(x + dx, g + 1, z + dz)] = P("water", level=0) if dx == dz == 0 else P(
@@ -1745,6 +1795,10 @@ def allotments(G, P):
                     blocks[(x + dx, gg + 1, z + dz)] = shed
                     blocks[(x + dx, gg + 2, z + dz)] = shed
                     blocks[(x + dx, gg + 3, z + dz)] = roof
+            gg = int(ground[z + 1, x + 1])                 # the cell behind the door is the room
+            blocks[(x + 1, gg, z + 1)] = shed
+            blocks[(x + 1, gg + 1, z + 1)] = P("air")
+            blocks[(x + 1, gg + 2, z + 1)] = P("air")
             blocks[(x, g + 1, z + 1)] = P("spruce_door", facing="west", half="lower", hinge="left", open="false")
             blocks[(x, g + 2, z + 1)] = P("spruce_door", facing="west", half="upper", hinge="left", open="false")
             sheds += 1

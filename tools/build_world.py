@@ -50,6 +50,7 @@ TOP = {  # surface class -> top block
 ROAD_IDX = [SURFACE.index(n) for n in ("road", "minor_road", "footway")]
 ROAD_SLAB = P("polished_deepslate_slab", type="bottom")   # no concrete slab exists; smooth and dark like tarmac
 FOOT_SLAB = P("polished_andesite_slab", type="bottom")
+STONE_SLAB = P("smooth_stone_slab", type="bottom")       # kerb on paved (town centre) pavements
 SUB = {"sand": SAND, "water": DIRT, "railway": GRAVEL, "rock": STONE}
 TOP_LUT = np.array([TOP[n] for n in SURFACE], np.int32)
 SUB_LUT = np.array([SUB.get(n, DIRT) for n in SURFACE], np.int32)
@@ -66,7 +67,7 @@ PLANTS = {
 
 G = {}   # globals shared with forked workers
 ENTITY_BLOCKS = {"minecraft:sign": {"minecraft:oak_sign", "minecraft:dark_oak_wall_sign", "minecraft:oak_wall_sign",
-                                   "minecraft:spruce_wall_sign"},
+                                   "minecraft:spruce_wall_sign", "minecraft:birch_wall_sign"},
                  "minecraft:command_block": {"minecraft:command_block"}, "minecraft:chest": {"minecraft:chest"}}
 
 
@@ -126,6 +127,19 @@ def make_chunk(cx, cz):
 
     for stamp in G.get("stamps", []):
         stamp(b, x0, z0, g, w, s, Y)
+
+    # kerbs: the pavement's road edge stands half a block proud (a slab on top). Done after the stamps so anything
+    # already on the pavement, and the tactile paving at crossings, stays as it is: those are the dropped kerbs.
+    # A ramp slab under a kerb becomes a full block, so a sloping pavement still climbs half a block at a time.
+    zz, xx = np.nonzero(get("kerb", False))
+    yy = g[zz, xx] - Y_MIN
+    ok = (yy >= 0) & (yy + 1 < H)
+    zz, xx, yy = zz[ok], xx[ok], yy[ok]
+    top = b[yy, zz, xx]
+    paved = (top == TOP["footway"]) | (top == TOP["paved"])
+    above = b[yy + 1, zz, xx]
+    b[yy + 1, zz, xx] = np.where(paved & (above == AIR), np.where(top == TOP["paved"], STONE_SLAB, FOOT_SLAB),
+                                 np.where(paved & (above == FOOT_SLAB), top, above))
 
     # where the world is cut off, water stops at glass so it can't pour out
     m = mask
@@ -198,6 +212,15 @@ def main():
     features.setup(G, P, lidar)
     G["stamps"].insert(0, houses.stamp_factory(G, P))
     G["ramp"] = ramp_cells(G["ground"], G["surface"])
+    from scipy import ndimage
+    # the kerb: the row of pavement touching the road, except where a building (and so a doorway) is right
+    # beside it, so narrow town pavements still walk straight into shops
+    road = np.isin(G["surface"], (SURFACE.index("road"), SURFACE.index("minor_road")))
+    cross = np.array([[0, 1, 0], [1, 1, 1], [0, 1, 0]], bool)
+    G["kerb"] = np.isin(G["surface"], (SURFACE.index("footway"), SURFACE.index("paved"))) & ndimage.binary_dilation(road, cross) \
+        & ~ndimage.binary_dilation(G["building"] > 0, iterations=2) \
+        & ~ndimage.binary_dilation(G["surface"] == SURFACE.index("track"), np.ones((3, 3), bool), iterations=2)
+    # (dropped kerbs: a driveway's crossover stays flush, as Arnis does)
     print(f"prepared in {time.time() - t0:.0f}s, palette {len(P.entries)}")
 
     if os.path.exists(out):
