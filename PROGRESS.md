@@ -547,3 +547,10 @@ Pushed 643d1ae, uploaded the rebuilt world to release v0.1 (43 MB), and swapped 
 - house_seen.py merge now splits labels from the right, so labels such as "185 & 187" keep their spaces.
 - Owner-blurred homes skipped (Kingsway 9 and 11, Kidmore End Road 35/37/39, Grove Road 41, Peppard Road 382 and 384/386).
 - Checks: road 0 drops; shops 158/157/1/0; doors 1 blocked; glass 1 (unchanged).
+
+### Caversham Heights house by house: west of Kidmore Road and the Peppard Road estates (2026-12-13)
+- Street View, home by home: Morlais 32, Knights Way 30 (council semis, cream render over brick), Stuart Close 27,
+  Tymawr 31 (1990s red and buff brick), Eric Avenue 28 (mixed 1930s-2000s detached), The Ridings 27, Hunters
+  Chase 25. Highdown Avenue has almost no Street View coverage, so it was skipped. Eric Avenue 24 and 26 are owner-blurred and skipped.
+  1365 homes now carry a seen look; the build counts 1519 walls from sight and 157 hidden halves.
+- Checks: road 0 drops; shops 158/157/1/0; doors 1 blocked; glass 1 (unchanged).
