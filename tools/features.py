@@ -1530,7 +1530,28 @@ def leisure(G, P):
         elif "well" in t.get("name", "").lower().split() or t.get("tourism") == "attraction":
             # St Anne's Holy Well: a flint well-head round the water; an attraction (the King's Spy Oak, a real
             # tree from the LiDAR) just gets its name on a sign
-            if t.get("tourism") != "attraction":
+            if "highway" in t:                              # the bus stop named after the well is not a well
+                continue
+            if nd["id"] == "n5764226378":
+                # St Anne's Well, Priest Hill (Street View): a square stone well-head on the pavement, a pale
+                # inscription stone facing the road, red brick above, a domed iron grille over the dry shaft,
+                # a drinking bowl at its foot and a bench beside it
+                for dx in (-1, 0, 1):
+                    for dz in (-1, 0, 1):
+                        ring = dx or dz
+                        blocks[(x + dx, g, z + dz)] = P("stone_bricks" if ring else "coarse_dirt")
+                        if ring:
+                            blocks[(x + dx, g + 1, z + dz)] = P("chiseled_stone_bricks" if (dx, dz) == (0, -1)
+                                                                else "stone_bricks")
+                            blocks[(x + dx, g + 2, z + dz)] = P("bricks")
+                        blocks[(x + dx, g + 3, z + dz)] = P("iron_trapdoor", facing="north", open="false",
+                                                            half="bottom" if ring else "top", powered="false",
+                                                            waterlogged="false")
+                blocks[(x + 1, g + 1, z - 2)] = P("cauldron")
+                for dx in (2, 3):
+                    blocks[(x + dx, g + 1, z)] = P("spruce_stairs", facing="south", half="bottom", shape="straight",
+                                                   waterlogged="false")
+            elif t.get("tourism") != "attraction":
                 for dx in (-1, 0, 1):
                     for dz in (-1, 0, 1):
                         blocks[(x + dx, g + 1, z + dz)] = P("water", level=0) if dx == dz == 0 else P(

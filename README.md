@@ -46,6 +46,8 @@ Places worth a visit (`/tp x y z`):
 | Environment Agency and Thames Water | `/tp 3812 50 4292` |
 | Clearwater Court (Thames Water) | `/tp 3735 50 4235` |
 | Albert Road Park | `/tp 2470 72 2370` |
+| The Heights Primary School | `/tp 1845 73 2375` |
+| St Anne's Well, Priest Hill | `/tp 3173 56 3163` |
 | Mapledurham Playing Fields | `/tp 1900 71 2580` |
 
 ![The whole world from above](docs/preview-world.png)
