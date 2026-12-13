@@ -585,3 +585,14 @@ Pushed 643d1ae, uploaded the rebuilt world to release v0.1 (43 MB), and swapped 
 - Skipped: Scott Close 8-10 and 47-53, where every view shows the same gable end.
 - 1648 homes now carry a seen look; the build counts 1843 walls from sight and 198 hidden halves.
   The checks are unchanged.
+
+### Caversham Heights house by house: ten more streets (2026-12-13)
+- Street View, home by home: Hemdean Road 113 (Victorian terraces with buff-brick dressings, 1930s semis
+  with cream and white upper floors, Tudor gables at 215-229), Chiltern Road 59 (1930s semis with white upper floors),
+  Tredegar Road 42, Woods Road 29 (one flint front at 33), Picton Way 23, Highdown Hill Road 24,
+  Priest Hill 23, Balmore Park 27, Harrogate Road 25 (Reading silver-grey brick with red dressings), Richmond Road 16.
+- Balmore Drive and Grosvenor Road are private roads with no Street View, so they stay as built.
+  Blurred homes (Woods Road 11-17) are skipped on purpose.
+- Corner dressings now accept `buff` (sandstone), the same as `cream`.
+- 2029 homes now carry a seen look; the build counts 2260 walls from sight and 234 hidden halves.
+  The checks are unchanged.

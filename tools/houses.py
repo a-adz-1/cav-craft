@@ -724,7 +724,7 @@ def prepare(G, P, layers, lidar, buildings):
                     blocks.setdefault((x0 + xl, y, z0 + zl), P("bricks"))
         if lk.get("quoins"):                    # stone or contrasting brick dressings up the corners
             corner = edge & (ndimage.convolve(inside.astype(int), np.ones((3, 3), int), mode="constant") <= 4)
-            q = P({"cream": "smooth_sandstone", "red": "bricks"}[lk["quoins"]])
+            q = P({"cream": "smooth_sandstone", "buff": "smooth_sandstone", "red": "bricks"}[lk["quoins"]])
             for zl, xl in zip(*np.nonzero(corner)):
                 for y in range(fl + 1, int(top[zl, xl])):
                     blocks.setdefault((x0 + xl, y, z0 + zl), q)
