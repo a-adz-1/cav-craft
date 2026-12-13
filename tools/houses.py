@@ -566,13 +566,17 @@ def prepare(G, P, layers, lidar, buildings):
     # group (semis, a terrace) takes the roof most of its houses show, so the halves still match
     import collections
     looks = json.load(open("docs/house_looks.json")) if os.path.exists("docs/house_looks.json") else {}
-    group_roof = {}
+    group_roof, group_look = {}, {}
     for i_, sl_ in enumerate(ndimage.find_objects(bid), 1):
         lk_ = looks.get(buildings[i_]["id"], {}) if sl_ is not None and buildings[i_] else {}
         if lk_.get("roof_seen") or lk_.get("roof"):           # seen on Street View beats read from the air
             c_ = int(comp[sl_][bid[sl_] == i_][0])
             group_roof.setdefault(c_, collections.Counter())[lk_.get("roof_seen") or lk_["roof"]] += \
                 3 if lk_.get("roof_seen") else 1
+        if lk_.get("walls"):                                   # a half hidden by a hedge looks like its partner
+            c_ = int(comp[sl_][bid[sl_] == i_][0])
+            group_look.setdefault(c_, collections.Counter())[
+                tuple(lk_.get(k) for k in ("walls", "upper", "tudor", "quoins"))] += 1
 
     def crop(i):
         sl = objs[i - 1] if i - 1 < len(objs) else None
@@ -657,11 +661,14 @@ def prepare(G, P, layers, lidar, buildings):
             stats["roof_from_photo"] = stats.get("roof_from_photo", 0) + 1
         tudor = bool(lm and lm.get("tudor_gable")) or bool(st.get("tudor", 0) and ((hm >> 9) % 100) < st["tudor"] * 100)
         lk = {} if lm else looks.get(buildings[i]["id"], {})        # seen house by house on Street View
+        if not lm and not big and not lk.get("walls") and c_ in group_look:
+            lk = dict(lk, **dict(zip(("walls", "upper", "tudor", "quoins"), group_look[c_].most_common(1)[0][0])))
+            stats["walls_from_partner"] = stats.get("walls_from_partner", 0) + 1
         if lk.get("walls"):
             wname, uname = lk["walls"], lk.get("upper")
             tudor = bool(lk.get("tudor"))
             stats["walls_seen"] = stats.get("walls_seen", 0) + 1
-        if tudor and not lm:
+        if tudor and not lm and not lk.get("upper"):
             uname = "white_render"                  # black beams on white, over whatever the ground floor is
         if rkind == "flat":
             rname = "flat" if big or lm else "felt"
@@ -688,7 +695,8 @@ def prepare(G, P, layers, lidar, buildings):
                 for y in range(fl + 3, int(top[zl, xl]), 3):
                     blocks.setdefault((x0 + xl, y, z0 + zl), P("bricks"))
         # brick quoins on the corners of grey-brick and rendered houses
-        if wname in ("grey_brick", "white_render", "cream_render") and st.get("quoins", 0) > ((h >> 21) % 100) / 100:
+        if wname in ("grey_brick", "white_render", "cream_render") and not lk.get("walls") \
+                and st.get("quoins", 0) > ((h >> 21) % 100) / 100:
             corner = edge & (ndimage.convolve(inside.astype(int), np.ones((3, 3), int), mode="constant") <= 4)
             zz, xx = np.nonzero(corner)
             for zl, xl in zip(zz, xx):

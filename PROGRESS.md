@@ -510,3 +510,12 @@ Pushed 643d1ae, uploaded the rebuilt world to release v0.1 (43 MB), and swapped 
   ("roof_seen") beats the aerial one, which roof_colours.py may rewrite. Rerunning layers moved 3 guessed house
   numbers next to the restored Gosbrook Road houses (no OSM number for any of them).
 - Book: "Our clever helper" retaken on Highmoor Road with the new roofs; PDFs rebuilt.
+
+### Caversham Heights house by house: Highmoor Road and Kidmore Road (2026-12-13)
+- tools/house_seen.py: aims a Street View thumbnail from the nearest panorama at each home (thumbs) and merges what
+  is seen into docs/house_looks.json (merge). Notes and images stay in .downloads/ref/sv/houses.
+- Highmoor Road 47 of 59 homes, Kidmore Road 125 of 178 (hedges, trees, vans, scaffolding and one owner-blurred
+  pair skipped). New in the mix: grey brick with cream dressings (Kidmore Road's Victorian villas), tile-hung
+  upper storeys, cream-rendered mock-Tudor.
+- houses.py: a half of a semi or terrace that couldn't be seen takes its seen partner's look; a seen mock-Tudor
+  upper keeps its own colour; seen corner dressings beat the street's random ones.
