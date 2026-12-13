@@ -229,6 +229,8 @@ def main():
     nb[:, 1:] |= k[:, :-1]
     nb[:, :-1] |= k[:, 1:]
     G["kerb"] = k & nb
+    for x0, z0, x1, z1 in G.get("no_kerb", []):
+        G["kerb"][z0:z1 + 1, x0:x1 + 1] = False
     print(f"prepared in {time.time() - t0:.0f}s, palette {len(P.entries)}")
 
     if os.path.exists(out):

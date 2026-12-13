@@ -1561,12 +1561,24 @@ def leisure(G, P):
             if nd["id"] == "n5764226378":
                 # St Anne's Well, Priest Hill (the user's photo): a round brick drum with a pale stone plaque
                 # facing the road, a domed iron cage over the dry shaft, a drinking bowl at its foot, on a raised
-                # round base you can walk right round; a close-board fence behind and a bench beside it. Stood two blocks
-                # forward and five west of the mapped point, which is hard against the squared house behind: there the
-                # ground is level and the base covers pavement, not road.
-                cx, cz = x - 5, z - 2
+                # round base you can walk right round; a close-board fence behind and a bench beside it. On the grass
+                # verge in front of the house, one back and four west of the mapped point: the base's front edge just
+                # meets the pavement and keeps off the road, and the fence runs along the verge's back, clear of the house.
+                cx, cz = x - 4, z - 1
                 b = int(G["ground"][cz - 2:cz + 3, cx - 2:cx + 3].max())
                 G.setdefault("no_trees", []).append((cx - 5, cz - 3, cx + 5, cz + 3))
+                G.setdefault("no_kerb", []).append((cx - 7, cz - 4, cx + 7, cz + 3))   # a flush pavement in front
+                for dx in range(-6, 7):                 # a clear lawn round it: no neighbours' garden walls or hedges
+                    for dz in range(-2, 3):             # (the houses' stamp runs first, so this air wins)
+                        if not G["building"][cz + dz, cx + dx] and G["surface"][cz + dz, cx + dx] in (1, 5):
+                            for y in range(1, 4):
+                                blocks[(cx + dx, int(G["ground"][cz + dz, cx + dx]) + y, cz + dz)] = P("air")
+                for dx in (-7, 7):                      # a wall cut short by the lawn ends in a brick pier
+                    for dz in range(-2, 3):
+                        X_, Z_ = cx + dx, cz + dz
+                        Y_ = int(G["ground"][Z_, X_]) + 1
+                        if (X_, Y_, Z_) in G.get("h_blocks", {}) and not G["building"][Z_, X_]:
+                            blocks[(X_, Y_, Z_)] = P("bricks")
                 for dx in range(-2, 3):
                     for dz in range(-2, 3):
                         if abs(dx) == 2 == abs(dz):
@@ -1597,6 +1609,9 @@ def leisure(G, P):
                     cx, b + 2, cz - 2, ["THE HOLY WELL", "OF S. ANNE", "healing waters", "for pilgrims"]))
                 blocks[(cx, b + 1, cz - 2)] = P("cauldron")
                 for fx in range(cx - 6, cx + 7):                       # the fence, two high
+                    if G["building"][cz + 3, fx] or any(abs(d[0] - fx) <= 1 and abs(d[2] - cz - 3) <= 1
+                                                        for d in near_doors(G, cz + 3, fx)):
+                        continue
                     fg = int(G["ground"][cz + 3, fx])
                     for y in (fg + 1, fg + 2):
                         blocks[(fx, y, cz + 3)] = P("spruce_fence", north="false", south="false",

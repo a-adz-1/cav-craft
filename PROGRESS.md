@@ -465,3 +465,10 @@ Pushed 643d1ae, uploaded the rebuilt world to release v0.1 (43 MB), and swapped 
 - Book: "Our clever helper" now shows Highmoor Road instead of repeating the town picture.
 - Checks: road 0 drops; shops 157/156/1/0; glass 49 (unchanged); doors 11,348 with 40 one-way (was 95):
   the rest are garden fences, water-side doors and odd one-offs.
+
+### St Anne's Well: on its verge, with a clear lawn
+- The well had crept into the road (its base reached a road cell). Now centred on the grass verge in front of the
+  house (one back, four west of the mapped point): the front of the round base just meets the pavement.
+- A clear lawn round it: neighbours' garden walls and hedges cleared (features' air beats the houses' stamp), with a
+  brick pier where a wall is cut short; no kerb slabs on the pavement in front (new `G["no_kerb"]` boxes).
+- The fence skips buildings and doorways. Book photo retaken. Checks: road 0, shops 157/156/1/0, glass 49, doors 40.
