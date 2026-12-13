@@ -36,7 +36,7 @@ WALLS = {
     "white_render": "white_concrete", "cream_render": "smooth_sandstone", "pebbledash": "diorite",
     "stone": "stone_bricks", "concrete": "light_gray_concrete", "timber": "spruce_planks",
     "tile_hung": "red_terracotta", "glass": "light_blue_stained_glass", "flint": "andesite",
-    "sandstone": "smooth_sandstone", "painted_teal": "cyan_terracotta", "painted_grey": "polished_deepslate", "weatherboard": "birch_planks",
+    "sandstone": "smooth_sandstone", "painted_teal": "cyan_terracotta", "painted_grey": "polished_deepslate", "weatherboard": "birch_planks", "black_weatherboard": "dark_oak_planks",
 }
 FASCIAS = ["black_concrete", "blue_concrete", "green_concrete", "red_concrete", "white_concrete", "cyan_concrete",
            "gray_concrete", "purple_concrete", "orange_concrete"]

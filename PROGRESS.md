@@ -566,3 +566,13 @@ Pushed 643d1ae, uploaded the rebuilt world to release v0.1 (43 MB), and swapped 
   Steakhouse" board instead of the fascia sign (`gables` takes `count` and `cope`, and returns the apex spot). New window
   style `sash` puts a white head and sill on each window. White sides as well read as pillars, so they were dropped.
   The checks are unchanged.
+
+### Caversham Heights and Emmer Green house by house: seven more streets (2026-12-13)
+- Street View, home by home: Aberaman 23 (1990s red and buff brick), Winterberry Way 24, Shepherds Lane 32
+  (interwar, many mock-Tudor), Osterley Drive 23 and Netley Close 20 (1960s terraces, white upper band),
+  Blaenant 22 (2000s buff brick and cream render), Chaucer Close 8.
+- New wall `black_weatherboard` (dark oak planks) for the boarded upper floors on Winterberry Way.
+- Skipped: The Fairway and James Braid Drive (a new Bovis estate; Street View only shows the sales board).
+  Also skipped: owner-blurred homes on Netley Close (14, 23) and Chaucer Close 12-24, where every view shows the same gable end.
+- 1517 homes now carry a seen look; the build counts 1696 walls from sight and 182 hidden halves.
+  The checks are unchanged.
