@@ -568,9 +568,11 @@ def prepare(G, P, layers, lidar, buildings):
     looks = json.load(open("docs/house_looks.json")) if os.path.exists("docs/house_looks.json") else {}
     group_roof = {}
     for i_, sl_ in enumerate(ndimage.find_objects(bid), 1):
-        if sl_ is not None and buildings[i_] and looks.get(buildings[i_]["id"], {}).get("roof"):
+        lk_ = looks.get(buildings[i_]["id"], {}) if sl_ is not None and buildings[i_] else {}
+        if lk_.get("roof_seen") or lk_.get("roof"):           # seen on Street View beats read from the air
             c_ = int(comp[sl_][bid[sl_] == i_][0])
-            group_roof.setdefault(c_, collections.Counter())[looks[buildings[i_]["id"]]["roof"]] += 1
+            group_roof.setdefault(c_, collections.Counter())[lk_.get("roof_seen") or lk_["roof"]] += \
+                3 if lk_.get("roof_seen") else 1
 
     def crop(i):
         sl = objs[i - 1] if i - 1 < len(objs) else None

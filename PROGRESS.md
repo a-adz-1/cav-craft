@@ -484,14 +484,15 @@ Pushed 643d1ae, uploaded the rebuilt world to release v0.1 (43 MB), and swapped 
 - Checks: road 0 drops; shops 157/156/1/0; glass 49 -> 18 faults; doors 38 one-way of 11,347.
 - 2026-12-13 Released the joined-up fences and plaques build: pushed 84246d1, Cavcraft.zip (45 MB) uploaded to v0.1, swapped onto the server (both players were in finnland; no log errors).
 
-### Every door works, loose ends tidied, Caversham Heights house by house (2026-12-13)
+### Doors and loose ends nearly all fixed, Caversham Heights house by house (2026-12-13)
 - Doors: 38 that couldn't be walked through both ways -> 1 (of 11,359). The cell in front of every door is cleared
   of garden walls, fences, railings, hedges and crops as the last thing in each chunk (build_world.open_doors);
   bay windows no longer go up in front of a neighbour's door, nor doors behind a neighbour's bay; halls behind
   side doors stay clear; doors onto the river get a plank landing; allotment sheds sit level with the path and
   no tree grows through one. The one left (3345,40,3377) faces a small structure next door.
 - Fences, walls and panes: a bent or T-shaped piece with an arm pointing at nothing has that arm trimmed (not
-  joined) as the last step in each chunk (build_world.trim_arms). glass_check 18 -> 1 (a one-block fence gap).
+  joined) as the last step in each chunk (build_world.trim_arms). glass_check 18 -> 1 (a one-block fence gap);
+  some stubs became lone posts, which the check doesn't count (the church's front wall is three posts).
 - 18 and 20 Gosbrook Road were missing: squaring their terrace to the grid swung them into the road, so every
   cell was refused. A squared building that loses over half its cells now keeps its real angle (77 buildings).
   Every numbered home now has a plaque.
@@ -504,3 +505,8 @@ Pushed 643d1ae, uploaded the rebuilt world to release v0.1 (43 MB), and swapped 
   by hedges or blurred by their owners were left on the street mix. Screenshots stay in .downloads.
 - shop_check takes a doorstep stair up the hill as a way in. Checks: road 0 drops; shops 158/157/1/0;
   doors 1 blocked; glass 1.
+- Roofs retuned against Street View: 49 Albert Road roofs labelled by eye; the aerial reading now gets clay vs
+  grey right for 40 of 48 (was 35 of 47; weathered dark clay read as grey). A roof seen on Street View
+  ("roof_seen") beats the aerial one, which roof_colours.py may rewrite. Rerunning layers moved 3 guessed house
+  numbers next to the restored Gosbrook Road houses (no OSM number for any of them).
+- Book: "Our clever helper" retaken on Highmoor Road with the new roofs; PDFs rebuilt.

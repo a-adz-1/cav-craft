@@ -75,17 +75,16 @@ def best_shift(patches, r=12):
 
 def classify(rgb):
     """houses.ROOFS key for a mean roof colour, or None under trees. The photo is muted and a little
-    yellow-green: clay tile reads only 7+ redder than green, grey roofs come out a little green."""
+    yellow-green: tuned on 49 Albert Road roofs seen on Street View (clay vs grey right for 41), red over blue
+    by 10 or more is tile."""
     r, g, b = (float(v) for v in rgb)
     v = (r + g + b) / 3
     if g - r >= 12 and g - b >= 12:
         return None                                                  # a tree over it
-    if r - g >= 7 and r - b >= 15:                                   # clay tile
-        if v < 105:
-            return "dark_tile"                                       # weathered dark red-brown plain tile
-        return "red_tile" if r - g >= 13 else "brown_tile"
-    if r - b >= 18 and r - g >= 4:
-        return "brown_tile"                                          # brown concrete tile (1950s-60s bungalows)
+    if r - b >= 10:                                                  # clay or brown concrete tile
+        if r - g >= 13:
+            return "red_tile" if v >= 100 else "dark_tile"           # orange-red clay vs weathered dark clay
+        return "brown_tile" if v >= 95 else "dark_tile"
     return "slate" if v < 95 else "grey_tile"                        # slate / dark concrete vs light concrete
 
 
