@@ -528,3 +528,11 @@ Pushed 643d1ae, uploaded the rebuilt world to release v0.1 (43 MB), and swapped 
 - house_seen.py merge reads the street's .tsv; repeated house numbers (St Peter's Avenue spans three roads)
   are told apart as "number/last five digits of the OSM id".
 - Checks: road 0 drops; shops 158/157/1/0; doors 1 blocked; glass 1 (all as before).
+
+### Caversham Heights house by house: seven more streets (2026-12-13)
+- Street View, home by home: Chazey Road 41, Conisboro Avenue 47, Upper Warren Avenue 21 (big houses deep in
+  trees), Matlock Road 57 (red brick with cream dressings, buff-brick villas, mock-Tudor), Buxton Avenue 49
+  (white-rendered mock-Tudor semis), Sheridan Avenue 37 (post-war brick and pebbledash), Oakley Road 41.
+  Owner-blurred homes skipped. 766 homes carry a seen look; the build counts 851 walls from sight and 86
+  hidden halves taking their partner's.
+- Checks: road 0 drops; shops 158/157/1/0; doors 1 blocked; glass 1 (unchanged).
