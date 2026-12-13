@@ -30,7 +30,7 @@ PAGES = [
     ("park", "Albert Road Park", "This is Albert Road Park.", "It has a playground and tennis courts."),
     ("well", "St Anne's Well", "This is St Anne's Well.",
      "People once thought its water made them better."),
-    ("town", "Our clever helper", "AI is a clever computer helper.", "Our AI helper is called Claude."),
+    ("street", "Our clever helper", "AI is a clever computer helper.", "Our AI helper is called Claude."),
     ("heights", "How tall is it?", "A plane measured our hills and houses.", "Claude used that to build Caversham."),
 ]
 

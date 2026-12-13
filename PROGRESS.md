@@ -454,3 +454,14 @@ Pushed 643d1ae, uploaded the rebuilt world to release v0.1 (43 MB), and swapped 
   - Checks: road_check 0 drops; shop_check 157/156/1/0; glass_check 49 faults in 25 places (unchanged); door_check 95 (from 1,314). Looked at in the game: the well, Star Road, a Church Street pavement.
   - Show-and-tell book, poster and flyer now use in-game photos (docs/showtell/).
   - Book: the school page now says "It has a big playground and a games court." (user: no need to mention solar panels).
+
+### Realism pass 2: eaves, sills, straight kerbs, clear doorways
+- Roofs: the eave row carries on one block past the wall, a step lower (not over a neighbour, so party walls stay flush).
+- Upper-floor windows get a proud stone-slab sill; never on the ground floor, so none sits in front of a door.
+- Kerbs only where a kerb cell has a kerb neighbour: diagonal streets lose their stray single slabs.
+- Plaques: a house mapped only by name (the Lock House) now gets its name plaque; 9,129 homes plaqued.
+- Doorsteps are stamped last, so school yards and paths no longer bury them; no porch hood over steps that climb
+  out of a sunk doorway; parked cars and street lamps keep clear of doorsteps.
+- Book: "Our clever helper" now shows Highmoor Road instead of repeating the town picture.
+- Checks: road 0 drops; shops 157/156/1/0; glass 49 (unchanged); doors 11,348 with 40 one-way (was 95):
+  the rest are garden fences, water-side doors and odd one-offs.

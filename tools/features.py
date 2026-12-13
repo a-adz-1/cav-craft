@@ -88,6 +88,7 @@ def setup(G, P, lidar):
         G["trees"] = t[~((t[:, 0] >= bx0 - r) & (t[:, 0] <= bx1 + r) & (t[:, 1] >= bz0 - r) & (t[:, 1] <= bz1 + r))]
     print("trees:", len(G["trees"]))
     G["stamps"].append(tree_stamp(G, P))
+    G["stamps"].append(block_stamp(G.get("doorstep_blocks", {})))   # door steps last: nothing buries them
     join_panes(G["stamps"])
 
 
@@ -648,7 +649,9 @@ def streets(G, P):
                         q = p_ + normal * side * (LIT[hw] / 2 + 1)
                         lx, lz = int(round(q[0])), int(round(q[1]))
                         if (inside(lx, lz) and G["water"][lz, lx] == -999
-                                and G["building"][lz, lx] == 0 and G["surface"][lz, lx] not in road_cls):
+                                and G["building"][lz, lx] == 0 and G["surface"][lz, lx] not in road_cls
+                                and not any(abs(dx_ - lx) <= 1 and abs(dz_ - lz) <= 1     # not in a doorway
+                                            for dx_, _, dz_ in near_doors(G, lz, lx))):
                             g = int(G["ground"][lz, lx])
                             for dy in (1, 2, 3):
                                 blocks[(lx, g + dy, lz)] = post
@@ -1079,6 +1082,17 @@ CAR_COLOURS = ["white_concrete", "black_concrete", "gray_concrete", "light_gray_
                "red_concrete", "light_blue_concrete", "white_concrete", "gray_concrete", "black_concrete"]
 
 
+def near_doors(G, z, x):
+    """Doorsteps within 8 blocks of (x, z): (x, y, z) each."""
+    if "door_grid" not in G:
+        grid = {}
+        for d in G.get("doorsteps", []):
+            grid.setdefault((d[0] // 8, d[2] // 8), []).append(d)
+        G["door_grid"] = grid
+    return [d for gx in (x // 8 - 1, x // 8, x // 8 + 1) for gz in (z // 8 - 1, z // 8, z // 8 + 1)
+            for d in G["door_grid"].get((gx, gz), ())]
+
+
 def cars(G, P):
     rng = np.random.default_rng(41)
     blocks = {}
@@ -1093,7 +1107,8 @@ def cars(G, P):
         # 4 long x 2 wide; along the drive direction
         cells = [(z + (0 if along_x else k), x + (k if along_x else 0)) for k in (-2, -1, 0, 1)]
         ok = all(0 <= a < G["mask"].shape[0] and 0 <= b < G["mask"].shape[1] and G["building"][a, b] == 0
-                 for a, b in cells)
+                 for a, b in cells) and not any(abs(a - dz_) <= 2 and abs(b - dx_) <= 2 for a, b in cells
+                                                for dx_, _, dz_ in near_doors(G, z, x))
         if not ok:
             continue
         for k, (a, b) in enumerate(cells):

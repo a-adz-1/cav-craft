@@ -319,26 +319,29 @@ def doorstep(P, blocks, G, X, Z, dx, dz, fl, name):
     above or below the floor: stone stairs climbing towards the door, or away from it out of a sunk doorway,
     with headroom cleared and a block under any step that would float."""
     g = G["ground"]
-    lvl = fl                                                     # the top block the next cell needs
+    keep = {}                                                    # the steps themselves: stamped again last of all,
+    lvl = fl                                                     # so a later yard, path or kerb can't bury them
     for k in (1, 2):
         sx, sz = X + dx * k, Z + dz * k
         if not (0 <= sz < g.shape[0] and 0 <= sx < g.shape[1]) or G["building"][sz, sx]:
-            return
+            break
         g0 = int(g[sz, sx])
         if g0 == lvl:
-            return
+            break
         if g0 < lvl:                                             # ground lower: a step up towards the door
-            blocks[(sx, lvl, sz)] = P("stone_brick_stairs", facing=OPP[name], half="bottom", shape="straight",
-                                      waterlogged="false")
+            keep[(sx, lvl, sz)] = P("stone_brick_stairs", facing=OPP[name], half="bottom", shape="straight",
+                                    waterlogged="false")
             for y in range(g0 + 1, lvl):
-                blocks[(sx, y, sz)] = P("stone_bricks")
+                keep[(sx, y, sz)] = P("stone_bricks")
             lvl -= 1
         else:                                                    # ground higher: a step up away from the door
-            blocks[(sx, lvl + 1, sz)] = P("stone_brick_stairs", facing=name, half="bottom", shape="straight",
-                                          waterlogged="false")
+            keep[(sx, lvl + 1, sz)] = P("stone_brick_stairs", facing=name, half="bottom", shape="straight",
+                                        waterlogged="false")
             for y in range(lvl + 2, lvl + 4):
                 blocks[(sx, y, sz)] = P("air")
             lvl += 1
+    blocks.update(keep)
+    G.setdefault("doorstep_blocks", {}).update(keep)
 
 
 def side_doors(P, blocks, G, inside, edge, bid, x0, z0, fl, door):
@@ -810,6 +813,14 @@ def prepare(G, P, layers, lidar, buildings):
                     if len(lows) == 1:   # eaves row: one low side, the rest level
                         blocks[(x0 + xl, int(y), z0 + zl)] = P(stair, facing=OPP[lows[0]], half="bottom",
                                                                 shape="straight")
+                        # the eave: the slope carries on one block past the wall, a step lower (not over a
+                        # neighbour, so party walls stay flush)
+                        ox, oz = DIRS[lows[0]]
+                        X_, Z_ = x0 + xl + ox, z0 + zl + oz
+                        if 0 <= Z_ < bid.shape[0] and 0 <= X_ < bid.shape[1] and bid[Z_, X_] == 0 \
+                                and int(y) - 1 > fl + 2:
+                            blocks.setdefault((X_, int(y) - 1, Z_), P(stair, facing=OPP[lows[0]], half="bottom",
+                                                                      shape="straight", waterlogged="false"))
         # inside: a staircase up to the first floor along one wall, and a few furnishings per floor
         stair_xz = set()
         pas = passage[z0:z1, x0:x1] & inside
@@ -985,8 +996,9 @@ def prepare(G, P, layers, lidar, buildings):
                         # porch canopy over the door: a slab hood on brackets (Victorian/Edwardian), a tiled
                         # lean-to porch (1930s), a flat timber canopy (1960s)
                         fam = st.get("family")
-                        if not lm and not shop_colour:
-                            OX, OZ = X + dx, Z + dz
+                        OX, OZ = X + dx, Z + dz
+                        # (no hood where steps climb out of a sunk doorway: you'd hit your head on it)
+                        if not lm and not shop_colour and G["ground"][OZ, OX] <= fl:
                             if fam in ("victorian_terrace", "victorian_villa", "grey_terrace", "riverside_villa"):
                                 blocks[(OX, fl + 3, OZ)] = P("stone_brick_slab", type="top")
                             elif fam in ("interwar_semi", "interwar_detached", "postwar_council"):
@@ -1006,7 +1018,9 @@ def prepare(G, P, layers, lidar, buildings):
                         # the house number on a plaque beside the door, facing the street (after the bay, so it
                         # takes the free side); no room either side: over the door, in place of the porch hood
                         num = t.get("addr:housenumber")
-                        words, lines = (t.get("addr:housename") or "").split(), []
+                        hname = t.get("addr:housename") or (t.get("name") if kind in ("house", "detached", "bungalow")
+                                                             else None)   # e.g. the Lock House, mapped by name
+                        words, lines = (hname or "").split(), []
                         for w_ in words:                    # a house name over up to three lines of the plaque
                             if lines and len(lines[-1]) + len(w_) < 14:
                                 lines[-1] += " " + w_
@@ -1081,6 +1095,7 @@ def stamp_factory(G, P):
     global STAINED
     STAINED = np.array([P(c + "_stained_glass") for c in ("blue", "red", "yellow", "blue", "purple", "light_blue")])
     sill_block = P("smooth_stone")
+    proud = P("smooth_stone_slab", type="top", waterlogged="false")
     glass, floor = P("gray_stained_glass"), P("oak_planks")   # reads dark from outside like real windows, lets daylight in
     by_chunk = {}
     for (x, y, z), blk in G["h_blocks"].items():
@@ -1129,6 +1144,18 @@ def stamp_factory(G, P):
             sill[:-1] = placed[1:]           # cell below = sill
             sill = lintel ^ sill             # brick between storeys stays brick, so windows don't run together
             b[:] = np.where(sill & ~placed & brickish & (b == wall[None]), sill_block, b)
+            # proud sills: a stone slab sticking out under each window, where there's air outside (upper floors;
+            # ground-floor windows start at knee height on the ground). shortcut: not across a chunk edge
+            under = np.zeros_like(placed)
+            under[:-1] = placed[1:] & ~placed[:-1]
+            under &= walls[None] & (rel >= 3)              # upper floors only: never in front of a door
+            for ax, sh in ((1, 1), (1, -1), (2, 1), (2, -1)):
+                out = np.roll(under, sh, axis=ax)
+                if ax == 1:
+                    out[:, 0 if sh == 1 else -1, :] = False
+                else:
+                    out[:, :, 0 if sh == 1 else -1] = False
+                b[:] = np.where(out & ~inb[None] & (b == 0), proud, b)
             lo = G["h_lo"][sl].astype(np.int32)
             b[:] = np.where(inb[None] & (Y >= lo) & (Y <= top), rooftop[None], b)
         for x, y, z, blk in by_chunk.get((x0 // 16, z0 // 16), ()):

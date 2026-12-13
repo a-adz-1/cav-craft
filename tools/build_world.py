@@ -220,7 +220,15 @@ def main():
     G["kerb"] = np.isin(G["surface"], (SURFACE.index("footway"), SURFACE.index("paved"))) & ndimage.binary_dilation(road, cross) \
         & ~ndimage.binary_dilation(G["building"] > 0, iterations=2) \
         & ~ndimage.binary_dilation(G["surface"] == SURFACE.index("track"), np.ones((3, 3), bool), iterations=2)
-    # (dropped kerbs: a driveway's crossover stays flush, as Arnis does)
+    # (dropped kerbs: a driveway's crossover stays flush, as Arnis does). Only straight runs: a cell needs a
+    # kerb beside it, so a diagonal street's staircase of single slabs stays flat
+    k = G["kerb"]
+    nb = np.zeros_like(k)
+    nb[1:] |= k[:-1]
+    nb[:-1] |= k[1:]
+    nb[:, 1:] |= k[:, :-1]
+    nb[:, :-1] |= k[:, 1:]
+    G["kerb"] = k & nb
     print(f"prepared in {time.time() - t0:.0f}s, palette {len(P.entries)}")
 
     if os.path.exists(out):
