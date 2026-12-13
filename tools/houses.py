@@ -321,6 +321,17 @@ def doorstep(P, blocks, G, X, Z, dx, dz, fl, name):
     g = G["ground"]
     keep = {}                                                    # the steps themselves: stamped again last of all,
     lvl = fl                                                     # so a later yard, path or kerb can't bury them
+    sx, sz = X + dx, Z + dz                                      # (garden walls, fences and hedges in the way
+    if 0 <= sz < g.shape[0] and 0 <= sx < g.shape[1] and not G["building"][sz, sx]:   # go in build_world.open_doors)
+        wl = int(G["water"][sz, sx])
+        if wl > -999:                                            # a door onto the river: a plank landing
+            if wl > fl:
+                keep[(sx, fl + 1, sz)] = P("spruce_slab", type="bottom", waterlogged="true")
+            else:
+                keep[(sx, fl, sz)] = P("spruce_planks")
+            blocks.update(keep)
+            G.setdefault("doorstep_blocks", {}).update(keep)
+            return
     for k in (1, 2):
         sx, sz = X + dx * k, Z + dz * k
         if not (0 <= sz < g.shape[0] and 0 <= sx < g.shape[1]) or G["building"][sz, sx]:
@@ -368,7 +379,9 @@ def side_doors(P, blocks, G, inside, edge, bid, x0, z0, fl, door):
         blocks[(X, fl + 2, Z)] = P(door, facing=name, half="upper", hinge="left", open="false")
         for y in (fl + 1, fl + 2):
             blocks[(X - dx, y, Z - dz)] = P("air")
+            G.setdefault("doorstep_blocks", {})[(X - dx, y, Z - dz)] = P("air")
         G.setdefault("doorsteps", []).append((X + dx, fl, Z + dz))
+        G.setdefault("door_xz", set()).add((X + dx, Z + dz))
         doorstep(P, blocks, G, X, Z, dx, dz, fl, name)
         placed += 1
     return placed
@@ -419,7 +432,7 @@ BAY_FAMILIES = {"grey_terrace": 2, "riverside_villa": 2, "victorian_terrace": 2,
 
 
 def add_bay(P, blocks, inside, bidcrop, dz_, dx_, dx, dz, x0, z0, fl, ey, wall, roof, family, stats,
-            upper=None, gable=False, roof_top=None, stair=None):
+            upper=None, gable=False, roof_top=None, stair=None, G=None):
     """A bay window beside the front door: 3 wide, 1 out from the wall, glazed on its three faces, up one or
     two storeys (Victorian and 1930s houses), with a tiled cap."""
     storeys = BAY_FAMILIES[family]
@@ -431,8 +444,12 @@ def add_bay(P, blocks, inside, bidcrop, dz_, dx_, dx, dz, x0, z0, fl, ey, wall, 
         ok = all(0 <= a < inside.shape[0] and 0 <= c < inside.shape[1] and inside[a, c] for a, c in cells)
         out = [(a + dz, c + dx) for a, c in cells]
         ok &= all(0 <= a < inside.shape[0] and 0 <= c < inside.shape[1] and bidcrop[a, c] == 0 for a, c in out)
+        doors = G.get("door_xz", ()) if G is not None else ()
+        ok &= not any((x0 + c, z0 + a) in doors for a, c in out)          # not in front of anyone's door
         if not ok:
             continue
+        if G is not None:
+            G.setdefault("bay_xz", set()).update((x0 + c, z0 + a) for a, c in out)
         top = min(fl + 3 * storeys, ey - 1)
         pane = P("glass_pane", **{k: "true" if k in (("east", "west") if dx == 0 else ("north", "south")) else "false"
                                   for k in ("north", "south", "east", "west")})
@@ -545,6 +562,15 @@ def prepare(G, P, layers, lidar, buildings):
     passage = np.asarray(_img).astype(bool)
     comp, ncomp = ndimage.label(bid > 0)
     lead = ndimage.minimum(bid, comp, index=np.arange(1, ncomp + 1)) if ncomp else np.zeros(0)
+    # house by house looks (docs/house_looks.json, from the aerial photo: tools/roof_colours.py); an attached
+    # group (semis, a terrace) takes the roof most of its houses show, so the halves still match
+    import collections
+    looks = json.load(open("docs/house_looks.json")) if os.path.exists("docs/house_looks.json") else {}
+    group_roof = {}
+    for i_, sl_ in enumerate(ndimage.find_objects(bid), 1):
+        if sl_ is not None and buildings[i_] and looks.get(buildings[i_]["id"], {}).get("roof"):
+            c_ = int(comp[sl_][bid[sl_] == i_][0])
+            group_roof.setdefault(c_, collections.Counter())[looks[buildings[i_]["id"]]["roof"]] += 1
 
     def crop(i):
         sl = objs[i - 1] if i - 1 < len(objs) else None
@@ -623,7 +649,16 @@ def prepare(G, P, layers, lidar, buildings):
         upper = st.get("upper") and ((hm >> 13) % 100) < st.get("upper_p", 0.5) * 100
         uname = st["upper"][(hm >> 17) % len(st["upper"])] if upper else None
         rname = st["roof"][(hm >> 5) % len(st["roof"])]
+        c_ = int(comp[z0:z1, x0:x1][inside][0])
+        if not lm and c_ in group_roof:
+            rname = group_roof[c_].most_common(1)[0][0]
+            stats["roof_from_photo"] = stats.get("roof_from_photo", 0) + 1
         tudor = bool(lm and lm.get("tudor_gable")) or bool(st.get("tudor", 0) and ((hm >> 9) % 100) < st["tudor"] * 100)
+        lk = {} if lm else looks.get(buildings[i]["id"], {})        # seen house by house on Street View
+        if lk.get("walls"):
+            wname, uname = lk["walls"], lk.get("upper")
+            tudor = bool(lk.get("tudor"))
+            stats["walls_seen"] = stats.get("walls_seen", 0) + 1
         if tudor and not lm:
             uname = "white_render"                  # black beams on white, over whatever the ground floor is
         if rkind == "flat":
@@ -657,6 +692,12 @@ def prepare(G, P, layers, lidar, buildings):
             for zl, xl in zip(zz, xx):
                 for y in range(fl + 1, int(top[zl, xl])):
                     blocks.setdefault((x0 + xl, y, z0 + zl), P("bricks"))
+        if lk.get("quoins"):                    # stone or contrasting brick dressings up the corners
+            corner = edge & (ndimage.convolve(inside.astype(int), np.ones((3, 3), int), mode="constant") <= 4)
+            q = P({"cream": "smooth_sandstone", "red": "bricks"}[lk["quoins"]])
+            for zl, xl in zip(*np.nonzero(corner)):
+                for y in range(fl + 1, int(top[zl, xl])):
+                    blocks.setdefault((x0 + xl, y, z0 + zl), q)
         roofmat[sub] = np.where(inside, P(full), roofmat[sub])
         # shopfronts: glazed ground floor with a coloured fascia on the road side of shops, pubs, cafés
         shop_colour = (lm or {}).get("shopfront")
@@ -948,8 +989,8 @@ def prepare(G, P, layers, lidar, buildings):
                         if len(outs) != 1:
                             return False
                         dx, dz = outs[0]
-                        if bid[z0 + a + dz, x0 + c + dx]:       # a party wall, not a way out
-                            return False
+                        if bid[z0 + a + dz, x0 + c + dx] or (x0 + c + dx, z0 + a + dz) in G.get("bay_xz", ()):
+                            return False                        # a party wall or a neighbour's bay, not a way out
                         a2, c2 = a - dz, c - dx
                         return (0 <= a2 < inside.shape[0] and 0 <= c2 < inside.shape[1] and inside[a2, c2]
                                 and not edge[a2, c2])
@@ -988,10 +1029,12 @@ def prepare(G, P, layers, lidar, buildings):
                         X, Z = x0 + dx_, z0 + dz_
                         blocks[(X, fl + 1, Z)] = P(door, facing=name, half="lower", hinge="left", open="false")
                         blocks[(X, fl + 2, Z)] = P(door, facing=name, half="upper", hinge="left", open="false")
-                        if (X - dx, Z - dz) not in stair_xz:          # the hall inside the door stays clear
-                            for y in (fl + 1, fl + 2):
+                        if (X - dx, Z - dz) not in stair_xz:          # the hall inside the door stays clear,
+                            for y in (fl + 1, fl + 2):                    # stamped again last like the steps
                                 blocks[(X - dx, y, Z - dz)] = P("air")
+                                G.setdefault("doorstep_blocks", {})[(X - dx, y, Z - dz)] = P("air")
                         G.setdefault("doorsteps", []).append((X + dx, fl, Z + dz))
+                        G.setdefault("door_xz", set()).add((X + dx, Z + dz))
                         doorstep(P, blocks, G, X, Z, dx, dz, fl, name)
                         # porch canopy over the door: a slab hood on brackets (Victorian/Edwardian), a tiled
                         # lean-to porch (1930s), a flat timber canopy (1960s)
@@ -1014,7 +1057,7 @@ def prepare(G, P, layers, lidar, buildings):
                                     ey, P(WALLS[wname]), P(full), st["family"], stats,
                                     upper=P(WALLS[uname]) if uname and st["family"].startswith("interwar") else None,
                                     gable=tudor and rkind != "flat" and st["family"].startswith("interwar"),
-                                    roof_top=top, stair=stair)
+                                    roof_top=top, stair=stair, G=G)
                         # the house number on a plaque beside the door, facing the street (after the bay, so it
                         # takes the free side); no room either side: over the door, in place of the porch hood
                         num = t.get("addr:housenumber")
@@ -1066,17 +1109,33 @@ def prepare(G, P, layers, lidar, buildings):
     rd_d, (rd_z, rd_x) = ndimage.distance_transform_edt(~roadish, return_indices=True)
     idx_of = {b_["id"]: i_ for i_, b_ in enumerate(buildings) if b_}
     late = 0
+    _area = {a_["id"]: a_ for a_ in _osm["areas"]}
     for b_ in missed:
         zz, xx = np.nonzero(bid == idx_of[b_["id"]])
+        if not len(zz) and b_["id"] in _area:              # swallowed by a bigger outline drawn over it: the
+            ring = np.array(_area[b_["id"]]["rings"][0])      # cells of that outline within 4 of where it stands
+            pt = ring[:-1].mean(0)                                # (turned to the grid like its neighbours)
+            if b_.get("turn"):
+                th, tx, tz = b_["turn"]
+                c_ = np.array([_E0 + tx, _N1 - tz])
+                R = np.array([[np.cos(-th), -np.sin(-th)], [np.sin(-th), np.cos(-th)]])
+                pt = R @ (pt - c_) + c_
+            cx_, cz_ = pt[0] - _E0, _N1 - pt[1]
+            Z_, X_ = np.nonzero(bid)
+            near = (Z_ - cz_) ** 2 + (X_ - cx_) ** 2 <= 9
+            zz, xx = Z_[near], X_[near]
         best = None
-        for z, x in zip(zz, xx):
-            for name, (dx, dz) in DIRS.items():
-                X, Z = x + dx, z + dz
-                if not (0 <= Z < H and 0 <= X < W) or bid[Z, X] or (X, int(base[z, x]) + 2, Z) in blocks:
-                    continue
-                d_ = rd_d[Z, X]
-                if best is None or d_ < best[0]:
-                    best = (d_, X, Z, name, int(base[z, x]))
+        for up in (2, 3):                                   # eye level, else one higher above a porch or wall
+            for z, x in zip(zz, xx):
+                for name, (dx, dz) in DIRS.items():
+                    X, Z = x + dx, z + dz
+                    if not (0 <= Z < H and 0 <= X < W) or bid[Z, X] or (X, int(base[z, x]) + up, Z) in blocks:
+                        continue
+                    d_ = rd_d[Z, X]
+                    if best is None or d_ < best[0]:
+                        best = (d_, X, Z, name, int(base[z, x]) + up - 2)
+            if best:
+                break
         if best:
             t = b_["tags"]
             num = t.get("addr:housenumber")

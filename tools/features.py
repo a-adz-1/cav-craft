@@ -87,6 +87,9 @@ def setup(G, P, lidar):
         t = G["trees"]
         r = t[:, 4]
         G["trees"] = t[~((t[:, 0] >= bx0 - r) & (t[:, 0] <= bx1 + r) & (t[:, 1] >= bz0 - r) & (t[:, 1] <= bz1 + r))]
+    if G.get("no_trunk"):                                      # no trunk through a garden shed
+        t = G["trees"]
+        G["trees"] = t[[(int(a), int(c)) not in G["no_trunk"] for a, c in t[:, :2]]]
     print("trees:", len(G["trees"]))
     G["stamps"].append(tree_stamp(G, P))
     G["stamps"].append(block_stamp(G.get("doorstep_blocks", {})))   # door steps last: nothing buries them
@@ -1843,19 +1846,22 @@ def allotments(G, P):
             blocks[(x, g + 1, z)] = P("short_grass") if rng.random() < 0.3 else P("air")
             continue
         r = rng.random()
-        if x % 6 == 1 and z % 12 == 1 and r < 0.25 and allot[z:z + 3, x:x + 3].all():
-            for dx in range(2):                     # 2 x 2 shed, door onto the path
+        if x % 6 == 1 and z % 12 == 1 and r < 0.25 and allot[z:z + 3, x:x + 3].all() \
+                and np.ptp(ground[z:z + 2, x - 1:x + 2]) <= 1:
+            f = int(ground[z + 1, x - 1])           # 2 x 2 shed, floor level with the path outside its door
+            for dx in range(2):
                 for dz in range(2):
                     gg = int(ground[z + dz, x + dx])
-                    blocks[(x + dx, gg + 1, z + dz)] = shed
-                    blocks[(x + dx, gg + 2, z + dz)] = shed
-                    blocks[(x + dx, gg + 3, z + dz)] = roof
-            gg = int(ground[z + 1, x + 1])                 # the cell behind the door is the room
-            blocks[(x + 1, gg, z + 1)] = shed
-            blocks[(x + 1, gg + 1, z + 1)] = P("air")
-            blocks[(x + 1, gg + 2, z + 1)] = P("air")
-            blocks[(x, g + 1, z + 1)] = P("spruce_door", facing="west", half="lower", hinge="left", open="false")
-            blocks[(x, g + 2, z + 1)] = P("spruce_door", facing="west", half="upper", hinge="left", open="false")
+                    for y in range(min(gg, f) + 1, f + 3):
+                        blocks[(x + dx, y, z + dz)] = shed
+                    blocks[(x + dx, f + 3, z + dz)] = roof
+            blocks[(x + 1, f, z + 1)] = shed               # the cell behind the door is the room
+            blocks[(x + 1, f + 1, z + 1)] = P("air")
+            blocks[(x + 1, f + 2, z + 1)] = P("air")
+            blocks[(x, f, z + 1)] = shed
+            blocks[(x, f + 1, z + 1)] = P("spruce_door", facing="west", half="lower", hinge="left", open="false")
+            blocks[(x, f + 2, z + 1)] = P("spruce_door", facing="west", half="upper", hinge="left", open="false")
+            G.setdefault("no_trunk", set()).update((x + a, z + c) for a in (0, 1) for c in (0, 1))
             sheds += 1
         elif r < 0.01:
             blocks.setdefault((x, g + 1, z), P("composter", level=5))

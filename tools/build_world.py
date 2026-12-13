@@ -18,6 +18,7 @@ import numpy as np
 import anvil
 from box import E0, N1
 from surfaces import SURFACE
+import glass_check
 
 Y_MIN, Y_MAX = -64, 256
 H = Y_MAX - Y_MIN
@@ -141,6 +142,9 @@ def make_chunk(cx, cz):
     b[yy + 1, zz, xx] = np.where(paved & (above == AIR), np.where(top == TOP["paved"], STONE_SLAB, FOOT_SLAB),
                                  np.where(paved & (above == FOOT_SLAB), top, above))
 
+    open_doors(b, x0, z0)
+    trim_arms(b)
+
     # where the world is cut off, water stops at glass so it can't pour out
     m = mask
     edge_cells = np.zeros_like(m)
@@ -155,6 +159,72 @@ def make_chunk(cx, cz):
     b[:] = np.where(edge_cells[None] & (b == WATER), GLASS, b)
     b[:, ~m] = AIR
     return b
+
+
+_DOOR_CH = {}   # chunk -> doorstep cells (x, floor, z) in it
+_BOUNDARY = {}  # palette id -> True for garden walls, fences, gates, railings, hedges and plants
+
+
+def open_doors(b, x0, z0):
+    """Last but one in a chunk: the cell in front of every door is cleared of garden walls, fences, railings,
+    hedges and plants, whichever stamp put them there. Anything else (a house, a bay) is left for door_check."""
+    if not _DOOR_CH:
+        for d in G.get("doorsteps", ()):
+            _DOOR_CH.setdefault((d[0] // 16, d[2] // 16), []).append(d)
+        _DOOR_CH[None] = []
+    for i in range(len(P.entries)):
+        if i not in _BOUNDARY:
+            n = P.entries[i][0][10:]
+            _BOUNDARY[i] = (n.endswith(("_wall", "_fence", "_fence_gate", "_leaves", "_bush", "_sapling", "_tulip"))
+                            or n in ("iron_bars", "short_grass", "tall_grass", "fern", "large_fern", "sugar_cane",
+                                     "sweet_berry_bush", "potatoes", "carrots", "wheat", "beetroots")
+                            or n in glass_check.FLOWERS)
+    for x, fl, z in _DOOR_CH.get((x0 // 16, z0 // 16), ()):
+        for y in (fl + 1, fl + 2):
+            yy = y - Y_MIN
+            if 0 <= yy < H and _BOUNDARY.get(int(b[yy, z - z0, x - x0])):
+                b[yy, z - z0, x - x0] = AIR
+
+
+ARMS = {"north": (0, -1), "south": (0, 1), "east": (1, 0), "west": (-1, 0)}
+_ARMED = {}     # palette id -> (name, props) for walls, fences, panes and bars; None for everything else
+_OPEN = {}      # palette id -> True if nothing joins to it (air, doors, plants...); fence gates do join
+
+
+def trim_arms(b):
+    """Last thing in a chunk: a bent, T or cross-shaped wall, fence or pane loses any arm pointing at something
+    that doesn't join (air, a door, a plant), whichever stamp put it there or cut its neighbour away. Straight
+    pieces and arms over the chunk edge stay."""
+    for i in range(len(P.entries)):
+        if i not in _ARMED:
+            name, pr = P.entries[i]
+            n = name[10:]
+            pr = dict(pr or ())
+            _ARMED[i] = (n, pr) if glass_check.kind(n) == 1 and set(pr) & set(ARMS) else None
+            _OPEN[i] = glass_check.kind(n) == 0 and not n.endswith("_fence_gate")
+    ids = np.array([k for k, v in _ARMED.items() if v])
+    if not len(ids):
+        return
+    for y, z, x in zip(*np.nonzero(np.isin(b, ids))):
+        n, pr = _ARMED[int(b[y, z, x])]
+        wall = n.endswith("_wall")
+        arms = {d: pr.get(d, "none" if wall else "false") not in ("none", "false") for d in ARMS}
+        if arms["north"] == arms["south"] != arms["east"] == arms["west"]:
+            continue                                # a straight piece: open ends are fine, a lone sheet stays a sheet
+        new = dict(arms)
+        for d, (dx, dz) in ARMS.items():
+            X, Z = x + dx, z + dz
+            if arms[d] and 0 <= X < 16 and 0 <= Z < 16 and _OPEN.get(int(b[y, Z, X])):
+                new[d] = False
+        if new == arms or not (any(new.values()) or wall or n.endswith("_fence")):
+            continue                                # (a pane needs an arm; a wall or fence post can stand alone)
+        if wall:
+            straight = new["north"] == new["south"] != new["east"] == new["west"]
+            pr = {**pr, "up": str(not straight or not any(new.values())).lower(),
+                  **{d: (pr[d] if v else "none") for d, v in new.items()}}
+        else:
+            pr = {**pr, **{d: str(v).lower() for d, v in new.items()}}
+        b[y, z, x] = P(n, **pr)
 
 
 def ramp_cells(ground, surface):

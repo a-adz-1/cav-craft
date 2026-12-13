@@ -405,7 +405,15 @@ for i, b in enumerate(buildings[1:], start=1):
     sz, sx = slice(max(z0, 0), min(z0 + m.shape[0], H)), slice(max(x0, 0), min(x0 + m.shape[1], W))
     m = m[sz.start - z0:sz.stop - z0, sx.start - x0:sx.stop - x0]
     free = (building[sz, sx] == 0) & ~np.isin(surface[sz, sx], (S["road"], S["minor_road"], S["footway"]))
-    building[sz, sx][m & free] = i                # (never turned out into a road or pavement)
+    if (m & free).sum() * 2 >= m.sum():
+        building[sz, sx][m & free] = i            # (never turned out into a road or pavement)
+        continue
+    # turning swung it mostly into the road or a neighbour (a long terrace turned about a far-off centre):
+    # left at its real angle instead, in the cells still free
+    b.pop("turn", None)
+    im = Image.new("I", (W, H), 0)
+    ImageDraw.Draw(im).polygon(px(next(a["rings"][0] for a in ball if a["id"] == b["id"])), fill=1)
+    building[(np.asarray(im) > 0) & (building == 0)] = i
 building *= mask
 # address points (OSM often has the number on a node inside the house): give the number to that building
 for nd in osm["nodes"]:

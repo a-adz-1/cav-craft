@@ -52,7 +52,8 @@ def main(world):
         for x, z, dx, dz in s["doors"]:
             if not name(x, fl + 1, z).endswith("_door"):
                 problems.append(f"door at {x},{z} is {name(x, fl + 1, z)}")
-            elif not clear(x + dx, z + dz, fl):
+            elif not (clear(x + dx, z + dz, fl) or (name(x + dx, fl + 1, z + dz).endswith("_stairs")   # a doorstep
+                      and clear(x + dx, z + dz, fl + 1))):                                      # up the hill
                 problems.append(f"blocked outside the door at {x},{z} by {name(x + dx, fl + 1, z + dz)}")
             elif name(x + dx, fl, z + dz) in PASS and name(x + dx, fl - 1, z + dz) in PASS:
                 problems.append(f"a drop outside the door at {x},{z}")

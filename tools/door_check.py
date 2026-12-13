@@ -74,10 +74,14 @@ def main(world):
                     sides.append("drop")
             k = max(sides, key=["level", "step", "drop", "blocked"].index) if sides else "level"
             tally[k] += 1
-            if k != "level" and len(worst[k]) < 8:
+            if k != "level" and len(worst[k]) < 60:
                 worst[k].append((int(rx * 512 + x), int(y + Y0), int(rz * 512 + z)))
     for k in ("level", "step", "drop", "blocked"):
         print(f"{k:8s} {tally[k]:6d}  e.g. {worst[k][:4]}")
+    if os.environ.get("DOORS_ALL"):                 # every blocked/drop door, for fixing
+        for k in ("drop", "blocked"):
+            for w in worst[k]:
+                print(k, *w)
     print(f"doors: {sum(tally.values())}, {tally['drop'] + tally['blocked']} that can't be walked through both ways")
     return 1 if tally["drop"] or tally["blocked"] else 0
 
