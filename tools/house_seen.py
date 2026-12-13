@@ -50,7 +50,7 @@ def merge(street):
     for ln in open(f"{DIR}/{street}_seen.txt"):
         if ln.startswith("#") or not ln.strip():
             continue
-        num, walls, upper, tudor, quoins, roof = ln.split()
+        num, walls, upper, tudor, quoins, roof = ln.rsplit(None, 5)  # labels like "185 & 187" hold spaces
         o = num2osm.get(num) or next(r["osm"] for r in rows if r["osm"].endswith(num.split("/")[-1]))
         e = d.setdefault(o, {})
         for k in ("walls", "upper", "tudor", "quoins", "roof_seen"):

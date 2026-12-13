@@ -536,3 +536,14 @@ Pushed 643d1ae, uploaded the rebuilt world to release v0.1 (43 MB), and swapped 
   Owner-blurred homes skipped. 766 homes carry a seen look; the build counts 851 walls from sight and 86
   hidden halves taking their partner's.
 - Checks: road 0 drops; shops 158/157/1/0; doors 1 blocked; glass 1 (unchanged).
+
+### Caversham Heights house by house: Peppard Road and the streets off it (2026-12-13)
+- Street View, home by home: Peppard Road 101 (mock-Tudor semis, rendered 1930s detached, 1950s council
+  pairs), Surley Row 52 (tile-hung 1960s terraces, Victorian cottages), Kingsway 60 (1960s red and buff-brick
+  terraces), Rosehill Park 57 (1960s buff-brick detached and bungalows), Kidmore End Road 45 (Victorian red-brick
+  terraces at the south end), Harlech Avenue 40, Grove Road 23 (pebbledash semis), Evesham Road 21. Build counts
+  1306 walls from sight and 144 hidden halves taking their partner's.
+- Also merged, in from the next build: Morlais 32, Knights Way 30, Stuart Close 21.
+- house_seen.py merge now splits labels from the right, so labels such as "185 & 187" keep their spaces.
+- Owner-blurred homes skipped (Kingsway 9 and 11, Kidmore End Road 35/37/39, Grove Road 41, Peppard Road 382 and 384/386).
+- Checks: road 0 drops; shops 158/157/1/0; doors 1 blocked; glass 1 (unchanged).
