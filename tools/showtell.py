@@ -30,6 +30,8 @@ PAGES = [
     ("park", "Albert Road Park", "This is Albert Road Park.", "It has a playground and tennis courts."),
     ("well", "St Anne's Well", "This is St Anne's Well.",
      "People once thought its water made them better."),
+    ("town", "Our clever helper", "AI is a clever computer helper.", "Our AI helper is called Claude."),
+    ("heights", "How tall is it?", "A plane measured our hills and houses.", "Claude used that to build Caversham."),
 ]
 
 
@@ -92,7 +94,7 @@ def book():
     qr = creeper_qr(900)
     end.paste(qr, ((W - qr.width) // 2, 330))
     d.text((W // 2, 1340), "Scan the code to get it.", font=font(96), fill=INK, anchor="mm")
-    d.text((W // 2, 1480), "It is free. Thank you for listening!", font=font(96), fill=INK, anchor="mm")
+    d.text((W // 2, 1480), "Thank you for listening!", font=font(96), fill=INK, anchor="mm")
     pages.append(end)
     return pages
 
@@ -114,10 +116,9 @@ def poster():
     qr = creeper_qr(1000)
     p.paste(qr, (160, 2260))
     x = 160 + qr.width + 90
-    d.text((x, 2300), "FREE", font=font(260), fill=(126, 211, 33))
-    d.text((x, 2610), "Scan me!", font=font(190), fill=(126, 211, 33))
+    d.text((x, 2360), "Scan me!", font=font(230), fill=(126, 211, 33))
     for k, line in enumerate(("Every street, the river,", "the lock, your school,", "Winter Wonderland", "and more.")):
-        d.text((x, 2880 + k * 86), line, font=font(64, False), fill=(215, 222, 215))
+        d.text((x, 2760 + k * 100), line, font=font(64, False), fill=(215, 222, 215))
     d.text((W // 2, 3390), URL.replace("https://", "") + "    Minecraft Java Edition", font=font(60),
            fill=(200, 210, 200), anchor="mm")
     return p
@@ -146,7 +147,7 @@ def flyer():
     word(d, "CAV", 130, 220, s, random.Random(3))
     word(d, "CRAFT", 130 + 19 * s, 220, s, random.Random(4))
     d.text((130, 520), "Landmark hunt", font=font(150), fill=(27, 94, 32))
-    d.text((130, 710), "Caversham in Minecraft. Free: scan the code.", font=font(58, False), fill=INK)
+    d.text((130, 710), "Caversham in Minecraft. Scan the code.", font=font(58, False), fill=INK)
     d.text((130, 900), "Tick each place when you find it.", font=font(72), fill=INK)
     d.text((130, 1000), "To fly there, press T and type the teleport.", font=font(58, False), fill=INK)
     rows = places()
