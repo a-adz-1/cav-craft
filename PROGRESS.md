@@ -611,3 +611,8 @@ Pushed 643d1ae, uploaded the rebuilt world to release v0.1 (43 MB), and swapped 
 - Street View, one home at a time: Amersham 58, Managua 44, Albert 59, Elliotts 25, Heron Island 41, Rotherfield 31, Patrick 41, Crawshay 45 (344).
 - Albert Road's Edwardian villas got their buff quoins, tudor gables and rendered upper floors; Heron Island's townhouses split red/buff as on the ground; Patrick Road's terraces have cream dressings.
 - 3,138 homes now from Street View. Build clean: walls_seen 3539, walls_from_partner 404; road drops 0, shops 157/158, doors 1 one-way, glass 1 fault (all unchanged).
+
+### Ruskin, Alston Walk, Rothwell Walk, Nire Road, The Horse Close, Honey Meadow Close, Meadow Way, George Street, Berrylands Road house by house
+- Street View, one home at a time: Ruskin 40, Alston 34, Rothwell 35, Nire 33, Horse Close 27, Honey Meadow 29, Meadow Way 24, George Street 23, Berrylands 23 (268).
+- George Street's terraces are Reading silver-grey brick with red dressings; Meadow Way's new blocks have timber-clad upper floors. St. Peter's Avenue skipped for now (no road line to view from).
+- 3,406 homes now from Street View. Build clean: walls_seen 3833, walls_from_partner 430; road drops 0, shops 157/158, doors 1 one-way, glass 1 fault (all unchanged).
