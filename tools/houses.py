@@ -791,7 +791,7 @@ def prepare(G, P, layers, lidar, buildings):
         church = kind in ("church", "chapel") or t.get("amenity") == "place_of_worship" or bool(lm and lm.get("church"))
         ws = {"lancet": 1, "tall": 2, "sash": 4}.get(lm.get("windows"), 0) if lm else (1 if church else 2 if st.get("family") == "school" else 0)
         if not lm and ws == 0 and shop_colour:
-            ws = 4   # over a shop: white-framed sash windows, like the Victorian shopping streets
+            ws = 5   # over a shop: white-framed sash windows, like the Victorian shopping streets (no proud sills)
         if kind in ("garage", "garages"):
             ws = 3   # no windows
         if ws:
@@ -1264,7 +1264,7 @@ def stamp_factory(G, P):
             Z = np.arange(16)[None, :, None] + z0
             ws = G["h_win"][sl][None]
             outer = G["h_out"][sl][None]
-            win = G["h_wok"][sl][None] & ((ws == 0) | (ws == 4)) & ((rel % 3 == 1) | (rel % 3 == 2))
+            win = G["h_wok"][sl][None] & ((ws == 0) | (ws >= 4)) & ((rel % 3 == 1) | (rel % 3 == 2))
             # churches: tall narrow lancets; civic: tall mullioned pairs
             win |= outer & (ws == 1) & (rel >= 2) & (rel <= 5) & ((X + Z) % 3 == 1)
             win |= outer & (ws == 2) & ((rel % 4 == 1) | (rel % 4 == 2) | (rel % 4 == 3)) & ((X + Z) % 3 != 0)
@@ -1273,7 +1273,7 @@ def stamp_factory(G, P):
             # churches: stained glass in the lancets
             b[:] = np.where(placed & (ws == 1), STAINED[(X * 7 + Y * 3 + Z * 5) % len(STAINED)], b)
             # sash windows: a white head and sill on each (white sides too read as pillars between windows)
-            sash = placed & (ws == 4)
+            sash = placed & (ws >= 4)
             if sash.any():
                 ring = np.zeros_like(sash)
                 ring[1:] |= sash[:-1]
@@ -1291,7 +1291,7 @@ def stamp_factory(G, P):
             under = np.zeros_like(placed)
             under[:-1] = placed[1:] & ~placed[:-1]
             under &= walls[None] & (rel >= 3)              # upper floors only: never in front of a door
-            under &= ws != 4                                # over shops the sash's white sill is enough (a slab reads as a shelf)
+            under &= ws != 5                                # over shops the sash's white sill is enough (a slab reads as a shelf)
             for ax, sh in ((1, 1), (1, -1), (2, 1), (2, -1)):
                 out = np.roll(under, sh, axis=ax)
                 if ax == 1:

@@ -146,9 +146,9 @@ LANDMARKS = {
     # chimneys, red parasols
     "w161702612": {"name": "Travellers Rest", "walls": "red_brick", "roof": "brown_tile", "dress": "bricks",
                    "windows": "house", "tudor_gable": True, "shopfront": "red_concrete", "roof_kind": "hip"},
-    # Prince of Wales (OSM: The Last Crumb), Prospect Street: white-painted, black plinth, slate
-    "w156146312": {"name": "Prince of Wales", "walls": "white_render", "roof": "slate", "dress": "black_concrete",
-                   "windows": "house", "shopfront": "black_concrete", "roof_kind": "gable"},
+    # The Last Crumb (once the Prince of Wales), Prospect Street: now painted dark grey (Street View), slate
+    "w156146312": {"name": "The Last Crumb", "walls": "painted_grey", "roof": "slate", "dress": "black_concrete",
+                   "windows": "house", "shopfront": "gray_concrete", "roof_kind": "gable"},
     # Red Cow, Star Road: low red brick cottage pub, tile roof, gabled porches
     "w137733621": {"name": "Red Cow", "walls": "red_brick", "roof": "dark_tile", "dress": "bricks",
                    "windows": "house", "shopfront": "red_concrete", "roof_kind": "gable"},

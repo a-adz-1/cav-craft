@@ -682,4 +682,12 @@ Walked Church Street, Prospect Street, Bridge Street and lower Church Road in ga
 - **Christmas strings**: thin chains with small hanging lanterns (warm white and blue) instead of big glowing blocks.
 - **Street furniture**: slim near-black bollards along the shopping streets' kerbs every 6 m or so (238), clear of crossings, bus stops and doors; main roads everywhere get tall grey lamp columns instead of wooden posts.
 - **Doorways**: cars in car parks and on drives keep a block or two off walls (one sat across the Milestone Centre's door); woodland plants keep out of doorways (a fern blocked River Spice).
-- Checks: roads 0 drops, shops 167/167 fine, doors 1 one-way, glass 2 faults (as before). Still to do: pavement edges zigzag on diagonal streets; the half-step shading; the rest of the world's tour (only the high street walked).
+- Checks: roads 0 drops, shops 167/167 fine, doors 1 one-way, glass 2 faults (was 1: see below). Still to do: pavement edges zigzag on diagonal streets; the half-step shading; the rest of the world's tour (only the high street walked).
+- Follow-up the same day:
+  - Squaring is now all or nothing per attached group (shapely overlap test before placing): if turning would swing any house of a terrace off its own outline, the whole group keeps its real angle. Groups whose homes disagree: 12, down from 25 before today (the first version of the overlap rule had made it 44).
+  - The Last Crumb (landmark, was the white Prince of Wales from an old photo) is painted dark grey with a grey fascia, as on Street View now.
+  - Shop sash windows have their own style code, so landmarks with sash windows (Miller & Carter) keep their proud sills.
+  - Looked at after the changes: the library, St Peter's, Miller & Carter, the Fourbears Books / Papa Gee frontage: unchanged apart from windows on their angled walls.
+  - Fascia check (blocks at fascia height in each shop's own outline): 41 of 43 recorded colours are on their shops. Tesco Express keeps the brand's white (shops.py) over the recorded blue; Bridge Street 3's grey isn't found (not chased).
+  - Glass: 3 faults, all mapped countryside fences whose neighbouring cell was taken by a sign or a tuft of grass (1185,40,3127 was there before; 4000,80,1748 and 4256,37,3967 are new). Not fixed.
+  - Checks: roads 0 drops, shops 167/167 fine, doors 1 one-way. Of the 25 walk spots, one (the Prospect Street junction) didn't render this time. The tour of the rest of the world is still not done.

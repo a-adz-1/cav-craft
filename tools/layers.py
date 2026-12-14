@@ -310,6 +310,7 @@ HOUSEY = {"house", "semidetached_house", "detached", "terrace", "bungalow", "res
 
 
 SQUARE_ANYWAY = {"w77508243"}   # Waitrose: its doors and plain front are placed by hand on the squared shape
+GROUP = {}    # id -> its attached group (squared together or not at all)
 TURN = {}     # id -> [angle, centre x, centre z] each squared building was turned by (to read LiDAR under it)
 
 
@@ -359,6 +360,7 @@ def square_houses(ball):
         for a, r in zip(g, rings):
             out[a["id"]] = ((r - c) @ R.T + c).tolist()
             TURN[a["id"]] = [float(th), float(c[0] - E0), float(N1 - c[1])]
+            GROUP[a["id"]] = g[0]["id"]
     print("houses squared to the grid:", len(out), "in", sum(1 for g in groups.values()
                                                                  if g[0]["id"] in out), "groups")
     return out
@@ -392,7 +394,23 @@ for a in ball:
     for inner in a["rings"][1:]:
         bd.polygon(px(inner), fill=0)
 building = np.asarray(bimg).astype(np.int32)
+# a group is squared together or not at all: if turning swings any of its houses off its own outline (a long
+# block turned about a far-off centre), the whole group keeps its real angle, so a terrace never comes apart
+off_plot = set()
+for a in ball:
+    if a["id"] in SQUARED and a["id"] not in off_plot:
+        from shapely.geometry import Polygon
+        q, r = Polygon(SQUARED[a["id"]]).buffer(0), Polygon(a["rings"][0]).buffer(0)
+        if q.area and q.intersection(r).area * 4 < q.area:
+            off_plot.add(GROUP[a["id"]])
+UNSQUARED = {i for i in SQUARED if GROUP[i] in off_plot}
 for i, b in enumerate(buildings[1:], start=1):
+    if b["id"] in UNSQUARED:                       # drawn at its real angle, in the cells still free
+        b.pop("turn", None)
+        im = Image.new("I", (W, H), 0)
+        ImageDraw.Draw(im).polygon(px(next(a["rings"][0] for a in ball if a["id"] == b["id"])), fill=1)
+        building[(np.asarray(im) > 0) & (building == 0)] = i
+        continue
     ring = SQUARED.get(b["id"])
     if ring is None:
         continue
@@ -406,12 +424,7 @@ for i, b in enumerate(buildings[1:], start=1):
     sz, sx = slice(max(z0, 0), min(z0 + m.shape[0], H)), slice(max(x0, 0), min(x0 + m.shape[1], W))
     m = m[sz.start - z0:sz.stop - z0, sx.start - x0:sx.stop - x0]
     free = (building[sz, sx] == 0) & ~np.isin(surface[sz, sx], (S["road"], S["minor_road"], S["footway"]))
-    # and it must still stand mostly on its own plot (a long block turned about a far-off centre swings away)
-    im = Image.new("L", tuple(hi - lo), 0)
-    ImageDraw.Draw(im).polygon([tuple(p - lo) for p in np.array(px(next(a["rings"][0] for a in ball
-                                                                      if a["id"] == b["id"])))], fill=1)
-    own = np.asarray(im).astype(bool)[sz.start - z0:sz.stop - z0, sx.start - x0:sx.stop - x0]
-    if (m & free).sum() * 2 >= m.sum() and (m & own).sum() * 4 >= m.sum():
+    if (m & free).sum() * 2 >= m.sum():
         building[sz, sx][m & free] = i            # (never turned out into a road or pavement)
         continue
     # turning swung it mostly into the road or a neighbour (a long terrace turned about a far-off centre):
