@@ -75,6 +75,7 @@ def setup(G, P, lidar):
     G["stamps"].append(play_parks(G, P))
     G["stamps"].append(school_treasure(G, P))
     G["stamps"].append(xmas_centre(G, P))
+    G["stamps"].append(centre_bollards(G, P))
     G["stamps"].append(petrol_stations(G, P))
     # ways cut by hand between a shop's wings (shops.SPECIAL): after everything the house builder wrote
     G["stamps"].append(block_stamp({k: P(v) if isinstance(v, str) else P(v[0], facing=v[1])
@@ -322,7 +323,7 @@ def bridge_stamp(G, P):
     concrete = P("light_gray_concrete")
     Y_MIN = -64
 
-    slab = P("polished_deepslate_slab", type="bottom")
+    slab = P("deepslate_tile_slab", type="bottom")
     Hh, Ww = G["mask"].shape
 
     def stamp(b, x0, z0, g, w, s, Y):
@@ -572,6 +573,7 @@ def streets(G, P):
     line_cells = np.zeros((Hh, Ww), bool)
     blocks = {}
     post, lamp = P("dark_oak_fence"), P("lantern")
+    column = P("andesite_wall", up="true", north="none", south="none", east="none", west="none")
     road_cls = (3, 4)   # surfaces: road, minor_road
     lamps = give = 0
     # smaller streets the Street View survey saw a centre line on get one too
@@ -657,9 +659,10 @@ def streets(G, P):
                                 and not any(abs(dx_ - lx) <= 1 and abs(dz_ - lz) <= 1     # not in a doorway
                                             for dx_, _, dz_ in near_doors(G, lz, lx))):
                             g = int(G["ground"][lz, lx])
-                            for dy in (1, 2, 3):
-                                blocks[(lx, g + dy, lz)] = post
-                            blocks[(lx, g + 4, lz)] = lamp
+                            tall = hw in MARKED                  # main roads: a tall grey column, not a garden post
+                            for dy in range(1, 6 if tall else 4):
+                                blocks[(lx, g + dy, lz)] = column if tall else post
+                            blocks[(lx, g + (6 if tall else 4), lz)] = lamp
                             lamps += 1
             walked += ln_
         # the line goes down the middle of the road as built, which is often a block or two off the mapped
@@ -1116,6 +1119,8 @@ def cars(G, P):
     rng = np.random.default_rng(41)
     blocks = {}
     n = 0
+    from scipy import ndimage
+    near_wall = ndimage.binary_dilation(G["building"] > 0)   # a block clear of walls: shop doors come later
     for z, x, along_x in G.get("drives", []):
         if rng.random() > 0.55 or not (0 <= z < G["mask"].shape[0] and 0 <= x < G["mask"].shape[1]):
             continue
@@ -1125,7 +1130,7 @@ def cars(G, P):
         body = P(CAR_COLOURS[rng.integers(len(CAR_COLOURS))])
         # 4 long x 2 wide; along the drive direction
         cells = [(z + (0 if along_x else k), x + (k if along_x else 0)) for k in (-2, -1, 0, 1)]
-        ok = all(0 <= a < G["mask"].shape[0] and 0 <= b < G["mask"].shape[1] and G["building"][a, b] == 0
+        ok = all(0 <= a < G["mask"].shape[0] and 0 <= b < G["mask"].shape[1] and not near_wall[a, b]
                  for a, b in cells) and not any(abs(a - dz_) <= 2 and abs(b - dx_) <= 2 for a, b in cells
                                                 for dx_, _, dz_ in near_doors(G, z, x))
         if not ok:
@@ -1701,6 +1706,8 @@ def car_parks(G, P):
     rng = np.random.default_rng(91)
     blocks = {}
     n = 0
+    from scipy import ndimage
+    near_wall = ndimage.binary_dilation(G["building"] > 0, iterations=2)
     for a in osm["areas"]:
         if a["tags"].get("amenity") != "parking" or a["tags"].get("parking") in ("underground", "multi-storey"):
             continue
@@ -1725,7 +1732,10 @@ def car_parks(G, P):
             col = P(CAR_COLOURS[rng.integers(len(CAR_COLOURS))])
             cells = [(int(round(cx + u[0] * a_ + nv[0] * b_)), int(round(cz + u[1] * a_ + nv[1] * b_)), b_)
                      for a_ in (-0.5, 0.5) for b_ in (-1, 0, 1)]
-            if all(0 <= Z < Hh and 0 <= X < Ww and inside[Z, X] for X, Z, _ in cells):
+            if all(0 <= Z < Hh and 0 <= X < Ww and inside[Z, X] for X, Z, _ in cells) and not any(
+                    abs(X - dx_) <= 2 and abs(Z - dz_) <= 2 for X, Z, _ in cells
+                    for dx_, _, dz_ in near_doors(G, int(round(cz)), int(round(cx)))) and not any(
+                    near_wall[Z, X] for X, Z, _ in cells):   # never across a door (shop doors come later)
                 for X, Z, b_ in cells:
                     blocks[(X, g + 1, Z)] = col
                     if b_ <= 0:
@@ -1813,6 +1823,8 @@ def countryside(G, P):
     picks = rng.random(len(zs))
     for z, x, r in zip(zs, xs, picks):
         g = int(G["ground"][z, x])
+        if r < 0.09 and any(abs(dx_ - x) <= 1 and abs(dz_ - z) <= 1 for dx_, _, dz_ in near_doors(G, z, x)):
+            continue                                                  # nothing growing in front of a door
         if r < 0.04:
             blocks.setdefault((int(x), g + 1, int(z)), P("oak_leaves", persistent="true"))
         elif r < 0.08:
@@ -2029,7 +2041,7 @@ def crossings(G, P):
           f"{dropped} approach signals folded into their crossing")
     base = block_stamp(blocks)
     white, wslab = P("white_concrete"), P("smooth_quartz_slab", type="bottom")
-    road_slab = P("polished_deepslate_slab", type="bottom")
+    road_slab = P("deepslate_tile_slab", type="bottom")
     by_chunk = {}
     for x, y, z in stripes:
         by_chunk.setdefault((x // 16, z // 16), []).append((x, y, z))
@@ -3304,6 +3316,51 @@ def school_treasure(G, P):
 XMAS_STREETS = ("Church Street", "Prospect Street", "Bridge Street")
 
 
+def centre_bollards(G, P):
+    """Slim dark bollards along the kerb of the shopping streets, every 6 m or so, as Street View shows on Prospect Street
+    and Bridge Street: never at a crossing, a bus stop or in front of a door."""
+    osm = json.load(open("build/osm.json"))
+    Hh, Ww = G["mask"].shape
+    surf = G["surface"]
+    keep_clear = [np.array(xz(*nd["pt"])) for nd in osm["nodes"]
+                  if nd["tags"].get("highway") in ("crossing", "bus_stop", "traffic_signals")]
+    from scipy.spatial import cKDTree
+    clear = cKDTree(np.array(keep_clear)) if keep_clear else None
+    doors = {(x_ + dx_, z_ + dz_) for s_ in G.get("shop_audit", []) for x_, z_, dx_, dz_ in s_["doors"]}
+    post = P("nether_brick_fence", north="false", south="false", east="false", west="false", waterlogged="false")  # slim, near black
+    blocks, placed = {}, []
+    for l in osm["lines"]:
+        if l["tags"].get("name") not in XMAS_STREETS or not l["tags"].get("highway"):
+            continue
+        pts = np.array([xz(*q) for q in l["pts"]], float)
+        for a, b in zip(pts[:-1], pts[1:]):
+            L = np.hypot(*(b - a))
+            if L < 1:
+                continue
+            u = (b - a) / L
+            nv = np.array([-u[1], u[0]])
+            for t in np.arange(0, L, 1.0):
+                c = a + u * t
+                for sg in (1, -1):
+                    for r in range(2, 12):                         # out from the middle to the first pavement cell
+                        X, Z = (c + nv * sg * r).round().astype(int)
+                        if not (0 <= Z < Hh and 0 <= X < Ww) or G["building"][Z, X]:
+                            break
+                        if surf[Z, X] in (5, 9):
+                            if (G["mask"][Z, X] and not any(abs(X - px) + abs(Z - pz) < 6 for px, pz in placed[-40:])
+                                    and (clear is None or clear.query((X, Z))[0] > 4)
+                                    and not any(abs(X - dx) <= 2 and abs(Z - dz) <= 2 for dx, dz in doors)
+                                    and not any(abs(X - dx) <= 2 and abs(Z - dz) <= 2
+                                                for dx, _, dz in near_doors(G, Z, X))):
+                                blocks[(int(X), int(G["ground"][Z, X]) + 1, int(Z))] = post
+                                placed.append((X, Z))
+                            break
+                        if surf[Z, X] not in (3, 4):
+                            break
+    print("centre bollards:", len(placed))
+    return block_stamp(blocks)
+
+
 def xmas_centre(G, P):
     """Strings of coloured lights hung across the centre's streets every 12 m, from the building on one side to
     the building on the other at first-floor height, and a big lit tree with a star at the junction."""
@@ -3350,15 +3407,15 @@ def xmas_centre(G, P):
                 p0, p1 = hit
                 n = int(np.hypot(*(p1 - p0))) + 1
                 axis = "x" if abs(nv[0]) >= abs(nv[1]) else "z"
-                colours = ["ochre_froglight", "verdant_froglight", "pearlescent_froglight", "shroomlight", "sea_lantern"]
+                # a thin string (chain) with small bulbs hanging off it, warm white and blue in turn, not big
+                # glowing blocks: the real strings are a line of little lights
                 for k in range(n + 1):
                     q = (p0 + (p1 - p0) * k / n).round().astype(int)
                     sag = int(round(1.2 * np.sin(np.pi * k / n)))  # the string droops in the middle
-                    if k % 2:
-                        blocks[(int(q[0]), y - sag, int(q[1]))] = P("iron_chain", axis=axis)
-                    else:
-                        c_ = colours[(k // 2) % len(colours)]
-                        blocks[(int(q[0]), y - sag, int(q[1]))] = P(c_, axis="y") if "froglight" in c_ else P(c_)
+                    blocks[(int(q[0]), y - sag, int(q[1]))] = P("iron_chain", axis=axis)
+                    if 0 < k < n and k % 2 == 0:
+                        blocks[(int(q[0]), y - sag - 1, int(q[1]))] = P(
+                            "lantern" if (k // 2) % 2 else "soul_lantern", hanging="true")
                 strings += 1
     # the town tree: open ground nearest where the streets meet
     tree = None

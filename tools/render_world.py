@@ -15,7 +15,7 @@ from PIL import Image
 
 import anvil
 
-COL = {"grass_block": (110, 160, 70), "water": (60, 90, 200), "gray_concrete": (80, 80, 85),
+COL = {"grass_block": (110, 160, 70), "water": (60, 90, 200), "gray_concrete": (80, 80, 85), "polished_deepslate": (72, 72, 73),
        "polished_andesite": (160, 160, 160), "dirt_path": (150, 120, 80), "coarse_dirt": (120, 95, 60),
        "stone": (130, 130, 130), "smooth_stone": (170, 170, 165), "sand": (220, 205, 150),
        "wheat": (200, 180, 80), "carrots": (90, 150, 60), "potatoes": (90, 150, 60), "green_terracotta": (80, 130, 90),

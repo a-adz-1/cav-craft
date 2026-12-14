@@ -17,8 +17,8 @@ import numpy as np
 
 import anvil
 
-ROADISH = {"gray_concrete", "polished_andesite", "white_concrete", "smooth_stone", "stone", "stone_bricks",
-           "dirt_path", "coarse_dirt", "gravel", "yellow_concrete", "polished_deepslate_slab",
+ROADISH = {"gray_concrete", "polished_deepslate", "polished_andesite", "white_concrete", "smooth_stone", "stone", "stone_bricks",
+           "dirt_path", "coarse_dirt", "gravel", "yellow_concrete", "polished_deepslate_slab", "polished_blackstone_slab", "deepslate_tile_slab",
            "polished_andesite_slab", "smooth_stone_slab", "blackstone_slab", "red_carpet",
            "spruce_slab", "spruce_planks", "light_gray_concrete", "grass_block"}
 PASS = {"air", "cave_air", "light", "short_grass", "tall_grass", "fern", "dandelion", "poppy", "red_carpet",

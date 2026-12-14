@@ -733,6 +733,7 @@ def prepare(G, P, layers, lidar, buildings):
         shop_colour = (lm or {}).get("shopfront")
         fascias = [lk["fascia"]] if lk.get("fascia") else st.get("fascias") or FASCIAS  # this shop's, else the street's
         if not shop_colour and (kind in ("retail", "commercial", "supermarket") or t.get("shop") or i in shop_units or
+                                lk.get("fascia") or                   # a shopfront seen on Street View
                                 t.get("amenity") in ("pub", "cafe", "restaurant", "bar", "fast_food", "bank",
                                                      "pharmacy", "post_office")):
             shop_colour = fascias[(h >> 7) % len(fascias)]
@@ -789,6 +790,8 @@ def prepare(G, P, layers, lidar, buildings):
                             break
         church = kind in ("church", "chapel") or t.get("amenity") == "place_of_worship" or bool(lm and lm.get("church"))
         ws = {"lancet": 1, "tall": 2, "sash": 4}.get(lm.get("windows"), 0) if lm else (1 if church else 2 if st.get("family") == "school" else 0)
+        if not lm and ws == 0 and shop_colour:
+            ws = 4   # over a shop: white-framed sash windows, like the Victorian shopping streets
         if kind in ("garage", "garages"):
             ws = 3   # no windows
         if ws:
@@ -1204,6 +1207,14 @@ def prepare(G, P, layers, lidar, buildings):
     zz, xx = np.indices(bid.shape)
     outer = edge_all & (bid > 0) & (diff == 1) & (open_ == 1)
     winok = outer & np.isin(np.where(faces_ew, zz, xx) % 5, (1, 2))
+    # a wall at an angle to the grid is a staircase of cells open on two sides: windows there too (not at a
+    # real corner, whose neighbours are straight wall), every third cell, so a diagonal street isn't blank
+    ns_open = (np.roll(bid, 1, 0) == 0) | (np.roll(bid, -1, 0) == 0)
+    ew_open = (np.roll(bid, 1, 1) == 0) | (np.roll(bid, -1, 1) == 0)
+    stair = edge_all & (bid > 0) & (diff == 2) & (open_ == 2) & ns_open & ew_open
+    stair &= sum(np.roll(np.roll(stair, s, 0), t, 1) for s in (1, -1) for t in (1, -1)) > 0   # steps touch corner to corner
+    outer = outer | stair
+    winok = winok | (stair & (xx % 3 == 1))
     G.update(h_out=outer, h_wok=winok)
     G.update(h_win=winstyle, h_up=upmat, h_roof=roofY, h_base=base, h_wall=wallmat, h_rooftop=roofmat, h_edge=edge_all, h_lo=lo.astype(np.int16),
              h_blocks=blocks)
@@ -1280,6 +1291,7 @@ def stamp_factory(G, P):
             under = np.zeros_like(placed)
             under[:-1] = placed[1:] & ~placed[:-1]
             under &= walls[None] & (rel >= 3)              # upper floors only: never in front of a door
+            under &= ws != 4                                # over shops the sash's white sill is enough (a slab reads as a shelf)
             for ax, sh in ((1, 1), (1, -1), (2, 1), (2, -1)):
                 out = np.roll(under, sh, axis=ax)
                 if ax == 1:

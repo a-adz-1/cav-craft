@@ -306,9 +306,10 @@ level[~water] = -999
 surface[~mask] = S["void"]
 
 HOUSEY = {"house", "semidetached_house", "detached", "terrace", "bungalow", "residential", "garage", "garages",
-          "shed", "yes", "cottage", "hut", "school", "kindergarten", "retail", "commercial", "church", "pavilion"}
+          "shed", "yes", "cottage", "hut", "school", "kindergarten", "church", "pavilion"}   # shops keep the street's line
 
 
+SQUARE_ANYWAY = {"w77508243"}   # Waitrose: its doors and plain front are placed by hand on the squared shape
 TURN = {}     # id -> [angle, centre x, centre z] each squared building was turned by (to read LiDAR under it)
 
 
@@ -319,7 +320,7 @@ def square_houses(ball):
     all agree on one angle (not a terrace round a bend); non-house buildings keep their angle. Returns
     {id: turned outer ring}."""
     cand = list({a["id"]: a for a in ball[::-1]
-                 if a["tags"].get("building") in HOUSEY and len(a["rings"]) == 1}.values())   # each id once
+                 if (a["tags"].get("building") in HOUSEY or a["id"] in SQUARE_ANYWAY) and len(a["rings"]) == 1}.values())
     parent = {a["id"]: a["id"] for a in cand}
 
     def find(i):
@@ -405,7 +406,12 @@ for i, b in enumerate(buildings[1:], start=1):
     sz, sx = slice(max(z0, 0), min(z0 + m.shape[0], H)), slice(max(x0, 0), min(x0 + m.shape[1], W))
     m = m[sz.start - z0:sz.stop - z0, sx.start - x0:sx.stop - x0]
     free = (building[sz, sx] == 0) & ~np.isin(surface[sz, sx], (S["road"], S["minor_road"], S["footway"]))
-    if (m & free).sum() * 2 >= m.sum():
+    # and it must still stand mostly on its own plot (a long block turned about a far-off centre swings away)
+    im = Image.new("L", tuple(hi - lo), 0)
+    ImageDraw.Draw(im).polygon([tuple(p - lo) for p in np.array(px(next(a["rings"][0] for a in ball
+                                                                      if a["id"] == b["id"])))], fill=1)
+    own = np.asarray(im).astype(bool)[sz.start - z0:sz.stop - z0, sx.start - x0:sx.stop - x0]
+    if (m & free).sum() * 2 >= m.sum() and (m & own).sum() * 4 >= m.sum():
         building[sz, sx][m & free] = i            # (never turned out into a road or pavement)
         continue
     # turning swung it mostly into the road or a neighbour (a long terrace turned about a far-off centre):

@@ -49,7 +49,7 @@ TOP = {  # surface class -> top block
     "scrub": GRASS, "cemetery": GRASS, "railway": GRAVEL, "rock": STONE, "wetland": P("mud"), "bridge": STONE,
 }
 ROAD_IDX = [SURFACE.index(n) for n in ("road", "minor_road", "footway")]
-ROAD_SLAB = P("polished_deepslate_slab", type="bottom")   # no concrete slab exists; smooth and dark like tarmac
+ROAD_SLAB = P("deepslate_tile_slab", type="bottom")   # no concrete slab exists; the nearest colour to the tarmac
 FOOT_SLAB = P("polished_andesite_slab", type="bottom")
 STONE_SLAB = P("smooth_stone_slab", type="bottom")       # kerb on paved (town centre) pavements
 SUB = {"sand": SAND, "water": DIRT, "railway": GRAVEL, "rock": STONE}
