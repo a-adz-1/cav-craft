@@ -301,6 +301,14 @@ def main():
     G["kerb"] = k & nb
     for x0, z0, x1, z1 in G.get("no_kerb", []):
         G["kerb"][z0:z1 + 1, x0:x1 + 1] = False
+    # a pavement a block above its neighbour already has that neighbour's half-step up to it: a kerb slab on
+    # top would make the climb a full block again
+    gi, rp = G["ground"].astype(np.int32), G["ramp"]
+    stepped = np.zeros_like(rp)
+    for a, b in ((np.s_[:, :-1], np.s_[:, 1:]), (np.s_[:, 1:], np.s_[:, :-1]),
+                 (np.s_[:-1, :], np.s_[1:, :]), (np.s_[1:, :], np.s_[:-1, :])):
+        stepped[a] |= rp[b] & (gi[b] == gi[a] - 1)
+    G["kerb"] &= ~stepped
     print(f"prepared in {time.time() - t0:.0f}s, palette {len(P.entries)}")
 
     if os.path.exists(out):

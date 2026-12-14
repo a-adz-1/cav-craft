@@ -783,3 +783,13 @@ Walked Church Street, Prospect Street, Bridge Street and lower Church Road in ga
   The cutoff is now 6.3 m (bungalow ridges stop near 6 m): low-eave houses 2508 -> 1201 of 8366; Onslow Gardens
   reshot as two-storey semis.
 - Checks: roads 0, shops 167/167, doors 1 (known), glass 1 (known).
+
+### No more full-block jumps on roads and pavements (2026-12-14)
+- Asked for: half steps wherever a road rises, so you never jump. Measured with `ROAD_LIMIT=0.5 road_check.py`:
+  327,587 half-steps already, but 1857 full-block jumps between neighbouring road/pavement cells.
+- Almost all had one cause: where a pavement sits a block above the road (or above the next pavement cell), the
+  lower cell gets its half-step up, but the pavement also got its kerb slab on top, so the climb was a full block
+  again. Kerb slabs are now left off pavement cells that already have a half-step below them.
+- Jumps: 1857 -> 2 (one spot at 3173,3165, where something placed later clears the half-step). Pictured a hill at
+  4432,697: the road climbs in half-steps with the kerbs intact.
+- Checks: roads 0 drops over 1, shops 167/167, doors 1 (known), glass 1 (known).
