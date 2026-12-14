@@ -6,7 +6,7 @@
     house_seen.py merge <Street_Name>                # reads .downloads/ref/sv/houses/<Street>_seen.txt
         -> docs/house_looks.json (walls, upper, tudor, quoins, roof_seen; seen = street_view)
 
-seen.txt lines: number walls upper tudor quoins roof, "-" for none or unseen; the number is the gallery label: the
+seen.txt lines: number walls upper tudor quoins roof [fascia=<colour>_concrete], "-" for none or unseen; the number is the gallery label: the
 house number, or "number/" plus the end of the osm id where a number repeats or is missing. Images stay in .downloads, never committed.
 """
 import csv
@@ -50,10 +50,12 @@ def merge(street):
     for ln in open(f"{DIR}/{street}_seen.txt"):
         if ln.startswith("#") or not ln.strip():
             continue
+        fascia = ln.split("fascia=")[1].split()[0] if "fascia=" in ln else None   # a shop's fascia colour
+        ln = ln.split("fascia=")[0]
         num, walls, upper, tudor, quoins, roof = ln.rsplit(None, 5)  # labels like "185 & 187" hold spaces
         o = num2osm.get(num) or next(r["osm"] for r in rows if r["osm"].endswith(num.split("/")[-1]))
         e = d.setdefault(o, {})
-        for k in ("walls", "upper", "tudor", "quoins", "roof_seen"):
+        for k in ("walls", "upper", "tudor", "quoins", "roof_seen", "fascia"):
             e.pop(k, None)
         e.update(walls=walls, seen="street_view")
         if upper != "-":
@@ -64,6 +66,8 @@ def merge(street):
             e["quoins"] = quoins
         if roof != "-":
             e["roof_seen"] = roof
+        if fascia:
+            e["fascia"] = fascia
         n += 1
     json.dump(dict(sorted(d.items())), open(LOOKS, "w"), indent=0)
     print(street, n, "homes merged")

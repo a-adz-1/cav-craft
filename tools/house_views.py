@@ -4,6 +4,7 @@ the house. Writes .downloads/ref/sv/houses/<street>.tsv (osm id, number, url) fo
 seen goes in docs/house_looks.json. Screenshots stay in .downloads (never committed).
 
     .venv/bin/python tools/house_views.py "Albert Road"
+    .venv/bin/python tools/house_views.py "Church Street" shops   # every other building not yet seen -> <street>_shops.tsv
 """
 import csv
 import json
@@ -18,7 +19,7 @@ from survey import to_ll
 HOMES = {"house", "detached", "semidetached_house", "terrace", "bungalow", "residential", "yes", "cottage"}
 
 
-def main(street):
+def main(street, which="homes"):
     osm = json.load(open("build/osm.json"))
     segs = [np.array(ln["pts"]) for ln in osm["lines"]
             if ln["tags"].get("highway") and ln["tags"].get("name") == street]
@@ -26,8 +27,11 @@ def main(street):
                           for s in segs for i in range(len(s) - 1)])
     areas = {a["id"]: a for a in osm["areas"]}
     nums = {b["id"]: b["tags"].get("addr:housenumber") for b in json.load(open("build/buildings.json")) if b}
-    rows = [r for r in csv.DictReader(open("docs/buildings.csv")) if r["street"] == street and r["kind"] in HOMES
-            and float(r["footprint_m2"]) >= 35 and r["osm"] in areas]
+    seen = json.load(open("docs/house_looks.json"))
+    rows = [r for r in csv.DictReader(open("docs/buildings.csv")) if r["street"] == street and r["osm"] in areas
+            and (r["kind"] in HOMES and float(r["footprint_m2"]) >= 35 if which == "homes" else
+                 r["kind"] not in ("garage", "garages", "shed", "roof", "hut") and float(r["footprint_m2"]) >= 20
+                 and seen.get(r["osm"], {}).get("seen") != "street_view")]
     out = []
     for r in rows:
         c = np.array(areas[r["osm"]]["rings"][0])[:-1].mean(0)
@@ -40,7 +44,7 @@ def main(street):
                     f"&heading={hd:.0f}&pitch=8&fov=80"))
     out.sort(key=lambda o: (int("".join(ch for ch in o[1] if ch.isdigit()) or 9999), o[0]))
     os.makedirs(".downloads/ref/sv/houses", exist_ok=True)
-    fn = f".downloads/ref/sv/houses/{street.replace(' ', '_')}.tsv"
+    fn = f".downloads/ref/sv/houses/{street.replace(' ', '_')}{'_shops' if which == 'shops' else ''}.tsv"
     with open(fn, "w") as f:
         f.write("osm\tnumber\tmetres\turl\n")
         for o in out:
@@ -49,4 +53,4 @@ def main(street):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(*sys.argv[1:])

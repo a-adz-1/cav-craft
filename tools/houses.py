@@ -731,7 +731,7 @@ def prepare(G, P, layers, lidar, buildings):
         roofmat[sub] = np.where(inside, P(full), roofmat[sub])
         # shopfronts: glazed ground floor with a coloured fascia on the road side of shops, pubs, cafés
         shop_colour = (lm or {}).get("shopfront")
-        fascias = st.get("fascias") or FASCIAS      # the street's own, where Street View saw them
+        fascias = [lk["fascia"]] if lk.get("fascia") else st.get("fascias") or FASCIAS  # this shop's, else the street's
         if not shop_colour and (kind in ("retail", "commercial", "supermarket") or t.get("shop") or i in shop_units or
                                 t.get("amenity") in ("pub", "cafe", "restaurant", "bar", "fast_food", "bank",
                                                      "pharmacy", "post_office")):
