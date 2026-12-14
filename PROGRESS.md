@@ -616,3 +616,9 @@ Pushed 643d1ae, uploaded the rebuilt world to release v0.1 (43 MB), and swapped 
 - Street View, one home at a time: Ruskin 40, Alston 34, Rothwell 35, Nire 33, Horse Close 27, Honey Meadow 29, Meadow Way 24, George Street 23, Berrylands 23 (268).
 - George Street's terraces are Reading silver-grey brick with red dressings; Meadow Way's new blocks have timber-clad upper floors. St. Peter's Avenue skipped for now (no road line to view from).
 - 3,406 homes now from Street View. Build clean: walls_seen 3833, walls_from_partner 430; road drops 0, shops 157/158, doors 1 one-way, glass 1 fault (all unchanged).
+
+### Grove Hill, Woburn Close, Star Road, Mead Close, Valentine Crescent, Cedarwood Crescent, Washington Road, Donkin Hill, Church Road, The Willows, Dickens Close, Briant's Avenue house by house
+- Street View, one home at a time (228): Grove Hill 13, Woburn 21, Star Road 17, Mead 24, Valentine 21, Cedarwood 22, Washington 20, Donkin Hill 22, Church Road 18, Willows 17, Dickens 20, Briant's 13.
+- Washington Road's Victorian terraces carry their buff diamond diaper as buff dressings; Valentine Crescent's 1930s semis got rendered upper floors and one mock-tudor pair; Church Road's shop parade is red brick and slate.
+- The Fairway and James Braid Drive are new builds Street View hasn't reached yet: left as they were.
+- 3,634 homes now from Street View. Build clean: walls_seen 4082, walls_from_partner 451; road drops 0, shops 157/158, doors 1 one-way, glass 1 fault (all unchanged).
