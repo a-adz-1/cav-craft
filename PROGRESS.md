@@ -639,3 +639,8 @@ Pushed 643d1ae, uploaded the rebuilt world to release v0.1 (43 MB), and swapped 
 - Recorded from Street View: Hafod, The Grange, Mill Green, Midsummer Meadow, Launceston Avenue, Goodrich Close, Courtenay Drive, Copperfields (flint panels on 1 and 19), Badgers Rise, Sheepwalk, Prospect Street, Newlands Avenue, Cwmcarn, Norman Road, Marshland Square, Gorselands: 152 homes.
 - Skipped: Derby Road, Putting Green, Greystoke Road and Ellesmere Close (views never loaded); Southview Park (no views); St Peter's Hill (no road line).
 - Homes styled from Street View: 4,196. Build 46,967 chunks, no Traceback; roads 0 drops, shops 157/158 fine, doors 1 one-way, glass 1 fault (all unchanged).
+
+### Batch 19: eighteen more streets house by house (Brackstone Close to Marsack Street)
+- Recorded from Street View: Brackstone Close, Cromwell Road, Elmleigh Court, Westfield Road, Cawsam Gardens, Pembroke Place, Fishers Cottages, Marchwood Avenue, Douglas Road, Briar Close, Southdown Road, Kildare Gardens, Church Street (timber-framed cottages), Grass Hill (mostly hidden), Tylorstown, The Rise, Lowfield Road, Marsack Street: 188 homes.
+- Skipped: Lady Jane Court, Eagle Way, Fox Crescent, Sheldon Rise, Michael King Way (views never loaded); blurred homes left as they were.
+- Homes styled from Street View: 4,384. Build 46,967 chunks, no Traceback; roads 0 drops, shops 157/158 fine, doors 1 one-way, glass 1 fault (all unchanged).
