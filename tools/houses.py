@@ -42,6 +42,7 @@ FASCIAS = ["black_concrete", "blue_concrete", "green_concrete", "red_concrete", 
            "gray_concrete", "purple_concrete", "orange_concrete"]
 DOORS = ["oak_door", "spruce_door", "dark_oak_door", "birch_door", "jungle_door"]
 
+ROOFLOG = open(os.environ["CAV_ROOFLOG"], "w") if os.environ.get("CAV_ROOFLOG") else None   # debug: why each roof
 HOUSE_KINDS = {"house", "detached", "semidetached_house", "terrace", "bungalow", "residential", "yes",
                "cottage", "farm"}
 DEFAULT_STYLE = {"walls": ["red_brick", "red_brick", "white_render", "pebbledash", "buff_brick"],
@@ -120,7 +121,7 @@ def shared_roofs(buildings, bid, crop):
             continue
         inside, fl, rel, edge, attached = c_[4:]
         kind, eave, ridge, _ = fit_roof(rel, inside, edge, attached)
-        fits[i] = (kind, fl + eave, fl + ridge, fl)
+        fits[i] = (kind, fl + eave, fl + ridge, fl, b["tags"].get("building", "yes") in HOUSE_KINDS)
     parent = {i: i for i in fits}
 
     def find(i):
@@ -140,10 +141,11 @@ def shared_roofs(buildings, bid, crop):
     for members in groups.values():
         if len(members) < 2:
             continue
-        kinds = [fits[i][0] for i in members]
+        vote = [i for i in members if fits[i][4]] or members   # houses set the roof; a shop in their row follows it
+        kinds = [fits[i][0] for i in vote]
         kind = max(("hip", "gable", "flat"), key=kinds.count)     # a fixed order, so a tie falls the same way every build
-        eave = float(np.median([fits[i][1] for i in members]))
-        ridge = float(np.median([fits[i][2] for i in members]))
+        eave = float(np.median([fits[i][1] for i in vote]))
+        ridge = float(np.median([fits[i][2] for i in vote]))
         for i in members:
             out[i] = (kind, eave, ridge)
     print(f"shared roofs: {len(out)} houses in {sum(len(m) > 1 for m in groups.values())} attached groups")
@@ -631,6 +633,12 @@ def prepare(G, P, layers, lidar, buildings):
         else:
             rkind, eave, ridge, d = fit_roof(rel, inside, edge, attached,
                                              low=kind in ("garage", "garages", "shed", "hut", "carport", "service"))
+        small_shop = kind in ("retail", "commercial") and inside.sum() <= 400
+        if small_shop and not lm and rkind == "flat" and ridge - eave >= 2.5:
+            # a high street shop whose LiDAR rises 2.5 m+ has a pitched front range (a flat back extension
+            # had outvoted it): gabled along the street like its neighbours
+            rkind = "gable"
+            d = fit_roof(rel, inside, edge, attached, force="gable")[3]
         stats[rkind] += 1
         h = zlib.crc32(b["id"].encode())
         st = styles.get(streets.get(b["id"].lstrip("wr"), ""), None) or styles.get(streets.get(b["id"], ""), None)
@@ -680,6 +688,8 @@ def prepare(G, P, layers, lidar, buildings):
         elif rname == "flat":
             rname = "slate"
         full, stair, slab = ROOFS[rname]
+        if ROOFLOG is not None:
+            ROOFLOG.write(f"{b['id']}\t{kind}\t{int(inside.sum())}\t{big}\t{rkind}\t{rname}\t{eave:.1f}\t{ridge:.1f}\t{bool(lk)}\t{c_ in group_roof}\n")
         ey = fl + max(3, int(round(eave)))
         ry = fl + max(3, int(round(ridge)))
         if rkind == "flat":
@@ -1000,7 +1010,8 @@ def prepare(G, P, layers, lidar, buildings):
                     for y in range(fl + 4, min(ey, top[zl, xl])):
                         blocks[(x0 + xl, y, z0 + zl)] = P("dark_oak_log")
         # chimney for houses with pitched roofs: on the ridge near one end
-        if rkind != "flat" and not big and not lm and kind not in ("garage", "garages", "shed"):
+        # (high street shops too)
+        if rkind != "flat" and (not big or small_shop) and not lm and kind not in ("garage", "garages", "shed"):
             ridge = inside & (top >= top[inside].max() - 1)
             # attached houses: the stack sits on the party wall (the ridge cell next to the neighbour)
             party = ridge & ndimage.binary_dilation((bid[z0:z1, x0:x1] > 0) & ~inside)

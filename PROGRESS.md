@@ -701,7 +701,13 @@ Walked Church Street, Prospect Street, Bridge Street and lower Church Road in ga
 - Checks: roads 0 drops, shops 167/167 fine, doors 1 one-way, glass 2 faults (was 3: 1185,40,3127 is gone; 4000,80,1748 and 4256,37,3967 remain, both countryside fences by a sign or grass tuft).
 
 ### High street shapes against Street View (2026-12-14)
-- Rendered Minecraft from the exact spots and headings of 6 local Street View shots of Prospect Street and Church Street (Street View stays local). Shops, walls and heights broadly match; the real street is pitched tiled roofs with chimneys throughout.
+- Rendered Minecraft from the exact spots and headings of 6 local Street View shots of Prospect Street and Church Street (Street View stays local). Several frames don't match: Prospect Street 1_161 is a 4-storey brick block with dormers (Minecraft: a low white building); Church Street 0_009 a gabled Victorian building (Minecraft: low render and brick with a purple fascia); Church Street 0_129 a mansard block and an arched-window brick building (Minecraft: a plain wall); Prospect Street 1_281 white render under pitched tile (Minecraft: red brick with dark bands). The real street is pitched tiled roofs with chimneys throughout. Minecraft shots are wider (110 degrees, the game's own setting) than Street View's 90, so compare the centre 40%.
 - Small shops (retail, commercial, under 400 cells) now join the shared-roof groups like terraces, so a row of shops has one eave and ridge height instead of steps from LiDAR noise. Street views changed by under 4% of pixels; the step over the purple-fascia shop on Church Street is gone.
 - Not fixed: big irregular buildings (e.g. w140485405 at the Church Street / Bridge Street corner, 759 cells) still get a lumpy hipped roof that follows every wing.
+- Checks: roads 0 drops, shops 167/167, doors 1 one-way, glass 2 faults (unchanged).
+- Houses alone set a mixed row's roof (a shop in a terrace follows the houses), so adding shops to the groups can't shift any house's roof.
+- Roof log (CAV_ROOFLOG=file when building) for the 61 high street buildings: 14 flat, 29 slate only by default (no roof colour recorded), and no shop had chimneys (the chimney rule skipped anything not a house).
+- Small shops (retail/commercial, under 400 cells) now get chimneys, and a small shop the LiDAR shows rising 2.5 m or more is gabled, not flat (a flat back extension had outvoted the pitched front): Bridge Street 7-15, 5 buildings.
+- The Street View pairs can't settle shapes building by building: Street View snaps to the nearest panorama, so cameras placed from the URL's coordinates land 10-20 m off (several Minecraft shots are against a wall where Street View looks across the junction).
+- Still open: the lumpy hipped roof on the big corner building w140485405; slate-by-default on 29 high street buildings; Tesco and Bridge Street 3 fascias.
 - Checks: roads 0 drops, shops 167/167, doors 1 one-way, glass 2 faults (unchanged).
