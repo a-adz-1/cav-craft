@@ -196,7 +196,8 @@ def base_block(P, name):
 
 def fit(G, P, blocks, inside, edge, bidcrop, x0, z0, fl, units, d_road, h, stats, top, blocked, seen=None):
     """Fit out the ground floor (fl + 1 and fl + 2 are the room) for `units`: [(x, z, tags)], world coords.
-    seen: the fascia colour recorded from Street View, which beats the brand's usual one."""
+    seen: the fascia colour recorded from Street View, which beats the brand's usual one in a one-shop building
+    (in a parade it is one shop's colour, not every unit's)."""
     Hh, Ww = inside.shape
     rng = np.random.default_rng(h % (2 ** 32))
     inner = inside & ~edge & ~blocked                       # blocked: a passage through the building
@@ -238,7 +239,7 @@ def fit(G, P, blocks, inside, edge, bidcrop, x0, z0, fl, units, d_road, h, stats
                         and abs(sx - ux) + abs(sz - uz) < v.get("r", 80)), {})
         cat = special.get("cat") or category(tags)
         layout, bases, items, tops, floor_things = T[cat]
-        colour = special.get("fascia") or seen or brand_colour(tags)
+        colour = special.get("fascia") or (seen if len(units) == 1 else None) or brand_colour(tags)
         if special.get("front"):                                    # the shopfront's frame in its own colour
             for a, c in np.argwhere(edge & (near == k)):
                 for y in (fl + 1, fl + 2):

@@ -318,7 +318,8 @@ def square_houses(ball):
     """Houses square to the block grid: each attached group (a terrace, a pair of semis, a house and its
     garage: outlines that share corners) turns about its own centre to the nearest right angle, so walls are
     flat instead of stair-stepped. Groups over 1500 m2 (flats, schools, shop blocks) turn only when their walls
-    all agree on one angle (not a terrace round a bend); non-house buildings keep their angle. Returns
+    all agree on one angle; a group round a bend splits into straight runs (neighbours within 8 deg), each
+    turned on its own; non-house buildings keep their angle. Returns
     {id: turned outer ring}."""
     cand = list({a["id"]: a for a in ball[::-1]
                  if (a["tags"].get("building") in HOUSEY or a["id"] in SQUARE_ANYWAY) and len(a["rings"]) == 1}.values())
