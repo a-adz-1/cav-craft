@@ -738,3 +738,9 @@ Walked Church Street, Prospect Street, Bridge Street and lower Church Road in ga
 - Rule: a big non-landmark building's roof rises at most 5 m; the walls go up to meet it. 54 buildings had roofs over 5 m, 20 of them big (flats, offices, shops): those now get 3-4 storeys of walls. Landmarks (churches, schools) keep theirs.
 - Not settled: which building is the white balconied block the game shows on the left of that view; the Street View spot is 10-20 m off, so I didn't change any looks from it.
 - Checks: roads 0 drops, shops 167/167, doors 1 one-way, glass 1 fault.
+
+### The other Street View mismatches (2026-12-14)
+- Church Street 0_009 (looking north from the Church Street / Church Road junction): a Victorian pair, 14A and 22 Church Street, in brown-grey brick with stone-dressed gables to the street and shops below. Both now landmarks: buff brick, sandstone dressings and gable copings, slate roof, one gable each to Church Street. 22 had been recorded red brick; the photo shows the same brick as 14A.
+- Church Street 0_129 (looking south-east): the Telephone Exchange, 15 Church Street. Landmark: red brick, tall windows, white dressings, a row of small gabled dormers along the street side of a brown tiled roof, eaves at 9 m (landmarks skip the 5 m roof cap).
+- Prospect Street 1_281 (looking west up Prospect Street): the parade on the right (w140485412, 9 shops) is white render near the camera and brick further on; one look per building can't show both, so it stays red brick. Not fixed.
+- Checks: roads 0 drops, shops 167/167, doors 1 one-way, glass 1 fault.

@@ -153,6 +153,19 @@ LANDMARKS = {
     # dormers and chimneys (Street View); one straight ridge, as the ragged outline gave it lumpy hips
     "w665688891": {"name": "2-4 Church Street", "walls": "white_render", "roof": "clay_tile", "dress": None,
                    "windows": "house", "shopfront": "black_concrete", "roof_kind": "gable"},
+    # 14A and 22 Church Street (Street View): a Victorian pair in brown-grey brick with stone dressings, slate
+    # roof, a stone-coped gable each to the street, shops below
+    "w140485601": {"name": "14A Church Street", "walls": "buff_brick", "roof": "slate", "dress": "smooth_sandstone",
+                   "windows": "house", "shopfront": "black_concrete", "roof_kind": "hip",
+                   "gables": {"sides": ["south"], "width": 5, "depth": 3, "count": 1, "cope": "smooth_sandstone"}},
+    "w697854207": {"name": "22 Church Street", "walls": "buff_brick", "roof": "slate", "dress": "smooth_sandstone",
+                   "windows": "house", "roof_kind": "hip",
+                   "gables": {"sides": ["south"], "width": 7, "depth": 4, "count": 1, "cope": "smooth_sandstone"}},
+    # Telephone Exchange, 15 Church Street (Street View): a three-storey red brick block with a row of dormers
+    # in a brown tiled roof, tall sashes, white painted dressings; the older brick range beside it the same
+    "w77508252": {"name": "Telephone Exchange", "walls": "red_brick", "roof": "brown_tile", "dress": "smooth_quartz",
+                  "windows": "tall", "roof_kind": "hip", "eave": 9,
+                  "gables": {"sides": ["north"], "width": 3, "depth": 2, "cope": "mud_bricks"}},
     # Red Cow, Star Road: low red brick cottage pub, tile roof, gabled porches
     "w137733621": {"name": "Red Cow", "walls": "red_brick", "roof": "dark_tile", "dress": "bricks",
                    "windows": "house", "shopfront": "red_concrete", "roof_kind": "gable"},
