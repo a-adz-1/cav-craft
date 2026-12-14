@@ -363,7 +363,7 @@ def fit(G, P, blocks, inside, edge, bidcrop, x0, z0, fl, units, d_road, h, stats
         else:
             far = dist >= 0.6 * dist[u].max()
             stands = ring & far                                     # the bar / counter along the back
-        if not bases:
+        if not bases or u.sum() <= 12:                         # a tiny unit: keep its floor clear
             stands = np.zeros_like(u)
         # chairs, and tables between them
         furn = {}

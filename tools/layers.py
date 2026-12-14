@@ -913,7 +913,8 @@ def split_big():
     # looked at one by one: Queen Anne's ranges (about 12 m) and its halls and low wings (about 8 m)
     gaps = {"w160826605": 3.0}
     # (x0, z0, x1, z1) in world blocks that is a wing of its own whatever its height: Queen Anne's chapel
-    boxes = {"w160826605": [(3762, 3064, 3792, 3093)]}
+    # and 2-4 Church Street: its angled wing along Church Street apart from the squarer block on Church Road
+    boxes = {"w160826605": [(3762, 3064, 3792, 3093)], "w665688891": [(3174, 3400, 3190, 3440)]}
     yards_ok = {"w160826605"}
 
     def cut(v, gap=4.0):
@@ -928,7 +929,7 @@ def split_big():
         return best and best[1]
     yards = parts = 0
     for i, sl in enumerate(ndimage.find_objects(building), 1):
-        if sl is None or (building[sl] == i).sum() < 600:
+        if sl is None or (building[sl] == i).sum() < 600 and buildings[i]["id"] not in boxes:
             continue
         ins = building[sl] == i
         zz, xx = np.mgrid[sl]

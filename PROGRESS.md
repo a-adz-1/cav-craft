@@ -720,3 +720,9 @@ Walked Church Street, Prospect Street, Bridge Street and lower Church Road in ga
 - Shop points go in the building with their own number and street when one is within 15 m ("Church Rd" matches "Church Road"): only Le Masseur Personnel moved (back from 1 to 3 Church Road, where it was before the squaring change). Regression: squaring its run made 3 Church Road (about 27 m2) 3 blocks wide instead of 4, so the shop check now says "almost no floor" for it; not fixed.
 - Checks: roads 0 drops, shops 166/167 (that salon, a regression from this change), doors 1 one-way, glass 1 fault (4000,80,1748; 4256,37,3967 is gone), fascias 42 of 43 (The Crown, by design).
 - Not done this round: roof colours for the 29 high street buildings that are slate only by default.
+
+### Corner roof and the salon (2026-12-14)
+- 2-4 Church Street is split into its two real wings (layers.split_big's hand-drawn wing boxes now work on any size of building): the squarish block on Church Road and the angled wing along Church Street, each with its own straight gable. Its roof is clay tile, as recorded on Street View (docs/house_looks.json), not the brown tile I first gave it.
+- Splitting it also let the cream cottages east of it on Church Street take their own Street View roof (clay tile); a bigger group had outvoted them to brown.
+- Tiny shop units (12 floor cells or fewer) get no stands or counters, so the salon at 3 Church Road has its floor back. The salon regression is fixed.
+- Checks: roads 0 drops, shops 167/167, doors 1 one-way, glass 1 fault.

@@ -149,9 +149,9 @@ LANDMARKS = {
     # The Last Crumb (once the Prince of Wales), Prospect Street: now painted dark grey (Street View), slate
     "w156146312": {"name": "The Last Crumb", "walls": "painted_grey", "roof": "slate", "dress": "black_concrete",
                    "windows": "house", "shopfront": "gray_concrete", "roof_kind": "gable"},
-    # 2-4 Church Street (listed; Spice Oven): white stucco front with a big dark fascia, brown tile roof with
+    # 2-4 Church Street (listed; Spice Oven): white stucco front with a big dark fascia, clay tile roof with
     # dormers and chimneys (Street View); one straight ridge, as the ragged outline gave it lumpy hips
-    "w665688891": {"name": "2-4 Church Street", "walls": "white_render", "roof": "brown_tile", "dress": None,
+    "w665688891": {"name": "2-4 Church Street", "walls": "white_render", "roof": "clay_tile", "dress": None,
                    "windows": "house", "shopfront": "black_concrete", "roof_kind": "gable"},
     # Red Cow, Star Road: low red brick cottage pub, tile roof, gabled porches
     "w137733621": {"name": "Red Cow", "walls": "red_brick", "roof": "dark_tile", "dress": "bricks",
