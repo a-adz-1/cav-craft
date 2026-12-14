@@ -699,3 +699,9 @@ Walked Church Street, Prospect Street, Bridge Street and lower Church Road in ga
 - Over shops: one tall white sash every third cell (window style 5 has its own spacing), instead of house-style pairs.
 - Saw-tooth pavement edges on diagonal streets: the layer is an even 2-wide staircase, so this is just how a diagonal looks in Minecraft; left alone.
 - Checks: roads 0 drops, shops 167/167 fine, doors 1 one-way, glass 2 faults (was 3: 1185,40,3127 is gone; 4000,80,1748 and 4256,37,3967 remain, both countryside fences by a sign or grass tuft).
+
+### High street shapes against Street View (2026-12-14)
+- Rendered Minecraft from the exact spots and headings of 6 local Street View shots of Prospect Street and Church Street (Street View stays local). Shops, walls and heights broadly match; the real street is pitched tiled roofs with chimneys throughout.
+- Small shops (retail, commercial, under 400 cells) now join the shared-roof groups like terraces, so a row of shops has one eave and ridge height instead of steps from LiDAR noise. Street views changed by under 4% of pixels; the step over the purple-fascia shop on Church Street is gone.
+- Not fixed: big irregular buildings (e.g. w140485405 at the Church Street / Bridge Street corner, 759 cells) still get a lumpy hipped roof that follows every wing.
+- Checks: roads 0 drops, shops 167/167, doors 1 one-way, glass 2 faults (unchanged).

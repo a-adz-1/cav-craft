@@ -111,7 +111,8 @@ def shared_roofs(buildings, bid, crop):
     fits = {}
     for i in range(1, len(buildings)):
         b = buildings[i]
-        if b is None or b["tags"].get("building", "yes") not in HOUSE_KINDS or landmarks.LANDMARKS.get(b["id"]) \
+        if b is None or b["tags"].get("building", "yes") not in HOUSE_KINDS | {"retail", "commercial"} \
+                or landmarks.LANDMARKS.get(b["id"]) \
                 or "part" in b:                      # a wing split off a big building keeps its own height
             continue
         c_ = crop(i)
