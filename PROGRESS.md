@@ -628,3 +628,9 @@ Pushed 643d1ae, uploaded the rebuilt world to release v0.1 (43 MB), and swapped 
 - Ilkley Road is mostly mock-tudor; Lower Henley Road's council semis are red brick and red tile, some with rendered upper floors; Coldicutt Street keeps its buff dressings.
 - Thin coverage: Kingfisher Place's views mostly failed to load, Darell Road is a private road, St Barnabas Road is mostly hedges; Bridge Street is shopfronts only (left to the shop pass).
 - 3,830 homes now from Street View. Build clean; road drops 0, shops 157/158, doors 1 one-way, glass 1 fault (all unchanged).
+
+### Framlingham Drive to Martin Cooper Close (18 streets) house by house
+- Street View, one home at a time (214): Framlingham 15, Brill 17, The Ridgeway 15, Queensborough 12, Pendennis 15, Nelson Road 12, Luscombe 20, Bellingham Walk 7, Orwell 14, Glenrhondda 11, Eliot 11, Charles Evans Way 2, Ammanford 8, Treforgan 10, Tower Close 19, St John's Road 11, Rossendale 12, Martin Cooper 3.
+- Mostly 1960s–90s estates: buff and brown brick with tile-hung or boarded upper floors (Brill, The Ridgeway, Tower Close, Bellingham Walk), Nelson Road's rendered semis with red quoins, Luscombe Close's mock-tudor pair.
+- Thin: Charles Evans Way and Martin Cooper Close are mostly behind hedges; Bellingham Walk is seen over garages.
+- 4,044 homes now from Street View. Build clean; road drops 0, shops 157/158, doors 1 one-way, glass 1 fault (all unchanged).
