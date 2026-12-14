@@ -601,3 +601,8 @@ Pushed 643d1ae, uploaded the rebuilt world to release v0.1 (43 MB), and swapped 
 - Street View, house by house: Gosbrook Road 169 homes (Victorian red-brick and buff-quoined grey-brick terraces, rendered cottages, flint-faced pairs), Henley Road 110 (1930s brick-and-render semis, tudor gables, big Edwardian red-brick villas), Mayfield Drive 136 (brick ground floor, white or cream render above, brown tile).
 - Blurred homes left alone. docs/house_looks.json now has 2444 Street View homes.
 - Build: walls_seen 2721, walls_from_partner 280, no Traceback. Road 0 drops, shops 157/158 fine, doors 1 one-way, glass 1 fault (all unchanged).
+
+### 2026-12-14 — Queen's Road, King's Road, Ian Mikardo Way, South View Avenue and Clonmel Close house by house
+- Street View, house by house: Queen's Road 109 homes and King's Road 108 (Victorian terraces, red brick with buff quoins and diaper work, painted fronts, two flint-faced and four gault-brick houses), Ian Mikardo Way 79 (modern estate, red brick or red-and-buff banded), South View Avenue 62 (Victorian villas, 1930s rendered semis, a brick-and-pebbledash terrace), Clonmel Close 50 (modern orange and red brick).
+- Blurred homes left alone. docs/house_looks.json now has 2852 Street View homes.
+- Build: walls_seen 3191, walls_from_partner 342, no Traceback. Road 0 drops, shops 157/158 fine, doors 1 one-way, glass 1 fault (all unchanged).
