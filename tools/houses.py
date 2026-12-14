@@ -151,6 +151,9 @@ def shared_roofs(buildings, bid, crop):
         kind = max(("hip", "gable", "flat"), key=kinds.count)     # a fixed order, so a tie falls the same way every build
         eave = float(np.median([fits[i][1] for i in vote]))
         ridge = float(np.median([fits[i][2] for i in vote]))
+        fl_ = float(np.median([fits[i][3] for i in vote]))
+        if ridge - fl_ >= 6.3:                 # two storeys by the ridge: a few bungalow-read halves mustn't pull the eaves down
+            eave = max(eave, fl_ + 5.6)
         for i in members:
             out[i] = (kind, eave, ridge)
     print(f"shared roofs: {len(out)} houses in {sum(len(m) > 1 for m in groups.values())} attached groups")

@@ -793,3 +793,11 @@ Walked Church Street, Prospect Street, Bridge Street and lower Church Road in ga
 - Jumps: 1857 -> 2 (one spot at 3173,3165, where something placed later clears the half-step). Pictured a hill at
   4432,697: the road climbs in half-steps with the kerbs intact.
 - Checks: roads 0 drops over 1, shops 167/167, doors 1 (known), glass 1 (known).
+
+### Attached rows with mixed fits no longer get bungalow eaves (2026-12-14)
+- Checked the 1201 houses still with eaves under 5 m against the LiDAR inside their real OSM outlines: 245 read
+  6.5 m+ (two storeys). Most were in attached groups: a shared roof takes the group's median eave and median ridge
+  separately, so a group where some halves read as bungalows got a 2.5 m eave under a 7 m+ ridge.
+- A shared roof whose ridge is 6.3 m+ above the group's floor now has its eaves at 5.6 m or more.
+- Low-eave houses 1201 -> 981; of the 245 two-storey ones, 35 still have eaves under 4 m (borderline ridges).
+- Checks: roads 0, shops 167/167, doors 1 (known), glass 1 (known).
