@@ -634,3 +634,8 @@ Pushed 643d1ae, uploaded the rebuilt world to release v0.1 (43 MB), and swapped 
 - Mostly 1960s–90s estates: buff and brown brick with tile-hung or boarded upper floors (Brill, The Ridgeway, Tower Close, Bellingham Walk), Nelson Road's rendered semis with red quoins, Luscombe Close's mock-tudor pair.
 - Thin: Charles Evans Way and Martin Cooper Close are mostly behind hedges; Bellingham Walk is seen over garages.
 - 4,044 homes now from Street View. Build clean; road drops 0, shops 157/158, doors 1 one-way, glass 1 fault (all unchanged).
+
+### Batch 18: sixteen more streets house by house (Hafod to Gorselands)
+- Recorded from Street View: Hafod, The Grange, Mill Green, Midsummer Meadow, Launceston Avenue, Goodrich Close, Courtenay Drive, Copperfields (flint panels on 1 and 19), Badgers Rise, Sheepwalk, Prospect Street, Newlands Avenue, Cwmcarn, Norman Road, Marshland Square, Gorselands: 152 homes.
+- Skipped: Derby Road, Putting Green, Greystoke Road and Ellesmere Close (views never loaded); Southview Park (no views); St Peter's Hill (no road line).
+- Homes styled from Street View: 4,196. Build 46,967 chunks, no Traceback; roads 0 drops, shops 157/158 fine, doors 1 one-way, glass 1 fault (all unchanged).
