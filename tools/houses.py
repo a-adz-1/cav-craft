@@ -1215,7 +1215,9 @@ def prepare(G, P, layers, lidar, buildings):
     stair &= sum(np.roll(np.roll(stair, s, 0), t, 1) for s in (1, -1) for t in (1, -1)) > 0   # steps touch corner to corner
     outer = outer | stair
     winok = winok | (stair & (xx % 3 == 1))
-    G.update(h_out=outer, h_wok=winok)
+    # over shops: one tall narrow sash every third cell, the rhythm of a Victorian shopping street
+    winok5 = (outer & ~stair & (np.where(faces_ew, zz, xx) % 3 == 1)) | (stair & (xx % 3 == 1))
+    G.update(h_out=outer, h_wok=winok, h_wok5=winok5)
     G.update(h_win=winstyle, h_up=upmat, h_roof=roofY, h_base=base, h_wall=wallmat, h_rooftop=roofmat, h_edge=edge_all, h_lo=lo.astype(np.int16),
              h_blocks=blocks)
 
@@ -1264,7 +1266,8 @@ def stamp_factory(G, P):
             Z = np.arange(16)[None, :, None] + z0
             ws = G["h_win"][sl][None]
             outer = G["h_out"][sl][None]
-            win = G["h_wok"][sl][None] & ((ws == 0) | (ws >= 4)) & ((rel % 3 == 1) | (rel % 3 == 2))
+            win = np.where(ws == 5, G["h_wok5"][sl][None], G["h_wok"][sl][None]) & ((ws == 0) | (ws >= 4)) \
+                & ((rel % 3 == 1) | (rel % 3 == 2))
             # churches: tall narrow lancets; civic: tall mullioned pairs
             win |= outer & (ws == 1) & (rel >= 2) & (rel <= 5) & ((X + Z) % 3 == 1)
             win |= outer & (ws == 2) & ((rel % 4 == 1) | (rel % 4 == 2) | (rel % 4 == 3)) & ((X + Z) % 3 != 0)
@@ -1386,7 +1389,7 @@ def front_boundaries(G, P, bid, surface, buildings, styles, streets):
     (Victorian brick walls, interwar privet hedges, open-plan 1960s lawns)."""
     road = np.isin(surface, (3, 4, 5))
     grass = surface == 1
-    beside = grass & ndimage.binary_dilation(road) & (bid == 0)
+    beside = grass & ndimage.binary_dilation(road, np.ones((3, 3), bool)) & (bid == 0)   # 3x3, so a wall along a diagonal street joins up
     d, (iz, ix) = ndimage.distance_transform_edt(bid == 0, return_indices=True)
     near = beside & (d <= 14)
     zz, xx = np.nonzero(near)
@@ -1422,14 +1425,14 @@ def front_boundaries(G, P, bid, surface, buildings, styles, streets):
                for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1))):
             blocks[(x, y, z)] = P("bricks")
             blocks.setdefault((x, y + 1, z), P("smooth_stone_slab", type="bottom"))
-    for k, v in list(connect(walls_at, "brick_wall", P).items()) + \
-            list(connect(fences_at, "spruce_fence", P, wall=False).items()):
+    for k, v in connect(walls_at, "brick_wall", P).items():
         blocks.setdefault(k, v)
+    fences_at = {k: True for k in fences_at if k not in blocks}    # joined up with the garden fences below
     print("front garden walls/hedges/fences:", n, "of them fence:", len(fences_at))
-    garden_fences(G, P, bid, surface, buildings, d, iz, ix, road)
+    garden_fences(G, P, bid, surface, buildings, d, iz, ix, road, fences_at)
 
 
-def garden_fences(G, P, bid, surface, buildings, d, iz, ix, road):
+def garden_fences(G, P, bid, surface, buildings, d, iz, ix, road, front=()):
     """Fences between neighbouring gardens: where the nearest house changes, on grass within 25 m of the
     houses, away from the road (fronts are open, walled or hedged instead)."""
     near = bid[iz, ix]
@@ -1448,9 +1451,12 @@ def garden_fences(G, P, bid, surface, buildings, d, iz, ix, road):
     blocks = G["h_blocks"]
     fence = {}
     for z, x in zip(*np.nonzero(cells)):
-        fence[(int(x), int(ground[z, x]) + 1, int(z))] = True
+        k = (int(x), int(ground[z, x]) + 1, int(z))
+        if k not in blocks:
+            fence[k] = True
+    fence.update(front)                      # front and side fences as one set, so they join where they meet
     for k, v in connect(fence, "spruce_fence", P, wall=False).items():
-        blocks.setdefault(k, v)
+        blocks[k] = v
     print("garden fence blocks:", len(fence))
     garden_life(G, P, bid, surface, buildings, d, iz, ix, road, house, droad)
 

@@ -691,3 +691,11 @@ Walked Church Street, Prospect Street, Bridge Street and lower Church Road in ga
   - Fascia check (blocks at fascia height in each shop's own outline): 41 of 43 recorded colours are on their shops. Tesco Express keeps the brand's white (shops.py) over the recorded blue; Bridge Street 3's grey isn't found (not chased).
   - Glass: 3 faults, all mapped countryside fences whose neighbouring cell was taken by a sign or a tuft of grass (1185,40,3127 was there before; 4000,80,1748 and 4256,37,3967 are new). Not fixed.
   - Checks: roads 0 drops, shops 167/167 fine, doors 1 one-way. Of the 25 walk spots, one (the Prospect Street junction) didn't render this time. The tour of the rest of the world is still not done.
+
+### Tour of the rest of Caversham (2026-12-14)
+- Shot 16 random homes across Caversham Heights, Emmer Green, Lower Caversham and the riverside at eye level, plus 2 wide views. Most streets hold up; the one fault seen on many streets was front garden walls on diagonal streets breaking into lone brick posts.
+- Fix: "beside the pavement" uses a 3x3 neighbourhood, so a wall along a diagonal street is a joined staircase, not cells touching corner to corner (Minecraft walls don't join diagonally). Lone posts 75,627 -> 66,771.
+- Front fences and the fences between gardens are now joined as one set, so they link where they meet (the wall fix had made 31 new fence gaps there).
+- Over shops: one tall white sash every third cell (window style 5 has its own spacing), instead of house-style pairs.
+- Saw-tooth pavement edges on diagonal streets: the layer is an even 2-wide staircase, so this is just how a diagonal looks in Minecraft; left alone.
+- Checks: roads 0 drops, shops 167/167 fine, doors 1 one-way, glass 2 faults (was 3: 1185,40,3127 is gone; 4000,80,1748 and 4256,37,3967 remain, both countryside fences by a sign or grass tuft).
