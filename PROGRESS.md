@@ -726,3 +726,9 @@ Walked Church Street, Prospect Street, Bridge Street and lower Church Road in ga
 - Splitting it also let the cream cottages east of it on Church Street take their own Street View roof (clay tile); a bigger group had outvoted them to brown.
 - Tiny shop units (12 floor cells or fewer) get no stands or counters, so the salon at 3 Church Road has its floor back. The salon regression is fixed.
 - Checks: roads 0 drops, shops 167/167, doors 1 one-way, glass 1 fault.
+
+### High street roof colours (2026-12-14)
+- tools/roof_colours.py now reads shops (retail, commercial) as well as homes; rerun on Bridge Street, Prospect Street and Church Street it gave 46 buildings a roof colour from the aerial photo (only the colour class and mean colour are kept). Of those, 19 were slate only by default before; the rest already had a Street View roof, which still wins. Bridge Street: grey tile 37%, slate 32%, brown tile 21%; Prospect Street: slate 40%, grey tile 33%.
+- The classifier was tuned on Albert Road houses, not checked on shop roofs.
+- Leftovers looked at and left: the glass fault is one diagonal oak fence post in the countryside (4000,80,1748); the one-way door (3345,40,3377) is a door of a tiny building that opens onto its neighbour's brick wall.
+- Checks: roads 0 drops, shops 167/167, doors 1 one-way, glass 1 fault.

@@ -20,7 +20,8 @@ from aerial import CACHE, Z, tile_xy
 from survey import get, to_ll
 
 LOOKS = "docs/house_looks.json"
-HOMES = {"house", "detached", "semidetached_house", "terrace", "bungalow", "residential", "yes", "cottage"}
+HOMES = {"house", "detached", "semidetached_house", "terrace", "bungalow", "residential", "yes", "cottage",
+         "retail", "commercial"}   # shops too: the high street is pitched roofs over shops
 
 
 def tile(tx, ty, cache={}):
