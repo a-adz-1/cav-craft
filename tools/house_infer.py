@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Homes Street View couldn't show (blurred, behind hedges, views that never loaded, private roads) take the look
+"""Homes Street View couldn't show (blurred, behind hedges, views that never loaded, private roads) take, feature by feature, what
 most of their nearest seen neighbours have: first from the same street, else any seen home close by.
 
     house_infer.py    -> docs/house_looks.json (walls, upper, tudor, quoins, roof_seen; seen = inferred)
@@ -46,9 +46,11 @@ def main():
         if not pick:
             n["none near"] += 1
             continue
-        votes = collections.Counter(tuple(d[seen[i]].get(k) for k in KEYS) for i in pick)
-        best = max(votes, key=lambda v: (votes[v], -pick.index(next(i for i in pick
-                                                                   if tuple(d[seen[i]].get(k) for k in KEYS) == v))))
+        # an average of the homes around it: each feature on its own goes with most of them, a tie with the nearest
+        best = []
+        for k in KEYS:
+            vals = [d[seen[i]].get(k) for i in pick]
+            best.append(max(vals, key=lambda v: (vals.count(v), -vals.index(v))))
         e = d.setdefault(o, {})
         # the roof colour read from the aerial photo is this home's own, so it beats a neighbour's
         e.update({k: v for k, v in zip(KEYS, best) if v is not None and not (k == "roof_seen" and e.get("roof"))},

@@ -631,7 +631,6 @@
 },
 "w1021308192": {
 "walls": "red_brick",
-"upper": "cream_render",
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -1761,7 +1760,7 @@
 "roof_seen": "brown_tile"
 },
 "w1024048669": {
-"walls": "cream_render",
+"walls": "red_brick",
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -1964,7 +1963,7 @@
 0
 ],
 "roof": "slate",
-"walls": "white_render",
+"walls": "red_brick",
 "seen": "inferred"
 },
 "w1025835994": {
@@ -3085,11 +3084,13 @@
 },
 "w1069356162": {
 "walls": "cream_render",
+"tudor": true,
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
 "w1069934340": {
 "walls": "cream_render",
+"tudor": true,
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -4629,7 +4630,6 @@
 },
 "w1230812782": {
 "walls": "red_brick",
-"upper": "white_render",
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -5532,7 +5532,7 @@
 },
 "w1366081164": {
 "walls": "red_brick",
-"roof_seen": "brown_tile",
+"roof_seen": "dark_tile",
 "seen": "inferred"
 },
 "w1366081165": {
@@ -5845,7 +5845,7 @@
 },
 "w137356804": {
 "walls": "red_brick",
-"roof_seen": "brown_tile",
+"roof_seen": "dark_tile",
 "seen": "inferred"
 },
 "w137356805": {
@@ -6151,6 +6151,7 @@
 },
 "w137356908": {
 "walls": "white_render",
+"roof_seen": "slate",
 "seen": "inferred"
 },
 "w1374532606": {
@@ -6605,7 +6606,7 @@
 "roof_seen": "brown_tile"
 },
 "w137720697": {
-"walls": "white_render",
+"walls": "red_brick",
 "roof_seen": "slate",
 "seen": "inferred"
 },
@@ -6621,7 +6622,7 @@
 "roof_seen": "slate"
 },
 "w137733626": {
-"walls": "red_brick",
+"walls": "buff_brick",
 "roof_seen": "slate",
 "seen": "inferred"
 },
@@ -6824,7 +6825,7 @@
 "roof_seen": "slate"
 },
 "w137733688": {
-"walls": "grey_brick",
+"walls": "red_brick",
 "quoins": "red",
 "roof_seen": "slate",
 "seen": "inferred"
@@ -6879,7 +6880,6 @@
 },
 "w137733699": {
 "walls": "red_brick",
-"upper": "white_render",
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -7019,7 +7019,7 @@
 },
 "w138076729": {
 "walls": "red_brick",
-"roof_seen": "slate",
+"roof_seen": "brown_tile",
 "seen": "inferred"
 },
 "w138076733": {
@@ -7140,7 +7140,7 @@
 "roof_seen": "dark_tile"
 },
 "w138076773": {
-"walls": "red_brick",
+"walls": "white_render",
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -7229,7 +7229,7 @@
 "roof_seen": "brown_tile"
 },
 "w138076802": {
-"walls": "red_brick",
+"walls": "buff_brick",
 "roof_seen": "dark_tile",
 "seen": "inferred"
 },
@@ -7429,7 +7429,7 @@
 "roof_seen": "slate"
 },
 "w138076869": {
-"walls": "red_brick",
+"walls": "buff_brick",
 "upper": "weatherboard",
 "roof_seen": "dark_tile",
 "seen": "inferred"
@@ -8425,7 +8425,7 @@
 "roof_seen": "slate"
 },
 "w138758867": {
-"walls": "white_render",
+"walls": "red_brick",
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -8728,7 +8728,6 @@
 },
 "w138758947": {
 "walls": "red_brick",
-"upper": "white_render",
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -9248,7 +9247,7 @@
 "roof_seen": "brown_tile"
 },
 "w139050849": {
-"walls": "red_brick",
+"walls": "white_render",
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -10913,7 +10912,7 @@
 -12
 ],
 "roof": "brown_tile",
-"walls": "white_render",
+"walls": "red_brick",
 "seen": "inferred"
 },
 "w139150131": {
@@ -10968,7 +10967,7 @@
 },
 "w139150138": {
 "walls": "red_brick",
-"roof_seen": "slate",
+"roof_seen": "clay_tile",
 "seen": "inferred"
 },
 "w139150141": {
@@ -11367,7 +11366,6 @@
 -12
 ],
 "walls": "red_brick",
-"roof_seen": "brown_tile",
 "seen": "inferred"
 },
 "w139150224": {
@@ -12613,7 +12611,6 @@
 ],
 "roof": "dark_tile",
 "walls": "red_brick",
-"upper": "tile_hung",
 "seen": "inferred"
 },
 "w139821858": {
@@ -12764,7 +12761,7 @@
 -12
 ],
 "roof": "dark_tile",
-"walls": "cream_render",
+"walls": "red_brick",
 "seen": "inferred"
 },
 "w139821872": {
@@ -12878,7 +12875,6 @@
 ],
 "roof": "brown_tile",
 "walls": "red_brick",
-"tudor": true,
 "seen": "inferred"
 },
 "w139821885": {
@@ -12988,8 +12984,7 @@
 12,
 -12
 ],
-"walls": "white_render",
-"roof_seen": "slate",
+"walls": "cream_render",
 "seen": "inferred"
 },
 "w140091814": {
@@ -13830,7 +13825,7 @@
 -12
 ],
 "roof": "dark_tile",
-"walls": "white_render",
+"walls": "red_brick",
 "seen": "inferred"
 },
 "w140091915": {
@@ -14616,7 +14611,7 @@
 -12
 ],
 "roof": "dark_tile",
-"walls": "white_render",
+"walls": "cream_render",
 "seen": "inferred"
 },
 "w140092017": {
@@ -14974,8 +14969,6 @@
 ],
 "roof": "dark_tile",
 "walls": "red_brick",
-"upper": "white_render",
-"tudor": true,
 "seen": "inferred"
 },
 "w140316449": {
@@ -15122,6 +15115,7 @@
 ],
 "roof": "slate",
 "walls": "red_brick",
+"tudor": true,
 "seen": "inferred"
 },
 "w140316477": {
@@ -15393,7 +15387,7 @@
 -12
 ],
 "roof": "slate",
-"walls": "white_render",
+"walls": "red_brick",
 "seen": "inferred"
 },
 "w140357620": {
@@ -15635,7 +15629,6 @@
 ],
 "roof": "brown_tile",
 "walls": "red_brick",
-"tudor": true,
 "seen": "inferred"
 },
 "w140357638": {
@@ -15791,7 +15784,7 @@
 -2
 ],
 "roof": "dark_tile",
-"walls": "red_brick",
+"walls": "cream_render",
 "seen": "inferred"
 },
 "w140357649": {
@@ -16105,7 +16098,7 @@
 -12
 ],
 "roof": "dark_tile",
-"walls": "white_render",
+"walls": "red_brick",
 "seen": "inferred"
 },
 "w140357672": {
@@ -16909,8 +16902,6 @@
 },
 "w140485482": {
 "walls": "red_brick",
-"upper": "white_render",
-"tudor": true,
 "roof_seen": "slate",
 "seen": "inferred"
 },
@@ -17151,8 +17142,7 @@
 },
 "w140485542": {
 "walls": "red_brick",
-"quoins": "cream",
-"roof_seen": "slate",
+"roof_seen": "brown_tile",
 "seen": "inferred"
 },
 "w140485543": {
@@ -17255,7 +17245,6 @@
 },
 "w140485558": {
 "walls": "red_brick",
-"quoins": "buff",
 "roof_seen": "slate",
 "seen": "inferred"
 },
@@ -17965,7 +17954,6 @@
 ],
 "roof": "dark_tile",
 "walls": "red_brick",
-"tudor": true,
 "seen": "inferred"
 },
 "w141033220": {
@@ -18674,7 +18662,6 @@
 ],
 "roof": "slate",
 "walls": "white_render",
-"tudor": true,
 "seen": "inferred"
 },
 "w141033771": {
@@ -19557,7 +19544,7 @@
 -2
 ],
 "roof": "dark_tile",
-"walls": "pebbledash",
+"walls": "red_brick",
 "seen": "inferred"
 },
 "w141033870": {
@@ -19617,7 +19604,6 @@
 ],
 "roof": "dark_tile",
 "walls": "red_brick",
-"quoins": "cream",
 "seen": "inferred"
 },
 "w141033875": {
@@ -19710,7 +19696,6 @@
 ],
 "roof": "red_tile",
 "walls": "red_brick",
-"upper": "white_render",
 "seen": "inferred"
 },
 "w141033884": {
@@ -19955,7 +19940,6 @@
 ],
 "roof": "slate",
 "walls": "red_brick",
-"upper": "white_render",
 "seen": "inferred"
 },
 "w141175198": {
@@ -20262,8 +20246,7 @@
 -6
 ],
 "roof": "slate",
-"walls": "buff_brick",
-"tudor": true,
+"walls": "red_brick",
 "seen": "inferred"
 },
 "w141175243": {
@@ -20414,8 +20397,6 @@
 ],
 "roof": "brown_tile",
 "walls": "red_brick",
-"upper": "cream_render",
-"tudor": true,
 "seen": "inferred"
 },
 "w141175260": {
@@ -20460,7 +20441,6 @@
 "roof": "dark_tile",
 "walls": "red_brick",
 "upper": "white_render",
-"tudor": true,
 "seen": "inferred"
 },
 "w141175263": {
@@ -20582,7 +20562,6 @@
 ],
 "roof": "slate",
 "walls": "red_brick",
-"upper": "white_render",
 "seen": "inferred"
 },
 "w141175271": {
@@ -20642,7 +20621,6 @@
 ],
 "roof": "dark_tile",
 "walls": "red_brick",
-"upper": "pebbledash",
 "seen": "inferred"
 },
 "w141175275": {
@@ -21333,7 +21311,6 @@
 ],
 "roof": "dark_tile",
 "walls": "red_brick",
-"quoins": "cream",
 "seen": "inferred"
 },
 "w141175325": {
@@ -21466,7 +21443,7 @@
 -8
 ],
 "roof": "red_tile",
-"walls": "buff_brick",
+"walls": "red_brick",
 "seen": "inferred"
 },
 "w141175334": {
@@ -22204,7 +22181,7 @@
 0
 ],
 "roof": "brown_tile",
-"walls": "cream_render",
+"walls": "red_brick",
 "seen": "inferred"
 },
 "w144188177": {
@@ -22290,7 +22267,6 @@
 ],
 "roof": "brown_tile",
 "walls": "grey_brick",
-"quoins": "cream",
 "seen": "inferred"
 },
 "w144188184": {
@@ -22473,7 +22449,7 @@
 4
 ],
 "roof": "red_tile",
-"walls": "buff_brick",
+"walls": "red_brick",
 "seen": "inferred"
 },
 "w144188204": {
@@ -22700,7 +22676,6 @@
 ],
 "roof": "dark_tile",
 "walls": "red_brick",
-"tudor": true,
 "seen": "inferred"
 },
 "w144188224": {
@@ -22758,7 +22733,6 @@
 ],
 "roof": "dark_tile",
 "walls": "red_brick",
-"upper": "white_render",
 "seen": "inferred"
 },
 "w144188229": {
@@ -23249,7 +23223,7 @@
 4
 ],
 "roof": "dark_tile",
-"walls": "cream_render",
+"walls": "red_brick",
 "seen": "inferred"
 },
 "w144371970": {
@@ -23588,7 +23562,6 @@
 },
 "w1453943731": {
 "walls": "red_brick",
-"upper": "white_render",
 "roof_seen": "slate",
 "seen": "inferred"
 },
@@ -23934,7 +23907,7 @@
 0
 ],
 "roof": "dark_tile",
-"walls": "white_render",
+"walls": "red_brick",
 "seen": "inferred"
 },
 "w148391429": {
@@ -23948,7 +23921,7 @@
 0
 ],
 "roof": "dark_tile",
-"walls": "white_render",
+"walls": "red_brick",
 "seen": "inferred"
 },
 "w148391430": {
@@ -24316,7 +24289,6 @@
 -6
 ],
 "walls": "white_render",
-"tudor": true,
 "seen": "inferred"
 },
 "w148391457": {
@@ -24330,7 +24302,7 @@
 0
 ],
 "roof": "slate",
-"walls": "buff_brick",
+"walls": "red_brick",
 "seen": "inferred"
 },
 "w148391458": {
@@ -24579,7 +24551,7 @@
 -8
 ],
 "roof": "red_tile",
-"walls": "white_render",
+"walls": "red_brick",
 "seen": "inferred"
 },
 "w148391477": {
@@ -24832,7 +24804,6 @@
 ],
 "roof": "dark_tile",
 "walls": "white_render",
-"upper": "tile_hung",
 "seen": "inferred"
 },
 "w148641442": {
@@ -25733,7 +25704,7 @@
 -12
 ],
 "roof": "slate",
-"walls": "red_brick",
+"walls": "white_render",
 "seen": "inferred"
 },
 "w148641523": {
@@ -25856,7 +25827,7 @@
 -8
 ],
 "roof": "brown_tile",
-"walls": "red_brick",
+"walls": "white_render",
 "seen": "inferred"
 },
 "w148641534": {
@@ -26923,7 +26894,7 @@
 ],
 "roof": "slate",
 "walls": "red_brick",
-"upper": "white_render",
+"upper": "pebbledash",
 "seen": "inferred"
 },
 "w148641664": {
@@ -28090,7 +28061,7 @@
 -2
 ],
 "roof": "slate",
-"walls": "red_brick",
+"walls": "white_render",
 "seen": "inferred"
 },
 "w148727125": {
@@ -28369,6 +28340,7 @@
 ],
 "roof": "slate",
 "walls": "red_brick",
+"upper": "white_render",
 "seen": "inferred"
 },
 "w148727145": {
@@ -28609,7 +28581,7 @@
 -2
 ],
 "roof": "dark_tile",
-"walls": "red_brick",
+"walls": "cream_render",
 "seen": "inferred"
 },
 "w148727164": {
@@ -29359,6 +29331,8 @@
 ],
 "roof": "dark_tile",
 "walls": "white_render",
+"upper": "white_render",
+"tudor": true,
 "seen": "inferred"
 },
 "w148756586": {
@@ -29573,8 +29547,6 @@
 ],
 "roof": "dark_tile",
 "walls": "red_brick",
-"upper": "white_render",
-"tudor": true,
 "seen": "inferred"
 },
 "w148756608": {
@@ -29644,8 +29616,6 @@
 ],
 "roof": "brown_tile",
 "walls": "red_brick",
-"upper": "white_render",
-"tudor": true,
 "seen": "inferred"
 },
 "w148756613": {
@@ -29988,36 +29958,36 @@
 },
 "w1491624614": {
 "walls": "white_render",
-"roof_seen": "red_tile",
+"roof_seen": "brown_tile",
 "seen": "inferred"
 },
 "w1492177611": {
-"walls": "buff_brick",
+"walls": "red_brick",
 "roof_seen": "dark_tile",
 "seen": "inferred"
 },
 "w1492177612": {
-"walls": "buff_brick",
+"walls": "red_brick",
 "roof_seen": "dark_tile",
 "seen": "inferred"
 },
 "w1492177613": {
-"walls": "buff_brick",
+"walls": "red_brick",
 "roof_seen": "dark_tile",
 "seen": "inferred"
 },
 "w1492177614": {
-"walls": "buff_brick",
+"walls": "red_brick",
 "roof_seen": "dark_tile",
 "seen": "inferred"
 },
 "w1492177615": {
-"walls": "buff_brick",
+"walls": "red_brick",
 "roof_seen": "dark_tile",
 "seen": "inferred"
 },
 "w1492177617": {
-"walls": "buff_brick",
+"walls": "red_brick",
 "roof_seen": "dark_tile",
 "seen": "inferred"
 },
@@ -30203,7 +30173,6 @@
 ],
 "roof": "dark_tile",
 "walls": "red_brick",
-"upper": "pebbledash",
 "seen": "inferred"
 },
 "w150557901": {
@@ -30486,7 +30455,6 @@
 ],
 "roof": "brown_tile",
 "walls": "white_render",
-"quoins": "red",
 "seen": "inferred"
 },
 "w150557929": {
@@ -30664,7 +30632,7 @@
 0
 ],
 "roof": "brown_tile",
-"walls": "buff_brick",
+"walls": "white_render",
 "seen": "inferred"
 },
 "w150557944": {
@@ -30798,7 +30766,7 @@
 -8
 ],
 "roof": "dark_tile",
-"walls": "pebbledash",
+"walls": "red_brick",
 "seen": "inferred"
 },
 "w150557955": {
@@ -30964,7 +30932,7 @@
 0
 ],
 "roof": "brown_tile",
-"walls": "white_render",
+"walls": "red_brick",
 "seen": "inferred"
 },
 "w150557979": {
@@ -31011,7 +30979,6 @@
 ],
 "roof": "brown_tile",
 "walls": "red_brick",
-"upper": "white_render",
 "seen": "inferred"
 },
 "w150557985": {
@@ -31121,7 +31088,7 @@
 0
 ],
 "roof": "dark_tile",
-"walls": "white_render",
+"walls": "red_brick",
 "seen": "inferred"
 },
 "w150558000": {
@@ -31190,7 +31157,7 @@
 0
 ],
 "roof": "dark_tile",
-"walls": "red_brick",
+"walls": "cream_render",
 "seen": "inferred"
 },
 "w150558012": {
@@ -31398,8 +31365,7 @@
 0
 ],
 "roof": "dark_tile",
-"walls": "white_render",
-"quoins": "red",
+"walls": "red_brick",
 "seen": "inferred"
 },
 "w150558028": {
@@ -31620,7 +31586,6 @@
 ],
 "roof": "brown_tile",
 "walls": "red_brick",
-"upper": "white_render",
 "seen": "inferred"
 },
 "w150558052": {
@@ -31715,7 +31680,6 @@
 ],
 "roof": "slate",
 "walls": "white_render",
-"quoins": "red",
 "seen": "inferred"
 },
 "w150558059": {
@@ -32010,7 +31974,6 @@
 ],
 "roof": "dark_tile",
 "walls": "white_render",
-"quoins": "red",
 "seen": "inferred"
 },
 "w150801312": {
@@ -32147,7 +32110,6 @@
 ],
 "roof": "red_tile",
 "walls": "red_brick",
-"upper": "white_render",
 "seen": "inferred"
 },
 "w150801323": {
@@ -32405,7 +32367,6 @@
 ],
 "roof": "dark_tile",
 "walls": "red_brick",
-"upper": "white_render",
 "seen": "inferred"
 },
 "w150801346": {
@@ -32477,7 +32438,6 @@
 ],
 "roof": "dark_tile",
 "walls": "red_brick",
-"upper": "white_render",
 "seen": "inferred"
 },
 "w150801353": {
@@ -33216,7 +33176,7 @@
 0
 ],
 "roof": "dark_tile",
-"walls": "white_render",
+"walls": "red_brick",
 "seen": "inferred"
 },
 "w150801436": {
@@ -33678,7 +33638,7 @@
 -8
 ],
 "roof": "brown_tile",
-"walls": "red_brick",
+"walls": "white_render",
 "seen": "inferred"
 },
 "w150801471": {
@@ -34161,7 +34121,7 @@
 0
 ],
 "roof": "slate",
-"walls": "pebbledash",
+"walls": "red_brick",
 "tudor": true,
 "seen": "inferred"
 },
@@ -34221,7 +34181,6 @@
 ],
 "roof": "red_tile",
 "walls": "red_brick",
-"upper": "white_render",
 "seen": "inferred"
 },
 "w151096272": {
@@ -35484,7 +35443,7 @@
 0
 ],
 "roof": "slate",
-"walls": "white_render",
+"walls": "red_brick",
 "seen": "inferred"
 },
 "w151096432": {
@@ -35769,7 +35728,7 @@
 0
 ],
 "roof": "slate",
-"walls": "white_render",
+"walls": "red_brick",
 "tudor": true,
 "seen": "inferred"
 },
@@ -35849,7 +35808,6 @@
 ],
 "roof": "dark_tile",
 "walls": "red_brick",
-"upper": "tile_hung",
 "seen": "inferred"
 },
 "w151096459": {
@@ -36237,7 +36195,6 @@
 ],
 "roof": "slate",
 "walls": "red_brick",
-"upper": "tile_hung",
 "seen": "inferred"
 },
 "w151096499": {
@@ -36713,8 +36670,7 @@
 4
 ],
 "roof": "dark_tile",
-"walls": "white_render",
-"tudor": true,
+"walls": "red_brick",
 "seen": "inferred"
 },
 "w151096550": {
@@ -36946,7 +36902,7 @@
 0
 ],
 "roof": "red_tile",
-"walls": "white_render",
+"walls": "red_brick",
 "tudor": true,
 "seen": "inferred"
 },
@@ -37323,7 +37279,7 @@
 0
 ],
 "roof": "dark_tile",
-"walls": "white_render",
+"walls": "red_brick",
 "tudor": true,
 "seen": "inferred"
 },
@@ -37432,7 +37388,7 @@
 ],
 "roof": "slate",
 "walls": "red_brick",
-"upper": "tile_hung",
+"tudor": true,
 "seen": "inferred"
 },
 "w151096607": {
@@ -38484,7 +38440,6 @@
 ],
 "roof": "dark_tile",
 "walls": "red_brick",
-"upper": "black_weatherboard",
 "seen": "inferred"
 },
 "w151327283": {
@@ -38510,7 +38465,7 @@
 0
 ],
 "roof": "dark_tile",
-"walls": "white_render",
+"walls": "red_brick",
 "seen": "inferred"
 },
 "w151327285": {
@@ -38771,7 +38726,7 @@
 -12
 ],
 "roof": "dark_tile",
-"walls": "white_render",
+"walls": "red_brick",
 "seen": "inferred"
 },
 "w153524573": {
@@ -39792,7 +39747,7 @@
 -12
 ],
 "roof": "brown_tile",
-"walls": "white_render",
+"walls": "red_brick",
 "seen": "inferred"
 },
 "w153524734": {
@@ -39944,7 +39899,7 @@
 12
 ],
 "roof": "slate",
-"walls": "buff_brick",
+"walls": "red_brick",
 "seen": "inferred"
 },
 "w153524749": {
@@ -39992,7 +39947,6 @@
 },
 "w153524754": {
 "walls": "red_brick",
-"upper": "white_render",
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -41099,7 +41053,6 @@
 ],
 "roof": "dark_tile",
 "walls": "buff_brick",
-"upper": "weatherboard",
 "seen": "inferred"
 },
 "w153747687": {
@@ -42336,7 +42289,6 @@
 },
 "w155061504": {
 "walls": "red_brick",
-"upper": "white_render",
 "roof_seen": "slate",
 "seen": "inferred"
 },
@@ -42429,7 +42381,6 @@
 },
 "w155061543": {
 "walls": "red_brick",
-"upper": "pebbledash",
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -42795,6 +42746,7 @@
 },
 "w155061730": {
 "walls": "red_brick",
+"roof_seen": "brown_tile",
 "seen": "inferred"
 },
 "w155061732": {
@@ -42904,8 +42856,6 @@
 },
 "w155061777": {
 "walls": "red_brick",
-"upper": "white_render",
-"roof_seen": "dark_tile",
 "seen": "inferred"
 },
 "w155061778": {
@@ -42966,8 +42916,6 @@
 },
 "w155061789": {
 "walls": "red_brick",
-"upper": "white_render",
-"roof_seen": "dark_tile",
 "seen": "inferred"
 },
 "w155061790": {
@@ -43129,7 +43077,7 @@
 "seen": "street_view"
 },
 "w155337201": {
-"walls": "buff_brick",
+"walls": "red_brick",
 "seen": "inferred"
 },
 "w155337202": {
@@ -43232,6 +43180,7 @@
 },
 "w155337221": {
 "walls": "buff_brick",
+"roof_seen": "brown_tile",
 "seen": "inferred"
 },
 "w155337222": {
@@ -43463,7 +43412,7 @@
 "roof_seen": "brown_tile"
 },
 "w155337273": {
-"walls": "pebbledash",
+"walls": "red_brick",
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -43699,7 +43648,7 @@
 "roof_seen": "brown_tile"
 },
 "w156146210": {
-"walls": "white_render",
+"walls": "red_brick",
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -43770,7 +43719,7 @@
 "seen": "inferred"
 },
 "w156146228": {
-"walls": "cream_render",
+"walls": "red_brick",
 "roof_seen": "slate",
 "seen": "inferred"
 },
@@ -43875,7 +43824,7 @@
 "roof_seen": "brown_tile"
 },
 "w156146258": {
-"walls": "white_render",
+"walls": "red_brick",
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -44039,7 +43988,6 @@
 },
 "w156146303": {
 "walls": "red_brick",
-"quoins": "buff",
 "roof_seen": "slate",
 "seen": "inferred"
 },
@@ -44429,7 +44377,6 @@
 },
 "w160047205": {
 "walls": "red_brick",
-"upper": "white_render",
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -44488,7 +44435,6 @@
 },
 "w160160937": {
 "walls": "buff_brick",
-"upper": "white_render",
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -44691,7 +44637,6 @@
 },
 "w160161020": {
 "walls": "red_brick",
-"tudor": true,
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -44765,7 +44710,7 @@
 "roof_seen": "brown_tile"
 },
 "w160161046": {
-"walls": "white_render",
+"walls": "red_brick",
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -44796,7 +44741,6 @@
 "w160161060": {
 "walls": "red_brick",
 "upper": "white_render",
-"tudor": true,
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -44806,7 +44750,7 @@
 "seen": "inferred"
 },
 "w160161068": {
-"walls": "red_brick",
+"walls": "buff_brick",
 "upper": "white_render",
 "tudor": true,
 "roof_seen": "brown_tile",
@@ -44868,8 +44812,7 @@
 "seen": "inferred"
 },
 "w160161086": {
-"walls": "red_brick",
-"upper": "white_render",
+"walls": "white_render",
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -44879,7 +44822,7 @@
 "seen": "inferred"
 },
 "w160161089": {
-"walls": "red_brick",
+"walls": "buff_brick",
 "upper": "white_render",
 "tudor": true,
 "roof_seen": "brown_tile",
@@ -44939,11 +44882,11 @@
 },
 "w160161109": {
 "walls": "white_render",
-"roof_seen": "dark_tile",
+"roof_seen": "brown_tile",
 "seen": "inferred"
 },
 "w160161110": {
-"walls": "red_brick",
+"walls": "buff_brick",
 "upper": "white_render",
 "tudor": true,
 "roof_seen": "brown_tile",
@@ -45012,7 +44955,7 @@
 },
 "w160161134": {
 "walls": "white_render",
-"roof_seen": "dark_tile",
+"roof_seen": "brown_tile",
 "seen": "inferred"
 },
 "w160161136": {
@@ -45041,7 +44984,7 @@
 "roof_seen": "dark_tile"
 },
 "w160674491": {
-"walls": "buff_brick",
+"walls": "red_brick",
 "upper": "white_render",
 "roof_seen": "dark_tile",
 "seen": "inferred"
@@ -45073,7 +45016,7 @@
 "roof_seen": "brown_tile"
 },
 "w160674507": {
-"walls": "orange_brick",
+"walls": "red_brick",
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -45099,8 +45042,6 @@
 },
 "w160674519": {
 "walls": "red_brick",
-"upper": "white_render",
-"roof_seen": "dark_tile",
 "seen": "inferred"
 },
 "w160674521": {
@@ -45131,8 +45072,6 @@
 },
 "w160674532": {
 "walls": "red_brick",
-"upper": "white_render",
-"roof_seen": "dark_tile",
 "seen": "inferred"
 },
 "w160674535": {
@@ -45168,7 +45107,7 @@
 "roof_seen": "dark_tile"
 },
 "w160674550": {
-"walls": "orange_brick",
+"walls": "red_brick",
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -45179,7 +45118,6 @@
 },
 "w160674555": {
 "walls": "red_brick",
-"upper": "white_render",
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -45231,8 +45169,6 @@
 },
 "w160674575": {
 "walls": "red_brick",
-"upper": "white_render",
-"roof_seen": "dark_tile",
 "seen": "inferred"
 },
 "w160674578": {
@@ -45246,14 +45182,13 @@
 "roof_seen": "slate"
 },
 "w160826610": {
-"walls": "buff_brick",
-"upper": "tile_hung",
+"walls": "white_render",
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
 "w160826613": {
 "walls": "white_render",
-"roof_seen": "slate",
+"roof_seen": "brown_tile",
 "seen": "inferred"
 },
 "w160826615": {
@@ -45263,7 +45198,7 @@
 "roof_seen": "dark_tile"
 },
 "w160826619": {
-"walls": "white_render",
+"walls": "red_brick",
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -45298,8 +45233,7 @@
 "seen": "inferred"
 },
 "w160826648": {
-"walls": "buff_brick",
-"upper": "tile_hung",
+"walls": "white_render",
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -45326,7 +45260,6 @@
 },
 "w160826677": {
 "walls": "red_brick",
-"upper": "white_render",
 "roof_seen": "dark_tile",
 "seen": "inferred"
 },
@@ -45365,13 +45298,11 @@
 },
 "w160826709": {
 "walls": "red_brick",
-"tudor": true,
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
 "w160826728": {
-"walls": "buff_brick",
-"upper": "tile_hung",
+"walls": "white_render",
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -45405,8 +45336,6 @@
 },
 "w160826767": {
 "walls": "red_brick",
-"upper": "white_render",
-"roof_seen": "dark_tile",
 "seen": "inferred"
 },
 "w160826777": {
@@ -45421,7 +45350,7 @@
 "roof_seen": "brown_tile"
 },
 "w160826783": {
-"walls": "white_render",
+"walls": "red_brick",
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -45441,7 +45370,7 @@
 "roof_seen": "brown_tile"
 },
 "w160826807": {
-"walls": "pebbledash",
+"walls": "red_brick",
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -45458,7 +45387,6 @@
 },
 "w160826823": {
 "walls": "red_brick",
-"tudor": true,
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -45468,13 +45396,12 @@
 "roof_seen": "dark_tile"
 },
 "w160826831": {
-"walls": "white_render",
+"walls": "red_brick",
 "roof_seen": "dark_tile",
 "seen": "inferred"
 },
 "w160826833": {
 "walls": "red_brick",
-"tudor": true,
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -45512,8 +45439,7 @@
 "roof_seen": "brown_tile"
 },
 "w160826880": {
-"walls": "buff_brick",
-"upper": "tile_hung",
+"walls": "white_render",
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -45571,7 +45497,7 @@
 "seen": "street_view"
 },
 "w160826938": {
-"walls": "cream_render",
+"walls": "red_brick",
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -45750,6 +45676,7 @@
 },
 "w161432370": {
 "walls": "red_brick",
+"roof_seen": "brown_tile",
 "seen": "inferred"
 },
 "w161432371": {
@@ -45774,6 +45701,7 @@
 },
 "w161432377": {
 "walls": "cream_render",
+"tudor": true,
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -46057,7 +45985,7 @@
 },
 "w161432480": {
 "walls": "red_brick",
-"roof_seen": "slate",
+"roof_seen": "brown_tile",
 "seen": "inferred"
 },
 "w161432481": {
@@ -46081,7 +46009,7 @@
 "seen": "inferred"
 },
 "w161432489": {
-"walls": "red_brick",
+"walls": "buff_brick",
 "upper": "white_render",
 "tudor": true,
 "roof_seen": "brown_tile",
@@ -46198,8 +46126,6 @@
 },
 "w161432519": {
 "walls": "red_brick",
-"upper": "white_render",
-"tudor": true,
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -46366,9 +46292,7 @@
 "roof_seen": "brown_tile"
 },
 "w161432568": {
-"walls": "red_brick",
-"upper": "white_render",
-"tudor": true,
+"walls": "white_render",
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -46566,7 +46490,7 @@
 },
 "w161432625": {
 "walls": "red_brick",
-"roof_seen": "dark_tile",
+"roof_seen": "brown_tile",
 "seen": "inferred"
 },
 "w161432626": {
@@ -46846,7 +46770,6 @@
 },
 "w161702720": {
 "walls": "red_brick",
-"upper": "white_render",
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -46948,7 +46871,7 @@
 "roof_seen": "brown_tile"
 },
 "w161702769": {
-"walls": "cream_render",
+"walls": "red_brick",
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -46976,7 +46899,7 @@
 "roof_seen": "brown_tile"
 },
 "w161702786": {
-"walls": "buff_brick",
+"walls": "red_brick",
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -47005,7 +46928,7 @@
 },
 "w161702799": {
 "walls": "red_brick",
-"roof_seen": "dark_tile",
+"roof_seen": "brown_tile",
 "seen": "inferred"
 },
 "w161702802": {
@@ -47072,7 +46995,7 @@
 "roof_seen": "brown_tile"
 },
 "w161702826": {
-"walls": "white_render",
+"walls": "red_brick",
 "upper": "red_brick",
 "roof_seen": "brown_tile",
 "seen": "inferred"
@@ -47272,8 +47195,6 @@
 },
 "w161702891": {
 "walls": "red_brick",
-"upper": "white_render",
-"tudor": true,
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -47415,8 +47336,9 @@
 "roof_seen": "brown_tile"
 },
 "w161702930": {
-"walls": "white_render",
-"roof_seen": "dark_tile",
+"walls": "red_brick",
+"upper": "tile_hung",
+"roof_seen": "brown_tile",
 "seen": "inferred"
 },
 "w161702931": {
@@ -47677,7 +47599,7 @@
 },
 "w161702978": {
 "walls": "red_brick",
-"roof_seen": "dark_tile",
+"roof_seen": "brown_tile",
 "seen": "inferred"
 },
 "w161702979": {
@@ -47931,7 +47853,7 @@
 "roof_seen": "brown_tile"
 },
 "w161703023": {
-"walls": "white_render",
+"walls": "cream_render",
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -48079,7 +48001,7 @@
 "roof_seen": "brown_tile"
 },
 "w161703056": {
-"walls": "white_render",
+"walls": "red_brick",
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -48211,7 +48133,6 @@
 "w161812117": {
 "walls": "red_brick",
 "upper": "white_render",
-"tudor": true,
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -48419,7 +48340,7 @@
 "roof_seen": "brown_tile"
 },
 "w161812175": {
-"walls": "red_brick",
+"walls": "buff_brick",
 "roof_seen": "dark_tile",
 "seen": "inferred"
 },
@@ -48536,7 +48457,6 @@
 },
 "w161812214": {
 "walls": "red_brick",
-"upper": "white_render",
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -48715,7 +48635,7 @@
 },
 "w161812277": {
 "walls": "red_brick",
-"roof_seen": "dark_tile",
+"roof_seen": "brown_tile",
 "seen": "inferred"
 },
 "w161812278": {
@@ -48751,7 +48671,7 @@
 },
 "w161812284": {
 "walls": "red_brick",
-"roof_seen": "brown_tile",
+"roof_seen": "dark_tile",
 "seen": "inferred"
 },
 "w161812287": {
@@ -48761,7 +48681,7 @@
 },
 "w161812290": {
 "walls": "red_brick",
-"roof_seen": "clay_tile",
+"roof_seen": "dark_tile",
 "seen": "inferred"
 },
 "w161812291": {
@@ -48904,7 +48824,6 @@
 },
 "w162474654": {
 "walls": "white_render",
-"tudor": true,
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -49093,7 +49012,7 @@
 "seen": "inferred"
 },
 "w162474737": {
-"walls": "red_brick",
+"walls": "white_render",
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -49259,7 +49178,7 @@
 },
 "w163753441": {
 "walls": "white_render",
-"roof_seen": "dark_tile",
+"roof_seen": "brown_tile",
 "seen": "inferred"
 },
 "w163753446": {
@@ -49357,7 +49276,7 @@
 "roof_seen": "brown_tile"
 },
 "w163753505": {
-"walls": "buff_brick",
+"walls": "red_brick",
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -49431,7 +49350,7 @@
 "roof_seen": "dark_tile"
 },
 "w163753554": {
-"walls": "cream_render",
+"walls": "red_brick",
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -49598,8 +49517,8 @@
 "seen": "inferred"
 },
 "w163753642": {
-"walls": "white_render",
-"roof_seen": "dark_tile",
+"walls": "red_brick",
+"roof_seen": "brown_tile",
 "seen": "inferred"
 },
 "w163753648": {
@@ -49622,6 +49541,7 @@
 },
 "w163753652": {
 "walls": "red_brick",
+"roof_seen": "dark_tile",
 "seen": "inferred"
 },
 "w163753657": {
@@ -49735,7 +49655,9 @@
 "seen": "inferred"
 },
 "w163753719": {
-"walls": "white_render",
+"walls": "red_brick",
+"upper": "white_render",
+"tudor": true,
 "roof_seen": "dark_tile",
 "seen": "inferred"
 },
@@ -49909,7 +49831,7 @@
 "roof_seen": "brown_tile"
 },
 "w163753812": {
-"walls": "cream_render",
+"walls": "red_brick",
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -49947,11 +49869,11 @@
 },
 "w163753829": {
 "walls": "red_brick",
-"roof_seen": "brown_tile",
+"roof_seen": "dark_tile",
 "seen": "inferred"
 },
 "w163753835": {
-"walls": "cream_render",
+"walls": "red_brick",
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -49996,7 +49918,7 @@
 },
 "w163753858": {
 "walls": "red_brick",
-"roof_seen": "dark_tile",
+"roof_seen": "brown_tile",
 "seen": "inferred"
 },
 "w163753860": {
@@ -50145,6 +50067,7 @@
 },
 "w170967050": {
 "walls": "cream_render",
+"tudor": true,
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -50251,7 +50174,7 @@
 },
 "w170967080": {
 "walls": "buff_brick",
-"roof_seen": "brown_tile",
+"roof_seen": "dark_tile",
 "seen": "inferred"
 },
 "w170967081": {
@@ -50346,6 +50269,7 @@
 },
 "w170967100": {
 "walls": "cream_render",
+"tudor": true,
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -50586,6 +50510,7 @@
 },
 "w170967202": {
 "walls": "cream_render",
+"tudor": true,
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -50769,7 +50694,7 @@
 },
 "w171190613": {
 "walls": "red_brick",
-"roof_seen": "brown_tile",
+"roof_seen": "dark_tile",
 "seen": "inferred"
 },
 "w171190614": {
@@ -50841,7 +50766,7 @@
 },
 "w171190633": {
 "walls": "red_brick",
-"roof_seen": "brown_tile",
+"roof_seen": "dark_tile",
 "seen": "inferred"
 },
 "w171190634": {
@@ -50957,7 +50882,7 @@
 },
 "w171190669": {
 "walls": "cream_render",
-"roof_seen": "brown_tile",
+"roof_seen": "dark_tile",
 "seen": "inferred"
 },
 "w171190672": {
@@ -51204,6 +51129,7 @@
 },
 "w171332114": {
 "walls": "cream_render",
+"tudor": true,
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -51252,6 +51178,7 @@
 },
 "w171737314": {
 "walls": "cream_render",
+"tudor": true,
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -51262,6 +51189,7 @@
 },
 "w171737318": {
 "walls": "cream_render",
+"tudor": true,
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -51350,11 +51278,13 @@
 },
 "w171737352": {
 "walls": "cream_render",
+"tudor": true,
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
 "w171737355": {
-"walls": "cream_render",
+"walls": "red_brick",
+"roof_seen": "brown_tile",
 "seen": "inferred"
 },
 "w171737359": {
@@ -51377,7 +51307,7 @@
 "walls": "red_brick",
 "upper": "white_render",
 "tudor": true,
-"roof_seen": "brown_tile",
+"roof_seen": "dark_tile",
 "seen": "inferred"
 },
 "w171737367": {
@@ -51437,7 +51367,6 @@
 },
 "w171737389": {
 "walls": "red_brick",
-"upper": "black_weatherboard",
 "roof_seen": "dark_tile",
 "seen": "inferred"
 },
@@ -51458,7 +51387,7 @@
 "seen": "inferred"
 },
 "w171737402": {
-"walls": "white_render",
+"walls": "red_brick",
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -51593,7 +51522,7 @@
 "w171737458": {
 "walls": "buff_brick",
 "upper": "weatherboard",
-"roof_seen": "brown_tile",
+"roof_seen": "dark_tile",
 "seen": "inferred"
 },
 "w171737459": {
@@ -51619,6 +51548,7 @@
 },
 "w171737465": {
 "walls": "cream_render",
+"tudor": true,
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -51661,8 +51591,7 @@
 },
 "w171737479": {
 "walls": "buff_brick",
-"upper": "weatherboard",
-"roof_seen": "brown_tile",
+"roof_seen": "dark_tile",
 "seen": "inferred"
 },
 "w171737481": {
@@ -51688,8 +51617,8 @@
 "roof_seen": "dark_tile"
 },
 "w171737487": {
-"walls": "white_render",
-"roof_seen": "brown_tile",
+"walls": "red_brick",
+"roof_seen": "dark_tile",
 "seen": "inferred"
 },
 "w171737489": {
@@ -51699,6 +51628,7 @@
 },
 "w171737490": {
 "walls": "cream_render",
+"tudor": true,
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -51725,6 +51655,7 @@
 },
 "w171737503": {
 "walls": "cream_render",
+"tudor": true,
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -52375,13 +52306,12 @@
 "roof_seen": "slate"
 },
 "w172563869": {
-"walls": "red_brick",
+"walls": "buff_brick",
 "roof_seen": "dark_tile",
 "seen": "inferred"
 },
 "w172563871": {
 "walls": "buff_brick",
-"upper": "white_render",
 "seen": "inferred"
 },
 "w172563872": {
@@ -52503,7 +52433,7 @@
 },
 "w172563928": {
 "walls": "buff_brick",
-"roof_seen": "brown_tile",
+"roof_seen": "slate",
 "seen": "inferred"
 },
 "w172563930": {
@@ -53664,7 +53594,7 @@
 ],
 "roof": "brown_tile",
 "walls": "red_brick",
-"upper": "pebbledash",
+"upper": "white_render",
 "seen": "inferred"
 },
 "w324064495": {
@@ -54143,6 +54073,7 @@
 ],
 "roof": "slate",
 "walls": "red_brick",
+"tudor": true,
 "seen": "inferred"
 },
 "w324064555": {
@@ -55052,8 +54983,7 @@
 -6
 ],
 "roof": "slate",
-"walls": "stone",
-"quoins": "red",
+"walls": "grey_brick",
 "seen": "inferred"
 },
 "w327155397": {
@@ -56358,7 +56288,6 @@
 },
 "w552927122": {
 "walls": "red_brick",
-"quoins": "buff",
 "roof_seen": "slate",
 "seen": "inferred"
 },
@@ -57966,7 +57895,6 @@
 },
 "w564009774": {
 "walls": "red_brick",
-"upper": "tile_hung",
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -58274,7 +58202,7 @@
 "roof_seen": "brown_tile"
 },
 "w564455997": {
-"walls": "white_render",
+"walls": "red_brick",
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -58294,7 +58222,7 @@
 "seen": "inferred"
 },
 "w564456140": {
-"walls": "cream_render",
+"walls": "red_brick",
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -58323,17 +58251,17 @@
 },
 "w605605554": {
 "walls": "red_brick",
-"roof_seen": "dark_tile",
+"roof_seen": "brown_tile",
 "seen": "inferred"
 },
 "w605605555": {
 "walls": "red_brick",
-"roof_seen": "dark_tile",
+"roof_seen": "brown_tile",
 "seen": "inferred"
 },
 "w605605556": {
 "walls": "red_brick",
-"roof_seen": "dark_tile",
+"roof_seen": "brown_tile",
 "seen": "inferred"
 },
 "w608417165": {
@@ -58354,8 +58282,7 @@
 -6
 ],
 "roof": "slate",
-"walls": "buff_brick",
-"tudor": true,
+"walls": "red_brick",
 "seen": "inferred"
 },
 "w623177706": {
@@ -59279,7 +59206,7 @@
 "seen": "inferred"
 },
 "w957353557": {
-"walls": "red_brick",
+"walls": "buff_brick",
 "upper": "white_render",
 "tudor": true,
 "roof_seen": "brown_tile",
@@ -59293,7 +59220,7 @@
 "seen": "inferred"
 },
 "w957353559": {
-"walls": "red_brick",
+"walls": "buff_brick",
 "upper": "white_render",
 "tudor": true,
 "roof_seen": "brown_tile",
@@ -59330,7 +59257,7 @@
 "seen": "inferred"
 },
 "w957353566": {
-"walls": "white_render",
+"walls": "red_brick",
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -59346,7 +59273,7 @@
 },
 "w957353570": {
 "walls": "white_render",
-"roof_seen": "dark_tile",
+"roof_seen": "brown_tile",
 "seen": "inferred"
 },
 "w957353571": {
@@ -59658,7 +59585,7 @@
 },
 "w965211734": {
 "walls": "red_brick",
-"roof_seen": "dark_tile",
+"roof_seen": "brown_tile",
 "seen": "inferred"
 },
 "w965211735": {
@@ -59837,7 +59764,7 @@
 "roof_seen": "brown_tile"
 },
 "w965211799": {
-"walls": "red_brick",
+"walls": "cream_render",
 "upper": "white_render",
 "tudor": true,
 "roof_seen": "brown_tile",
@@ -59860,6 +59787,7 @@
 },
 "w965211803": {
 "walls": "cream_render",
+"tudor": true,
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -59993,7 +59921,6 @@
 },
 "w965211842": {
 "walls": "red_brick",
-"upper": "weatherboard",
 "roof_seen": "brown_tile",
 "seen": "inferred"
 },
@@ -60134,7 +60061,7 @@
 -12
 ],
 "roof": "dark_tile",
-"walls": "white_render",
+"walls": "red_brick",
 "seen": "inferred"
 },
 "w965219826": {
@@ -60758,7 +60685,6 @@
 ],
 "roof": "red_tile",
 "walls": "cream_render",
-"upper": "tile_hung",
 "seen": "inferred"
 },
 "w965219875": {
@@ -61795,7 +61721,7 @@
 "roof_seen": "slate"
 },
 "w997224199": {
-"walls": "red_brick",
+"walls": "buff_brick",
 "roof_seen": "dark_tile",
 "seen": "inferred"
 },
