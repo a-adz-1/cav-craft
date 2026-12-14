@@ -137,6 +137,11 @@ def find_trees(G, vom):
 def tree_stamp(G, P):
     logs = [P("oak_log"), P("birch_log"), P("spruce_log"), P("dark_oak_log")]
     leaves = [P(n, persistent="true") for n in ("oak_leaves", "birch_leaves", "spruce_leaves", "dark_oak_leaves")]
+    shrubs = [P(n, persistent="true") for n in ("azalea_leaves", "oak_leaves", "dark_oak_leaves")]
+    from scipy import ndimage
+    # roadside verges and front gardens: grass within 6 m of a road or pavement (parks and back gardens stay mown)
+    under = (G["surface"] == 1) & (G["building"] == 0) & \
+        (ndimage.distance_transform_edt(~np.isin(G["surface"], (3, 4, 5))) <= 6)
     buckets = {}
     for t in G["trees"]:
         x, z, r = int(t[0]), int(t[1]), t[4]
@@ -175,6 +180,19 @@ def tree_stamp(G, P):
                 leaf = (q <= 0.7) | ((q <= 1.0) & (noise < 0.6))
             put = leaf & (b == 0) & ~clear
             b[put] = leaves[kind]
+            if kind != 2:   # undergrowth under a broadleaf crown on a roadside verge or front garden
+                gx, gz = np.arange(16) + x0, np.arange(16) + z0
+                dd = np.hypot(gx[None, :] - x, gz[:, None] - z)
+                noise = ((gx[None, :] * 92821 + gz[:, None] * 68917 + x * 31) % 100) / 100.0
+                um = np.zeros((16, 16), bool)
+                part_u = under[z0:z0 + 16, x0:x0 + 16]
+                um[:part_u.shape[0], :part_u.shape[1]] = part_u
+                um &= (dd >= 1.5) & (dd <= r * 0.85) & (noise < 0.35)
+                for lz, lx in zip(*np.nonzero(um)):
+                    for k in (1, 2) if noise[lz, lx] < 0.12 else (1,):
+                        yy = int(g[lz, lx]) + k - Y_MIN
+                        if 0 <= yy < b.shape[0] and b[yy, lz, lx] == 0:
+                            b[yy, lz, lx] = shrubs[(lx + lz) % len(shrubs)]
             if x0 <= x < x0 + 16 and z0 <= z < z0 + 16:
                 top = int(min(gy + h - 1, max(cy, gy + 2)))
                 lx, lz = x - x0, z - z0

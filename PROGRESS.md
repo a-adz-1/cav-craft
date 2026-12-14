@@ -744,3 +744,23 @@ Walked Church Street, Prospect Street, Bridge Street and lower Church Road in ga
 - Church Street 0_129 (looking south-east): the Telephone Exchange, 15 Church Street. Landmark: red brick, tall windows, white dressings, a row of small gabled dormers along the street side of a brown tiled roof, eaves at 9 m (landmarks skip the 5 m roof cap).
 - Prospect Street 1_281 (looking west up Prospect Street): the parade on the right (w140485412, 9 shops) is white render near the camera and brick further on; one look per building can't show both, so it stays red brick. Not fixed.
 - Checks: roads 0 drops, shops 167/167, doors 1 one-way, glass 1 fault.
+
+### Heights tour against Street View: hedges, undergrowth, roof pitch, parade fronts (2026-12-14)
+- Toured 12 random Heights Street View spots (Kidmore Rd, Darell Rd, Orwell Cl, Blaenavon, Buxton Ave, Tredegar Rd,
+  Chazey Rd, Midsummer Meadow, Upper Warren Ave, Blagrave Farm Lane, Symeon Pl, Graveney Dr) with the game's view
+  of the same spot (pairs kept local).
+- Real Heights streets are mostly green: tall privet/conifer/laurel hedges, often behind the low front wall, and
+  thick shrubs under roadside trees. The game had low two-block oak hedges and bare lawn under every tree.
+  - Front hedges on leafy streets (villas, cottages, interwar, or surveyed "hedge") are now one of four leaf kinds per
+    house and 2 or 3 blocks tall; half of the walled villa fronts get a hedge just inside the wall.
+  - Broadleaf trees on grass within 6 m of a road or pavement get patchy undergrowth (azalea/oak/dark oak leaves,
+    1-2 blocks) under their crown. Parks and back gardens stay mown.
+- Houses looked squat: when the walls were raised to fit two Minecraft storeys the roof stayed at the LiDAR ridge,
+  so the pitch flattened (Buxton Avenue ridges 7.2 m over 5.6 m eaves). The ridge now rises with the eaves, up to
+  2 m, for ordinary houses: roofs over 3.5 m tall went from 1025 to 3906 of 8366.
+- Prospect Street parade (w140485412): new `part_walls` look (nearest listed point wins); the east shops are white
+  render, the west ones red brick, as on Street View.
+- Tried polished blackstone for the road half-steps: purple-black next to the grey concrete, so the deepslate tile
+  slabs stay.
+- Checks: roads 0 drops, shops 167/167, doors 1 one-way (known), glass 1 (known).
+- Not checked in pictures: the taller roofs and the parade fronts (the user's Minecraft opened mid-shoot).

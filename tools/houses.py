@@ -71,7 +71,12 @@ def fit_roof(rel, inside, edge, attached=None, force=None, ridge_pct=95, low=Fal
         # and no ordinary house is taller than 13 m
         ridge = min(ridge, 13.0 if vals.size <= 300 else 99.0, max(eave, 5.6) + max(float(d_in.max()) - 0.5, 1.0))
     # a house with a real upstairs has eaves at 4.5 m or more; only low ridges (bungalows) sit lower
-    eave = max(5.6 if ridge >= 7 and not low else 2.5, min(eave, ridge))   # two storeys: walls to y+6
+    raw = min(eave, ridge)
+    eave = max(5.6 if ridge >= 7 and not low else 2.5, raw)   # two storeys: walls to y+6
+    if force is None and not low and vals.size <= 400:
+        # Minecraft storeys are taller than real ones: when the walls go up to fit two, the roof goes up with
+        # them, so it keeps the pitch the LiDAR shows instead of being squashed flat
+        ridge += min(eave - raw, 2.0)
     region = inside | (attached if attached is not None else False)
     lab, _ = ndimage.label(region)
     region = lab == np.bincount(lab[inside]).argmax()
@@ -721,6 +726,13 @@ def prepare(G, P, layers, lidar, buildings):
             wm_ = wallmat[sub].copy()
             wm_[zz_[far], xx_[far]] = P(WALLS[wg["walls"]])
             wallmat[sub] = wm_
+        if lk.get("part_walls"):            # a parade whose shops are finished differently: nearest listed point wins
+            pw = lk["part_walls"]
+            zz_, xx_ = np.nonzero(inside)
+            near_ = np.argmin([(x0 + xx_ - px_) ** 2 + (z0 + zz_ - pz_) ** 2 for px_, pz_, _ in pw], axis=0)
+            wm_ = wallmat[sub].copy()
+            wm_[zz_, xx_] = np.array([P(WALLS[pw[j][2]]) for j in range(len(pw))])[near_]
+            wallmat[sub] = wm_
         if uname and uname != wname:
             upmat[sub] = np.where(inside, P(WALLS[uname]), upmat[sub])
         # grey-brick terraces: red brick band at every floor and over the windows
@@ -1332,6 +1344,9 @@ FRONT = {"grey_terrace": "wall", "riverside_villa": "hedge", "victorian_terrace"
          "town": None}
 
 
+LEAFY = {"riverside_villa", "victorian_villa", "cottage", "interwar_semi", "interwar_detached"}   # gardens behind hedges
+
+
 def front_paths(G, surface, bid):
     """A paved path from each front door straight to the nearest pavement or road, over the front lawn.
     Front walls and hedges are laid on grass only, so they leave a gap where the path meets them."""
@@ -1411,7 +1426,9 @@ def front_boundaries(G, P, bid, surface, buildings, styles, streets):
     near = beside & (d <= 14)
     zz, xx = np.nonzero(near)
     wall, cap = P("brick_wall"), None
-    hedge = P("oak_leaves", persistent="true")
+    hedge0 = P("oak_leaves", persistent="true")
+    HEDGES = [P(n, persistent="true") for n in ("dark_oak_leaves", "spruce_leaves", "oak_leaves", "jungle_leaves")]
+    droad = ndimage.distance_transform_edt(~road)
     blocks = G["h_blocks"]
     ground = G["ground"]
     n = 0
@@ -1427,13 +1444,26 @@ def front_boundaries(G, P, bid, surface, buildings, styles, streets):
         if not kind or (x * 7 + z * 13) % 11 == 0:   # gaps for gates and drives
             continue
         g = int(ground[z, x])
+        h_ = zlib.crc32(b["id"].encode())
+        leafy = st.get("family") in LEAFY or st.get("front") == "hedge"   # or surveyed as hedged
+        # leafy streets: privet, conifer, laurel or beech, two or three blocks tall, one kind per house
+        hedge = HEDGES[(h_ >> 4) % len(HEDGES)] if leafy else hedge0
+        tall = 3 if leafy and (h_ >> 8) % 2 else 2
         if kind == "wall":
             walls_at[(x, g + 1, z)] = True
+            if leafy and (h_ >> 12) % 2:          # a hedge just inside the wall, as most Heights front walls have
+                for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    X, Z = x + dx, z + dz
+                    if 0 <= Z < grass.shape[0] and 0 <= X < grass.shape[1] and grass[Z, X] and not near[Z, X] \
+                            and droad[Z, X] > droad[z, x] and bid[Z, X] == 0 and abs(int(ground[Z, X]) - g) <= 1:
+                        gz = int(ground[Z, X])
+                        for k in range(1, tall + 1):
+                            blocks.setdefault((X, gz + k, Z), hedge)
         elif kind == "fence":
             fences_at[(x, g + 1, z)] = True
         else:
-            blocks.setdefault((x, g + 1, z), hedge)
-            blocks.setdefault((x, g + 2, z), hedge)
+            for k in range(1, tall + 1):
+                blocks.setdefault((x, g + k, z), hedge)
         n += 1
     # gate piers: the wall cell either side of a gap is a brick post with a stone cap
     for (x, y, z) in walls_at:
