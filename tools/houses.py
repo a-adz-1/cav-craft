@@ -922,7 +922,8 @@ def prepare(G, P, layers, lidar, buildings):
         if i in shop_units and ws != 1:                      # a shop: fitted out for what it sells, no stairs
             rd = roadish[z0:z1, x0:x1]
             shops.fit(G, P, blocks, inside, edge, bid[z0:z1, x0:x1] != 0, x0, z0, fl, shop_units[i],
-                      ndimage.distance_transform_edt(~rd) if rd.any() else np.zeros(rd.shape), h, stats, top, pas | pas_wall)
+                      ndimage.distance_transform_edt(~rd) if rd.any() else np.zeros(rd.shape), h, stats, top, pas | pas_wall,
+                      seen=lk.get("fascia"))
         elif kind in HOUSE_KINDS and not big and not lm and ey - fl >= 5:
             stats["two_storey"] = stats.get("two_storey", 0) + 1
             inner = inside & ~edge

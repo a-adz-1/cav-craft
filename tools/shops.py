@@ -194,8 +194,9 @@ def base_block(P, name):
         if name == "barrel" else P(name)
 
 
-def fit(G, P, blocks, inside, edge, bidcrop, x0, z0, fl, units, d_road, h, stats, top, blocked):
-    """Fit out the ground floor (fl + 1 and fl + 2 are the room) for `units`: [(x, z, tags)], world coords."""
+def fit(G, P, blocks, inside, edge, bidcrop, x0, z0, fl, units, d_road, h, stats, top, blocked, seen=None):
+    """Fit out the ground floor (fl + 1 and fl + 2 are the room) for `units`: [(x, z, tags)], world coords.
+    seen: the fascia colour recorded from Street View, which beats the brand's usual one."""
     Hh, Ww = inside.shape
     rng = np.random.default_rng(h % (2 ** 32))
     inner = inside & ~edge & ~blocked                       # blocked: a passage through the building
@@ -237,7 +238,7 @@ def fit(G, P, blocks, inside, edge, bidcrop, x0, z0, fl, units, d_road, h, stats
                         and abs(sx - ux) + abs(sz - uz) < v.get("r", 80)), {})
         cat = special.get("cat") or category(tags)
         layout, bases, items, tops, floor_things = T[cat]
-        colour = special.get("fascia") or brand_colour(tags)
+        colour = special.get("fascia") or seen or brand_colour(tags)
         if special.get("front"):                                    # the shopfront's frame in its own colour
             for a, c in np.argwhere(edge & (near == k)):
                 for y in (fl + 1, fl + 2):
@@ -497,12 +498,22 @@ EXTRA = [(3534, 3321, {"shop": "books", "name": "Fourbears Books"}),
          (3395, 3433, {"shop": "supermarket", "name": "Waitrose"})]   # the street-face wing of the store
 
 
+def addr_key(t):
+    """(house number, first word of the street): "Church Rd" and "Church Road" match"""
+    n, st = t.get("addr:housenumber"), t.get("addr:street")
+    return (n.lower(), st.split()[0].lower()) if n and st else None
+
+
 def units_by_building(osm, bid, buildings, E0, N1):
     """{building index: [(x, z, tags)]} from shop points (snapped to the nearest building within 6 m) and from
     buildings that are themselves tagged as a shop."""
     Hh, Ww = bid.shape
     iz, ix = ndimage.distance_transform_edt(bid == 0, return_indices=True)[1]
     out = {}
+    addr = {}
+    for i, b in enumerate(buildings):
+        if i and b and not b.get("part") and addr_key(b["tags"]):
+            addr.setdefault(addr_key(b["tags"]), []).append(i)
     for nd in osm["nodes"] + [{"tags": t_, "pt": (x_ + E0, N1 - z_)} for x_, z_, t_ in EXTRA]:
         t = nd["tags"]
         if not (t.get("shop") or t.get("amenity") in SHOP_AMENITIES):
@@ -511,6 +522,13 @@ def units_by_building(osm, bid, buildings, E0, N1):
         if not (0 <= z < Hh and 0 <= x < Ww):
             continue
         bz, bx = iz[z, x], ix[z, x]
+        own = addr.get(addr_key(t))
+        if own:            # the building with the shop's own number and street, if it's close by
+            near = bid[max(0, z - 15):z + 16, max(0, x - 15):x + 16]
+            hit = [i for i in own if (near == i).any()]
+            if hit:
+                out.setdefault(hit[0], []).append((x, z, t))
+                continue
         if bid[bz, bx] and abs(bz - z) + abs(bx - x) <= 6:
             out.setdefault(int(bid[bz, bx]), []).append((x, z, t))
     tagged = [i for i, b in enumerate(buildings) if i and b and not b.get("part") and

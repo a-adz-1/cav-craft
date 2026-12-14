@@ -340,17 +340,46 @@ def square_houses(ball):
     groups = {}
     for a in cand:
         groups.setdefault(find(a["id"]), []).append(a)
-    out = {}
-    for g in groups.values():
-        rings = [np.array(a["rings"][0], float) for a in g]
-        area = sum(0.5 * abs(np.dot(r[:-1, 0], r[1:, 1]) - np.dot(r[1:, 0], r[:-1, 1])) for r in rings)
-        # the group's angle: length-weighted mean of its edge directions, folded to a quarter turn
+    def angle(rings):
+        """length-weighted mean edge direction folded to a quarter turn, and how well the walls agree on it
+        (1 = every wall on one grid, low = round a bend)"""
         seg = np.concatenate([np.diff(r, axis=0) for r in rings])
         L = np.hypot(seg[:, 0], seg[:, 1])
         ang = np.arctan2(seg[:, 1], seg[:, 0]) * 4
         S, C = (L * np.sin(ang)).sum(), (L * np.cos(ang)).sum()
-        th = np.arctan2(S, C) / 4
-        agree = np.hypot(S, C) / L.sum()          # 1 = every wall on one grid, low = round a bend
+        return np.arctan2(S, C) / 4, np.hypot(S, C) / L.sum()
+
+    def runs(g):
+        """a row round a bend splits into its straight runs: neighbours whose own angles are within 8 deg"""
+        th = {a["id"]: angle([np.array(a["rings"][0], float)])[0] for a in g}
+        up = {a["id"]: a["id"] for a in g}
+
+        def top(i):
+            while up[i] != i:
+                i = up[i]
+            return i
+        keys = {a["id"]: {(round(p[0], 1), round(p[1], 1)) for p in a["rings"][0]} for a in g}
+        for a in g:
+            for b in g:
+                d = abs((th[a["id"]] - th[b["id"]] + np.pi / 4) % (np.pi / 2) - np.pi / 4)
+                if a["id"] < b["id"] and keys[a["id"]] & keys[b["id"]] and d < np.radians(8):
+                    up[top(a["id"])] = top(b["id"])
+        out = {}
+        for a in g:
+            out.setdefault(top(a["id"]), []).append(a)
+        return list(out.values())
+    out = {}
+    work = list(groups.values())
+    while work:
+        g = work.pop()
+        rings = [np.array(a["rings"][0], float) for a in g]
+        area = sum(0.5 * abs(np.dot(r[:-1, 0], r[1:, 1]) - np.dot(r[1:, 0], r[:-1, 1])) for r in rings)
+        th, agree = angle(rings)
+        if agree < 0.9 and len(g) > 1 and area <= 20000:
+            parts = runs(g)
+            if len(parts) > 1:
+                work += parts
+                continue
         if area > 20000 or (area > 1500 and agree < 0.9):
             continue
         if abs(np.degrees(th)) < 3:
@@ -361,8 +390,7 @@ def square_houses(ball):
             out[a["id"]] = ((r - c) @ R.T + c).tolist()
             TURN[a["id"]] = [float(th), float(c[0] - E0), float(N1 - c[1])]
             GROUP[a["id"]] = g[0]["id"]
-    print("houses squared to the grid:", len(out), "in", sum(1 for g in groups.values()
-                                                                 if g[0]["id"] in out), "groups")
+    print("houses squared to the grid:", len(out), "in", len({GROUP[i] for i in out}), "groups")
     return out
 
 

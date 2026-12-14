@@ -711,3 +711,11 @@ Walked Church Street, Prospect Street, Bridge Street and lower Church Road in ga
 - The Street View pairs can't settle shapes building by building: Street View snaps to the nearest panorama, so cameras placed from the URL's coordinates land 10-20 m off (several Minecraft shots are against a wall where Street View looks across the junction).
 - Still open: the lumpy hipped roof on the big corner building w140485405; slate-by-default on 29 high street buildings; Tesco and Bridge Street 3 fascias.
 - Checks: roads 0 drops, shops 167/167, doors 1 one-way, glass 2 faults (unchanged).
+
+### Church Street corner and bending rows (2026-12-14)
+- The lumpy corner roof was not Priory Court (w140485405, a tidy hipped U) but the row of cottages round the Church Street / Church Road corner, led by 2-4 Church Street (w665688891, listed Grade II, Spice Oven).
+- Cause: the row is attached all the way round the bend, so it was squared to the grid as one group at the mean of its wall angles (11 degrees), which lines none of them up; walls zigzagged and roofs broke up. square_houses now splits a group whose walls disagree (agree < 0.9) into straight runs (attached neighbours within 8 degrees of each other) and squares each run on its own angle. 53 small groups round the map were like this; spot checks of four show no gaps at the bends.
+- 2-4 Church Street gets a landmark entry from the listing and Street View: white stucco, black fascia, brown tile roof, gabled.
+- A fascia colour recorded from Street View (docs/house_looks.json) now beats the brand colour: Tesco w140485518 is blue as seen, not brand white. Bridge Street 3 is The Crown, whose named look (teal, from Mapillary) wins over the grey seen on Street View, on purpose.
+- Shop points go in the building with their own number and street when one is within 15 m ("Church Rd" matches "Church Road"): only Le Masseur Personnel moved (from 1 to 3 Church Road). 3 Church Road is really about 27 m2, so the shop check now says "almost no floor" for it; left as is.
+- Checks: roads 0 drops, shops 166/167 (that tiny salon), doors 1 one-way, glass 1 fault (4000,80,1748; 4256,37,3967 is gone), fascias 42 of 43 (The Crown, by design).
