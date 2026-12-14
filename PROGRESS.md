@@ -649,3 +649,8 @@ Pushed 643d1ae, uploaded the rebuilt world to release v0.1 (43 MB), and swapped 
 - Recorded from Street View: Symeon Place, Mapledene, Balliol Road, The Mount, Blaenavon, Mardy, Raglan Gardens, Fallowfield Close, Onslow Gardens, Gifford Close, Champion Road, Anglefield Road (council semis, orange tile), Dovedale Close, Bramblings, Oak Grove, Banbury Gardens, Hawthorne Road, Brooklyn Drive, Talbot Close, Montague Street, High Meadow, Blossom Road, Cardinal Close, Valley Close, Buckingham Gate, Grove Mews, Piggotts Road: 206 homes.
 - Skipped: Saunders Drive and Jono View (views never loaded), Chiltern Heights and Barnes Road (trees only), Promenade Road and Tamesis Place (no views).
 - Homes styled from Street View: 4,590. Build 46,967 chunks, no Traceback; roads 0 drops, shops 157/158 fine, doors 1 one-way, glass 1 fault (all unchanged).
+
+### Batch 21: thirty more streets house by house (Paddock Road to Fairfax Close)
+- Recorded from Street View: Paddock Road (flint cottage at 8), Eccles Close, South Street, Rectory Road, Woodberry Close, Grove Cottages, Springfield Mews, Micklands Road, Lowfield Green, Langford Close, Winchendon Place, Russet Glade, Gayhurst Close, Caleta Close, Hardy Close, North Street, Oxford Street, Chelford Way, Old Barn Close, Surley Place, All Hallows Road, Copse Avenue, St Lukes Way, Montfort Gate, The Crest, Flambards, Peel Close, Alder Road, Hampden Road, Barclose Avenue, Fairfax Close: 186 homes.
+- Skipped (views never loaded): Longhurst Close, The Causeway, Moss Close, Woodrow Court, Grove Hill Close, Auburn Court, Hare Warren Court.
+- Homes styled from Street View: 4,776. Build 46,967 chunks, no Traceback; roads 0 drops, shops 157/158 fine, doors 1 one-way, glass 1 fault (all unchanged).
