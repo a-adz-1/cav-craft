@@ -213,6 +213,16 @@
 "walls": "red_brick",
 "roof_seen": "slate"
 },
+"w1010765133": {
+"walls": "cream_render",
+"seen": "street_view",
+"roof_seen": "slate"
+},
+"w1010765135": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "slate"
+},
 "w1012574861": {
 "walls": "red_brick",
 "seen": "street_view",
@@ -1053,7 +1063,11 @@
 10,
 12
 ],
-"roof": "dark_tile"
+"roof": "dark_tile",
+"walls": "red_brick",
+"seen": "street_view",
+"upper": "white_render",
+"roof_seen": "brown_tile"
 },
 "w1024357019": {
 "roof_rgb": [
@@ -1065,7 +1079,11 @@
 10,
 12
 ],
-"roof": "red_tile"
+"roof": "red_tile",
+"walls": "red_brick",
+"seen": "street_view",
+"upper": "white_render",
+"roof_seen": "brown_tile"
 },
 "w1024357020": {
 "roof_rgb": [
@@ -1077,7 +1095,11 @@
 10,
 12
 ],
-"roof": "red_tile"
+"roof": "red_tile",
+"walls": "red_brick",
+"seen": "street_view",
+"upper": "white_render",
+"roof_seen": "brown_tile"
 },
 "w1024357021": {
 "roof_rgb": [
@@ -1541,6 +1563,71 @@
 "w1030951297": {
 "seen": "street_view",
 "walls": "buff_brick",
+"roof_seen": "brown_tile"
+},
+"w1030951299": {
+"walls": "buff_brick",
+"seen": "street_view",
+"roof_seen": "brown_tile"
+},
+"w1030951300": {
+"walls": "buff_brick",
+"seen": "street_view",
+"roof_seen": "brown_tile"
+},
+"w1030951301": {
+"walls": "buff_brick",
+"seen": "street_view",
+"roof_seen": "brown_tile"
+},
+"w1030951302": {
+"walls": "buff_brick",
+"seen": "street_view",
+"roof_seen": "brown_tile"
+},
+"w1030951303": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "brown_tile"
+},
+"w1030951304": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "brown_tile"
+},
+"w1030951305": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "brown_tile"
+},
+"w1030951306": {
+"walls": "buff_brick",
+"seen": "street_view",
+"roof_seen": "brown_tile"
+},
+"w1030951307": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "brown_tile"
+},
+"w1030951308": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "brown_tile"
+},
+"w1030951309": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "brown_tile"
+},
+"w1030951310": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "brown_tile"
+},
+"w1030951311": {
+"walls": "red_brick",
+"seen": "street_view",
 "roof_seen": "brown_tile"
 },
 "w1033058614": {
@@ -2516,6 +2603,70 @@
 "walls": "red_brick",
 "seen": "street_view",
 "roof_seen": "brown_tile"
+},
+"w1078323149": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "red_tile"
+},
+"w1078323150": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "red_tile"
+},
+"w1078323151": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "red_tile"
+},
+"w1078323152": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "red_tile"
+},
+"w1078323153": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "red_tile"
+},
+"w1078323154": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "red_tile"
+},
+"w1078323155": {
+"walls": "red_brick",
+"seen": "street_view",
+"upper": "white_render",
+"roof_seen": "red_tile"
+},
+"w1078323156": {
+"walls": "red_brick",
+"seen": "street_view",
+"upper": "white_render",
+"roof_seen": "red_tile"
+},
+"w1078323157": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "red_tile"
+},
+"w1078323158": {
+"walls": "red_brick",
+"seen": "street_view",
+"upper": "white_render",
+"roof_seen": "red_tile"
+},
+"w1078323159": {
+"walls": "red_brick",
+"seen": "street_view",
+"upper": "white_render",
+"roof_seen": "red_tile"
+},
+"w1078323160": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "red_tile"
 },
 "w1078323181": {
 "seen": "street_view",
@@ -3681,6 +3832,91 @@
 "seen": "street_view",
 "roof_seen": "dark_tile"
 },
+"w1363632941": {
+"walls": "buff_brick",
+"seen": "street_view",
+"roof_seen": "dark_tile"
+},
+"w1363632942": {
+"walls": "buff_brick",
+"seen": "street_view",
+"roof_seen": "dark_tile"
+},
+"w1363632943": {
+"walls": "buff_brick",
+"seen": "street_view",
+"roof_seen": "dark_tile"
+},
+"w1363632944": {
+"walls": "buff_brick",
+"seen": "street_view",
+"roof_seen": "dark_tile"
+},
+"w1363632945": {
+"walls": "buff_brick",
+"seen": "street_view",
+"roof_seen": "dark_tile"
+},
+"w1363632946": {
+"walls": "buff_brick",
+"seen": "street_view",
+"roof_seen": "dark_tile"
+},
+"w1363632947": {
+"walls": "buff_brick",
+"seen": "street_view",
+"roof_seen": "dark_tile"
+},
+"w1363632948": {
+"walls": "buff_brick",
+"seen": "street_view",
+"roof_seen": "dark_tile"
+},
+"w1363632949": {
+"walls": "buff_brick",
+"seen": "street_view",
+"roof_seen": "dark_tile"
+},
+"w1363632950": {
+"walls": "buff_brick",
+"seen": "street_view",
+"roof_seen": "dark_tile"
+},
+"w1363632951": {
+"walls": "buff_brick",
+"seen": "street_view",
+"roof_seen": "dark_tile"
+},
+"w1363632953": {
+"walls": "buff_brick",
+"seen": "street_view",
+"roof_seen": "dark_tile"
+},
+"w1363632954": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "dark_tile"
+},
+"w1363632956": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "dark_tile"
+},
+"w1363632957": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "dark_tile"
+},
+"w1363632958": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "dark_tile"
+},
+"w1363632959": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "dark_tile"
+},
 "w1363632960": {
 "walls": "red_brick",
 "seen": "street_view",
@@ -3782,6 +4018,12 @@
 "quoins": "cream",
 "roof_seen": "slate"
 },
+"w137356803": {
+"walls": "red_brick",
+"seen": "street_view",
+"upper": "cream_render",
+"roof_seen": "brown_tile"
+},
 "w137356805": {
 "walls": "red_brick",
 "seen": "street_view",
@@ -3870,6 +4112,18 @@
 "seen": "street_view",
 "roof_seen": "dark_tile"
 },
+"w137356845": {
+"walls": "red_brick",
+"seen": "street_view",
+"upper": "pebbledash",
+"roof_seen": "slate"
+},
+"w137356848": {
+"walls": "red_brick",
+"seen": "street_view",
+"upper": "pebbledash",
+"roof_seen": "slate"
+},
 "w137356854": {
 "walls": "red_brick",
 "seen": "street_view",
@@ -3921,6 +4175,12 @@
 "walls": "red_brick",
 "roof_seen": "slate"
 },
+"w137356886": {
+"walls": "red_brick",
+"seen": "street_view",
+"upper": "pebbledash",
+"roof_seen": "slate"
+},
 "w137356887": {
 "walls": "red_brick",
 "seen": "street_view",
@@ -3938,6 +4198,17 @@
 "upper": "pebbledash",
 "roof_seen": "slate"
 },
+"w137356894": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "brown_tile"
+},
+"w137356895": {
+"walls": "red_brick",
+"seen": "street_view",
+"upper": "pebbledash",
+"roof_seen": "slate"
+},
 "w137356897": {
 "walls": "red_brick",
 "seen": "street_view",
@@ -3948,6 +4219,12 @@
 "walls": "red_brick",
 "seen": "street_view",
 "roof_seen": "dark_tile"
+},
+"w137356902": {
+"walls": "red_brick",
+"seen": "street_view",
+"upper": "pebbledash",
+"roof_seen": "slate"
 },
 "w1374532606": {
 "walls": "red_brick",
@@ -4049,6 +4326,11 @@
 "walls": "buff_brick",
 "roof_seen": "slate"
 },
+"w137471443": {
+"walls": "white_render",
+"seen": "street_view",
+"roof_seen": "slate"
+},
 "w137471444": {
 "seen": "street_view",
 "walls": "cream_render",
@@ -4059,6 +4341,11 @@
 "seen": "street_view",
 "roof_seen": "slate"
 },
+"w137471447": {
+"walls": "cream_render",
+"seen": "street_view",
+"roof_seen": "brown_tile"
+},
 "w137471449": {
 "seen": "street_view",
 "walls": "white_render",
@@ -4068,6 +4355,11 @@
 "seen": "street_view",
 "walls": "red_brick",
 "quoins": "buff",
+"roof_seen": "slate"
+},
+"w137471455": {
+"walls": "red_brick",
+"seen": "street_view",
 "roof_seen": "slate"
 },
 "w137471456": {
@@ -4097,6 +4389,11 @@
 "quoins": "buff",
 "roof_seen": "slate"
 },
+"w137471472": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "brown_tile"
+},
 "w137471474": {
 "walls": "buff_brick",
 "seen": "street_view",
@@ -4120,6 +4417,11 @@
 },
 "w137471489": {
 "walls": "buff_brick",
+"seen": "street_view",
+"roof_seen": "slate"
+},
+"w137471490": {
+"walls": "red_brick",
 "seen": "street_view",
 "roof_seen": "slate"
 },
@@ -4163,6 +4465,42 @@
 "walls": "red_brick",
 "quoins": "buff",
 "roof_seen": "slate"
+},
+"w137720576": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "slate"
+},
+"w137720597": {
+"walls": "buff_brick",
+"seen": "street_view",
+"roof_seen": "brown_tile"
+},
+"w137720611": {
+"walls": "red_brick",
+"seen": "street_view",
+"upper": "white_render",
+"roof_seen": "brown_tile"
+},
+"w137720632": {
+"walls": "buff_brick",
+"seen": "street_view",
+"roof_seen": "brown_tile"
+},
+"w137720640": {
+"walls": "buff_brick",
+"seen": "street_view",
+"roof_seen": "brown_tile"
+},
+"w137720674": {
+"walls": "buff_brick",
+"seen": "street_view",
+"roof_seen": "brown_tile"
+},
+"w137720695": {
+"walls": "buff_brick",
+"seen": "street_view",
+"roof_seen": "brown_tile"
 },
 "w137733625": {
 "walls": "white_render",
@@ -4384,6 +4722,11 @@
 "seen": "street_view",
 "roof_seen": "slate"
 },
+"w138076739": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "brown_tile"
+},
 "w138076743": {
 "walls": "red_brick",
 "seen": "street_view",
@@ -4468,6 +4811,11 @@
 "seen": "street_view",
 "roof_seen": "brown_tile"
 },
+"w138076784": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "slate"
+},
 "w138076788": {
 "seen": "street_view",
 "walls": "orange_brick",
@@ -4479,6 +4827,11 @@
 "roof_seen": "slate"
 },
 "w138076793": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "slate"
+},
+"w138076796": {
 "walls": "red_brick",
 "seen": "street_view",
 "roof_seen": "slate"
@@ -4564,6 +4917,11 @@
 "walls": "red_brick",
 "seen": "street_view",
 "roof_seen": "slate"
+},
+"w138076871": {
+"walls": "cream_render",
+"seen": "street_view",
+"roof_seen": "brown_tile"
 },
 "w138076875": {
 "walls": "red_brick",
@@ -4682,6 +5040,11 @@
 "seen": "street_view",
 "roof_seen": "dark_tile"
 },
+"w138603384": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "brown_tile"
+},
 "w138603385": {
 "seen": "street_view",
 "walls": "red_brick",
@@ -4727,6 +5090,11 @@
 "walls": "red_brick",
 "roof_seen": "brown_tile"
 },
+"w138603405": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "brown_tile"
+},
 "w138603408": {
 "walls": "buff_brick",
 "seen": "street_view",
@@ -4759,6 +5127,11 @@
 "roof_seen": "brown_tile"
 },
 "w138603423": {
+"walls": "buff_brick",
+"seen": "street_view",
+"roof_seen": "brown_tile"
+},
+"w138603426": {
 "walls": "buff_brick",
 "seen": "street_view",
 "roof_seen": "brown_tile"
@@ -4827,6 +5200,11 @@
 "seen": "street_view",
 "roof_seen": "dark_tile"
 },
+"w138603451": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "brown_tile"
+},
 "w138603452": {
 "walls": "red_brick",
 "seen": "street_view",
@@ -4894,6 +5272,11 @@
 "walls": "red_brick",
 "roof_seen": "brown_tile"
 },
+"w138603478": {
+"walls": "buff_brick",
+"seen": "street_view",
+"roof_seen": "brown_tile"
+},
 "w138603483": {
 "walls": "buff_brick",
 "seen": "street_view",
@@ -4954,6 +5337,11 @@
 "walls": "red_brick",
 "roof_seen": "brown_tile"
 },
+"w138603546": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "brown_tile"
+},
 "w138603547": {
 "seen": "street_view",
 "walls": "red_brick",
@@ -4979,6 +5367,11 @@
 "walls": "red_brick",
 "seen": "street_view",
 "roof_seen": "slate"
+},
+"w138603563": {
+"walls": "buff_brick",
+"seen": "street_view",
+"roof_seen": "brown_tile"
 },
 "w138603568": {
 "seen": "street_view",
@@ -5056,6 +5449,17 @@
 "seen": "street_view",
 "roof_seen": "brown_tile"
 },
+"w138758800": {
+"walls": "red_brick",
+"seen": "street_view",
+"upper": "white_render",
+"roof_seen": "red_tile"
+},
+"w138758802": {
+"walls": "cream_render",
+"seen": "street_view",
+"roof_seen": "brown_tile"
+},
 "w138758804": {
 "walls": "red_brick",
 "seen": "street_view",
@@ -5067,10 +5471,26 @@
 "quoins": "buff",
 "roof_seen": "slate"
 },
+"w138758807": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "red_tile"
+},
 "w138758811": {
 "seen": "street_view",
 "walls": "grey_brick",
 "quoins": "buff",
+"roof_seen": "slate"
+},
+"w138758815": {
+"walls": "red_brick",
+"seen": "street_view",
+"upper": "white_render",
+"roof_seen": "brown_tile"
+},
+"w138758823": {
+"walls": "red_brick",
+"seen": "street_view",
 "roof_seen": "slate"
 },
 "w138758828": {
@@ -5088,6 +5508,11 @@
 "walls": "red_brick",
 "roof_seen": "brown_tile"
 },
+"w138758832": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "red_tile"
+},
 "w138758835": {
 "seen": "street_view",
 "walls": "red_brick",
@@ -5098,11 +5523,33 @@
 "walls": "red_brick",
 "roof_seen": "brown_tile"
 },
+"w138758837": {
+"walls": "red_brick",
+"seen": "street_view",
+"upper": "white_render",
+"roof_seen": "brown_tile"
+},
+"w138758838": {
+"walls": "cream_render",
+"seen": "street_view",
+"roof_seen": "brown_tile"
+},
+"w138758839": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "red_tile"
+},
 "w138758843": {
 "walls": "grey_brick",
 "seen": "street_view",
 "quoins": "red",
 "roof_seen": "slate"
+},
+"w138758844": {
+"walls": "red_brick",
+"seen": "street_view",
+"upper": "white_render",
+"roof_seen": "brown_tile"
 },
 "w138758847": {
 "seen": "street_view",
@@ -5110,15 +5557,42 @@
 "quoins": "buff",
 "roof_seen": "slate"
 },
+"w138758849": {
+"walls": "red_brick",
+"seen": "street_view",
+"upper": "white_render",
+"roof_seen": "brown_tile"
+},
 "w138758859": {
 "seen": "street_view",
 "walls": "red_brick",
 "roof_seen": "brown_tile"
 },
+"w138758860": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "red_tile"
+},
+"w138758863": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "red_tile"
+},
 "w138758866": {
 "seen": "street_view",
 "walls": "red_brick",
 "roof_seen": "slate"
+},
+"w138758872": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "red_tile"
+},
+"w138758875": {
+"walls": "red_brick",
+"seen": "street_view",
+"upper": "white_render",
+"roof_seen": "brown_tile"
 },
 "w138758880": {
 "seen": "street_view",
@@ -5133,6 +5607,17 @@
 "w138758886": {
 "seen": "street_view",
 "walls": "red_brick",
+"roof_seen": "brown_tile"
+},
+"w138758888": {
+"walls": "red_brick",
+"seen": "street_view",
+"upper": "white_render",
+"roof_seen": "red_tile"
+},
+"w138758889": {
+"walls": "red_brick",
+"seen": "street_view",
 "roof_seen": "brown_tile"
 },
 "w138758891": {
@@ -5173,6 +5658,12 @@
 "walls": "white_render",
 "roof_seen": "brown_tile"
 },
+"w138758913": {
+"walls": "red_brick",
+"seen": "street_view",
+"upper": "white_render",
+"roof_seen": "red_tile"
+},
 "w138758915": {
 "seen": "street_view",
 "walls": "red_brick",
@@ -5183,6 +5674,16 @@
 "seen": "street_view",
 "walls": "red_brick",
 "roof_seen": "brown_tile"
+},
+"w138758919": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "slate"
+},
+"w138758920": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "slate"
 },
 "w138758924": {
 "seen": "street_view",
@@ -5200,9 +5701,20 @@
 "quoins": "red",
 "roof_seen": "slate"
 },
+"w138758935": {
+"walls": "red_brick",
+"seen": "street_view",
+"upper": "white_render",
+"roof_seen": "red_tile"
+},
 "w138758938": {
 "seen": "street_view",
 "walls": "red_brick",
+"roof_seen": "brown_tile"
+},
+"w138758941": {
+"walls": "cream_render",
+"seen": "street_view",
 "roof_seen": "brown_tile"
 },
 "w138758942": {
@@ -5210,9 +5722,25 @@
 "walls": "red_brick",
 "roof_seen": "brown_tile"
 },
+"w138758948": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "red_tile"
+},
 "w138758953": {
 "seen": "street_view",
 "walls": "red_brick",
+"roof_seen": "brown_tile"
+},
+"w138758954": {
+"walls": "red_brick",
+"seen": "street_view",
+"upper": "white_render",
+"roof_seen": "brown_tile"
+},
+"w138758955": {
+"walls": "cream_render",
+"seen": "street_view",
 "roof_seen": "brown_tile"
 },
 "w138758960": {
@@ -5234,6 +5762,12 @@
 "w138758980": {
 "walls": "white_render",
 "seen": "street_view",
+"roof_seen": "slate"
+},
+"w138758982": {
+"walls": "grey_brick",
+"seen": "street_view",
+"quoins": "red",
 "roof_seen": "slate"
 },
 "w138758984": {
@@ -13331,7 +13865,11 @@
 12,
 -10
 ],
-"roof": "dark_tile"
+"roof": "dark_tile",
+"walls": "white_render",
+"seen": "street_view",
+"tudor": true,
+"roof_seen": "brown_tile"
 },
 "w141033258": {
 "roof_rgb": [
@@ -13538,7 +14076,11 @@
 12,
 -4
 ],
-"roof": "dark_tile"
+"roof": "dark_tile",
+"walls": "white_render",
+"seen": "street_view",
+"tudor": true,
+"roof_seen": "brown_tile"
 },
 "w141033772": {
 "roof_rgb": [
@@ -13636,7 +14178,10 @@
 12,
 -4
 ],
-"roof": "brown_tile"
+"roof": "brown_tile",
+"walls": "white_render",
+"seen": "street_view",
+"roof_seen": "brown_tile"
 },
 "w141033786": {
 "roof_rgb": [
@@ -13679,7 +14224,11 @@
 12,
 -4
 ],
-"roof": "dark_tile"
+"roof": "dark_tile",
+"walls": "white_render",
+"seen": "street_view",
+"tudor": true,
+"roof_seen": "brown_tile"
 },
 "w141033789": {
 "roof_rgb": [
@@ -13733,7 +14282,11 @@
 12,
 -4
 ],
-"roof": "slate"
+"roof": "slate",
+"walls": "white_render",
+"seen": "street_view",
+"tudor": true,
+"roof_seen": "brown_tile"
 },
 "w141033793": {
 "roof_rgb": [
@@ -13936,7 +14489,11 @@
 12,
 -4
 ],
-"roof": "dark_tile"
+"roof": "dark_tile",
+"walls": "white_render",
+"seen": "street_view",
+"tudor": true,
+"roof_seen": "brown_tile"
 },
 "w141033808": {
 "roof_rgb": [
@@ -14097,7 +14654,11 @@
 12,
 -4
 ],
-"roof": "dark_tile"
+"roof": "dark_tile",
+"walls": "white_render",
+"seen": "street_view",
+"tudor": true,
+"roof_seen": "brown_tile"
 },
 "w141033827": {
 "roof_rgb": [
@@ -14157,7 +14718,10 @@
 12,
 -4
 ],
-"roof": "dark_tile"
+"roof": "dark_tile",
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "brown_tile"
 },
 "w141033845": {
 "roof_rgb": [
@@ -14270,7 +14834,10 @@
 12,
 -4
 ],
-"roof": "slate"
+"roof": "slate",
+"walls": "buff_brick",
+"seen": "street_view",
+"roof_seen": "slate"
 },
 "w141033864": {
 "roof_rgb": [
@@ -14282,7 +14849,11 @@
 12,
 -4
 ],
-"roof": "dark_tile"
+"roof": "dark_tile",
+"walls": "white_render",
+"seen": "street_view",
+"tudor": true,
+"roof_seen": "brown_tile"
 },
 "w141033865": {
 "roof_rgb": [
@@ -14480,7 +15051,11 @@
 12,
 -4
 ],
-"roof": "slate"
+"roof": "slate",
+"walls": "white_render",
+"seen": "street_view",
+"tudor": true,
+"roof_seen": "brown_tile"
 },
 "w141033882": {
 "roof_rgb": [
@@ -17992,6 +18567,11 @@
 "seen": "street_view",
 "walls": "white_render",
 "tudor": true,
+"roof_seen": "brown_tile"
+},
+"w1453943678": {
+"walls": "red_brick",
+"seen": "street_view",
 "roof_seen": "brown_tile"
 },
 "w1453943679": {
@@ -27908,7 +28488,10 @@
 10,
 12
 ],
-"roof": "dark_tile"
+"roof": "dark_tile",
+"walls": "orange_brick",
+"seen": "street_view",
+"roof_seen": "brown_tile"
 },
 "w151096250": {
 "roof_rgb": [
@@ -28014,7 +28597,10 @@
 12,
 -4
 ],
-"roof": "red_tile"
+"roof": "red_tile",
+"walls": "orange_brick",
+"seen": "street_view",
+"roof_seen": "dark_tile"
 },
 "w151096260": {
 "roof_rgb": [
@@ -28193,7 +28779,10 @@
 10,
 12
 ],
-"roof": "slate"
+"roof": "slate",
+"walls": "orange_brick",
+"seen": "street_view",
+"roof_seen": "brown_tile"
 },
 "w151096284": {
 "roof_rgb": [
@@ -28369,7 +28958,10 @@
 12,
 -4
 ],
-"roof": "dark_tile"
+"roof": "dark_tile",
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "dark_tile"
 },
 "w151096313": {
 "roof_rgb": [
@@ -28393,7 +28985,11 @@
 12,
 -4
 ],
-"roof": "dark_tile"
+"roof": "dark_tile",
+"walls": "buff_brick",
+"seen": "street_view",
+"upper": "tile_hung",
+"roof_seen": "dark_tile"
 },
 "w151096323": {
 "roof_rgb": [
@@ -28435,7 +29031,10 @@
 12,
 -4
 ],
-"roof": "dark_tile"
+"roof": "dark_tile",
+"walls": "orange_brick",
+"seen": "street_view",
+"roof_seen": "dark_tile"
 },
 "w151096328": {
 "roof_rgb": [
@@ -28554,7 +29153,10 @@
 12,
 -4
 ],
-"roof": "dark_tile"
+"roof": "dark_tile",
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "dark_tile"
 },
 "w151096353": {
 "roof_rgb": [
@@ -28635,7 +29237,10 @@
 12,
 -4
 ],
-"roof": "red_tile"
+"roof": "red_tile",
+"walls": "orange_brick",
+"seen": "street_view",
+"roof_seen": "dark_tile"
 },
 "w151096372": {
 "roof_rgb": [
@@ -28689,7 +29294,10 @@
 12,
 -4
 ],
-"roof": "dark_tile"
+"roof": "dark_tile",
+"walls": "buff_brick",
+"seen": "street_view",
+"roof_seen": "dark_tile"
 },
 "w151096383": {
 "roof_rgb": [
@@ -28701,7 +29309,11 @@
 12,
 -4
 ],
-"roof": "dark_tile"
+"roof": "dark_tile",
+"walls": "buff_brick",
+"seen": "street_view",
+"upper": "tile_hung",
+"roof_seen": "dark_tile"
 },
 "w151096387": {
 "roof_rgb": [
@@ -28827,7 +29439,11 @@
 10,
 12
 ],
-"roof": "dark_tile"
+"roof": "dark_tile",
+"walls": "red_brick",
+"seen": "street_view",
+"upper": "white_render",
+"roof_seen": "brown_tile"
 },
 "w151096401": {
 "roof_rgb": [
@@ -29171,7 +29787,10 @@
 12,
 -4
 ],
-"roof": "dark_tile"
+"roof": "dark_tile",
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "dark_tile"
 },
 "w151096427": {
 "roof_rgb": [
@@ -29552,7 +30171,10 @@
 12,
 -4
 ],
-"roof": "brown_tile"
+"roof": "brown_tile",
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "dark_tile"
 },
 "w151096457": {
 "roof_rgb": [
@@ -29834,7 +30456,11 @@
 10,
 12
 ],
-"roof": "brown_tile"
+"roof": "brown_tile",
+"walls": "red_brick",
+"seen": "street_view",
+"upper": "white_render",
+"roof_seen": "brown_tile"
 },
 "w151096486": {
 "roof_rgb": [
@@ -29876,7 +30502,10 @@
 12,
 -4
 ],
-"roof": "dark_tile"
+"roof": "dark_tile",
+"walls": "orange_brick",
+"seen": "street_view",
+"roof_seen": "dark_tile"
 },
 "w151096492": {
 "roof_rgb": [
@@ -30009,7 +30638,10 @@
 10,
 12
 ],
-"roof": "dark_tile"
+"roof": "dark_tile",
+"walls": "orange_brick",
+"seen": "street_view",
+"roof_seen": "brown_tile"
 },
 "w151096510": {
 "roof_rgb": [
@@ -30452,7 +31084,10 @@
 10,
 12
 ],
-"roof": "dark_tile"
+"roof": "dark_tile",
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "brown_tile"
 },
 "w151096558": {
 "roof_rgb": [
@@ -30604,7 +31239,10 @@
 12,
 -4
 ],
-"roof": "slate"
+"roof": "slate",
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "dark_tile"
 },
 "w151096572": {
 "roof_rgb": [
@@ -30674,7 +31312,10 @@
 12,
 -4
 ],
-"roof": "brown_tile"
+"roof": "brown_tile",
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "dark_tile"
 },
 "w151096577": {
 "roof_rgb": [
@@ -30815,7 +31456,10 @@
 10,
 12
 ],
-"roof": "dark_tile"
+"roof": "dark_tile",
+"walls": "orange_brick",
+"seen": "street_view",
+"roof_seen": "brown_tile"
 },
 "w151096591": {
 "roof_rgb": [
@@ -30910,7 +31554,10 @@
 12,
 -4
 ],
-"roof": "red_tile"
+"roof": "red_tile",
+"walls": "orange_brick",
+"seen": "street_view",
+"roof_seen": "dark_tile"
 },
 "w151096601": {
 "roof_rgb": [
@@ -31022,7 +31669,10 @@
 12,
 -4
 ],
-"roof": "red_tile"
+"roof": "red_tile",
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "dark_tile"
 },
 "w151096611": {
 "roof_rgb": [
@@ -34362,7 +35012,10 @@
 12,
 -10
 ],
-"roof": "slate"
+"roof": "slate",
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "dark_tile"
 },
 "w153747724": {
 "roof_rgb": [
@@ -34488,7 +35141,10 @@
 12,
 -10
 ],
-"roof": "brown_tile"
+"roof": "brown_tile",
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "dark_tile"
 },
 "w153747744": {
 "roof_rgb": [
@@ -34539,7 +35195,10 @@
 12,
 -10
 ],
-"roof": "dark_tile"
+"roof": "dark_tile",
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "dark_tile"
 },
 "w153747761": {
 "roof_rgb": [
@@ -34762,7 +35421,10 @@
 12,
 -10
 ],
-"roof": "dark_tile"
+"roof": "dark_tile",
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "dark_tile"
 },
 "w153747816": {
 "roof_rgb": [
@@ -34813,7 +35475,10 @@
 12,
 -10
 ],
-"roof": "slate"
+"roof": "slate",
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "dark_tile"
 },
 "w153747825": {
 "roof_rgb": [
@@ -35172,7 +35837,10 @@
 12,
 -10
 ],
-"roof": "dark_tile"
+"roof": "dark_tile",
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "dark_tile"
 },
 "w155061442": {
 "walls": "red_brick",
@@ -35261,6 +35929,11 @@
 "seen": "street_view",
 "roof_seen": "slate"
 },
+"w155061528": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "brown_tile"
+},
 "w155061529": {
 "walls": "red_brick",
 "seen": "street_view",
@@ -35326,14 +35999,29 @@
 "seen": "street_view",
 "roof_seen": "dark_tile"
 },
+"w155061575": {
+"walls": "white_render",
+"seen": "street_view",
+"roof_seen": "brown_tile"
+},
 "w155061578": {
 "walls": "buff_brick",
 "seen": "street_view",
 "upper": "tile_hung",
 "roof_seen": "dark_tile"
 },
+"w155061580": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "brown_tile"
+},
 "w155061585": {
 "walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "brown_tile"
+},
+"w155061591": {
+"walls": "white_render",
 "seen": "street_view",
 "roof_seen": "brown_tile"
 },
@@ -35364,6 +36052,17 @@
 "seen": "street_view",
 "upper": "tile_hung",
 "roof_seen": "dark_tile"
+},
+"w155061608": {
+"walls": "buff_brick",
+"seen": "street_view",
+"upper": "white_render",
+"roof_seen": "dark_tile"
+},
+"w155061623": {
+"walls": "white_render",
+"seen": "street_view",
+"roof_seen": "brown_tile"
 },
 "w155061625": {
 "seen": "street_view",
@@ -35639,6 +36338,11 @@
 "seen": "street_view",
 "roof_seen": "brown_tile"
 },
+"w155061831": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "brown_tile"
+},
 "w155061834": {
 "walls": "red_brick",
 "seen": "street_view",
@@ -35658,6 +36362,11 @@
 "walls": "buff_brick",
 "seen": "street_view",
 "roof_seen": "dark_tile"
+},
+"w155337204": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "brown_tile"
 },
 "w155337205": {
 "walls": "red_brick",
@@ -35682,6 +36391,11 @@
 "w155337211": {
 "seen": "street_view",
 "walls": "red_brick",
+"roof_seen": "brown_tile"
+},
+"w155337212": {
+"walls": "red_brick",
+"seen": "street_view",
 "roof_seen": "brown_tile"
 },
 "w155337214": {
@@ -35787,6 +36501,11 @@
 "w155337249": {
 "seen": "street_view",
 "walls": "red_brick",
+"roof_seen": "dark_tile"
+},
+"w155337250": {
+"walls": "cream_render",
+"seen": "street_view",
 "roof_seen": "dark_tile"
 },
 "w155337253": {
@@ -41169,7 +41888,11 @@
 12,
 -4
 ],
-"roof": "dark_tile"
+"roof": "dark_tile",
+"walls": "white_render",
+"seen": "street_view",
+"tudor": true,
+"roof_seen": "brown_tile"
 },
 "w327155346": {
 "roof_rgb": [
@@ -41272,7 +41995,11 @@
 12,
 -4
 ],
-"roof": "brown_tile"
+"roof": "brown_tile",
+"walls": "white_render",
+"seen": "street_view",
+"tudor": true,
+"roof_seen": "brown_tile"
 },
 "w327155353": {
 "roof": "slate",
@@ -41929,7 +42656,11 @@
 12,
 -4
 ],
-"roof": "dark_tile"
+"roof": "dark_tile",
+"walls": "white_render",
+"seen": "street_view",
+"tudor": true,
+"roof_seen": "brown_tile"
 },
 "w327155396": {
 "roof_rgb": [
@@ -43055,8 +43786,146 @@
 "quoins": "buff",
 "roof_seen": "slate"
 },
+"w552927106": {
+"walls": "white_render",
+"seen": "street_view",
+"roof_seen": "slate"
+},
+"w552927107": {
+"walls": "white_render",
+"seen": "street_view",
+"roof_seen": "slate"
+},
+"w552927109": {
+"walls": "red_brick",
+"seen": "street_view",
+"quoins": "buff",
+"roof_seen": "slate"
+},
+"w552927110": {
+"walls": "red_brick",
+"seen": "street_view",
+"quoins": "buff",
+"roof_seen": "slate"
+},
+"w552927111": {
+"walls": "red_brick",
+"seen": "street_view",
+"quoins": "buff",
+"roof_seen": "slate"
+},
+"w552927112": {
+"walls": "red_brick",
+"seen": "street_view",
+"quoins": "buff",
+"roof_seen": "slate"
+},
 "w552927113": {
 "walls": "white_render",
+"seen": "street_view",
+"roof_seen": "slate"
+},
+"w552927115": {
+"walls": "red_brick",
+"seen": "street_view",
+"quoins": "buff",
+"roof_seen": "slate"
+},
+"w552927116": {
+"walls": "red_brick",
+"seen": "street_view",
+"quoins": "buff",
+"roof_seen": "slate"
+},
+"w552927117": {
+"walls": "red_brick",
+"seen": "street_view",
+"quoins": "buff",
+"roof_seen": "slate"
+},
+"w552927118": {
+"walls": "red_brick",
+"seen": "street_view",
+"quoins": "buff",
+"roof_seen": "slate"
+},
+"w552927119": {
+"walls": "red_brick",
+"seen": "street_view",
+"quoins": "buff",
+"roof_seen": "slate"
+},
+"w552927120": {
+"walls": "red_brick",
+"seen": "street_view",
+"quoins": "buff",
+"roof_seen": "slate"
+},
+"w552927121": {
+"walls": "red_brick",
+"seen": "street_view",
+"quoins": "buff",
+"roof_seen": "slate"
+},
+"w552927123": {
+"walls": "red_brick",
+"seen": "street_view",
+"tudor": true,
+"roof_seen": "slate"
+},
+"w552927132": {
+"walls": "cream_render",
+"seen": "street_view",
+"roof_seen": "brown_tile"
+},
+"w552927133": {
+"walls": "red_brick",
+"seen": "street_view",
+"upper": "cream_render",
+"roof_seen": "brown_tile"
+},
+"w552927135": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "slate"
+},
+"w552927136": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "slate"
+},
+"w552927137": {
+"walls": "cream_render",
+"seen": "street_view",
+"roof_seen": "slate"
+},
+"w552927138": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "slate"
+},
+"w552927139": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "slate"
+},
+"w552927140": {
+"walls": "cream_render",
+"seen": "street_view",
+"roof_seen": "slate"
+},
+"w552927141": {
+"walls": "white_render",
+"seen": "street_view",
+"roof_seen": "slate"
+},
+"w552927142": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "slate"
+},
+"w552927143": {
+"walls": "red_brick",
 "seen": "street_view",
 "roof_seen": "slate"
 },
@@ -43354,6 +44223,18 @@
 "roof_seen": "slate"
 },
 "w553054572": {
+"walls": "red_brick",
+"seen": "street_view",
+"quoins": "buff",
+"roof_seen": "slate"
+},
+"w562069740": {
+"walls": "red_brick",
+"seen": "street_view",
+"quoins": "buff",
+"roof_seen": "slate"
+},
+"w562069741": {
 "walls": "red_brick",
 "seen": "street_view",
 "quoins": "buff",
@@ -44327,6 +45208,59 @@
 "seen": "street_view",
 "roof_seen": "dark_tile"
 },
+"w564009800": {
+"walls": "red_brick",
+"seen": "street_view",
+"upper": "cream_render",
+"roof_seen": "slate"
+},
+"w564009803": {
+"walls": "red_brick",
+"seen": "street_view",
+"upper": "pebbledash",
+"roof_seen": "slate"
+},
+"w564009806": {
+"walls": "red_brick",
+"seen": "street_view",
+"upper": "pebbledash",
+"roof_seen": "slate"
+},
+"w564009813": {
+"walls": "red_brick",
+"seen": "street_view",
+"upper": "cream_render",
+"roof_seen": "slate"
+},
+"w564009816": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "slate"
+},
+"w564009820": {
+"walls": "red_brick",
+"seen": "street_view",
+"upper": "white_render",
+"roof_seen": "slate"
+},
+"w564009823": {
+"walls": "red_brick",
+"seen": "street_view",
+"upper": "white_render",
+"roof_seen": "slate"
+},
+"w564009827": {
+"walls": "red_brick",
+"seen": "street_view",
+"upper": "white_render",
+"roof_seen": "slate"
+},
+"w564009831": {
+"walls": "red_brick",
+"seen": "street_view",
+"upper": "pebbledash",
+"roof_seen": "slate"
+},
 "w564039493": {
 "seen": "street_view",
 "walls": "red_brick"
@@ -45098,6 +46032,16 @@
 "seen": "street_view",
 "roof_seen": "brown_tile"
 },
+"w952680776": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "slate"
+},
+"w952680777": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "slate"
+},
 "w957353571": {
 "walls": "red_brick",
 "seen": "street_view",
@@ -45111,6 +46055,16 @@
 "upper": "white_render",
 "tudor": true,
 "roof_seen": "brown_tile"
+},
+"w965184519": {
+"walls": "red_brick",
+"seen": "street_view",
+"roof_seen": "brown_tile"
+},
+"w965184520": {
+"walls": "white_render",
+"seen": "street_view",
+"roof_seen": "slate"
 },
 "w965184522": {
 "walls": "buff_brick",

@@ -622,3 +622,9 @@ Pushed 643d1ae, uploaded the rebuilt world to release v0.1 (43 MB), and swapped 
 - Washington Road's Victorian terraces carry their buff diamond diaper as buff dressings; Valentine Crescent's 1930s semis got rendered upper floors and one mock-tudor pair; Church Road's shop parade is red brick and slate.
 - The Fairway and James Braid Drive are new builds Street View hasn't reached yet: left as they were.
 - 3,634 homes now from Street View. Build clean: walls_seen 4082, walls_from_partner 451; road drops 0, shops 157/158, doors 1 one-way, glass 1 fault (all unchanged).
+
+### Rhine Close, Mill Road, Lower Henley Road, Coldicutt Street, Wolsey Road, Kingfisher Place, Ilkley Road, Hadleigh Rise, Darell Road, Ardler Road, Wrenfield Drive, St Barnabas Road, Send Road, Rhigos, Glyncastle house by house
+- Street View, one home at a time (196): Rhine 20, Mill Road 15, Lower Henley 29, Coldicutt 16, Wolsey 16, Kingfisher 2, Ilkley 13, Hadleigh 17, Darell 1, Ardler 16, Wrenfield 10, St Barnabas 10, Send 10, Rhigos 6, Glyncastle 15.
+- Ilkley Road is mostly mock-tudor; Lower Henley Road's council semis are red brick and red tile, some with rendered upper floors; Coldicutt Street keeps its buff dressings.
+- Thin coverage: Kingfisher Place's views mostly failed to load, Darell Road is a private road, St Barnabas Road is mostly hedges; Bridge Street is shopfronts only (left to the shop pass).
+- 3,830 homes now from Street View. Build clean; road drops 0, shops 157/158, doors 1 one-way, glass 1 fault (all unchanged).
