@@ -732,3 +732,9 @@ Walked Church Street, Prospect Street, Bridge Street and lower Church Road in ga
 - The classifier was tuned on Albert Road houses, not checked on shop roofs.
 - Leftovers looked at and left: the glass fault is one diagonal oak fence post in the countryside (4000,80,1748); the one-way door (3345,40,3377) is a door of a tiny building that opens onto its neighbour's brick wall.
 - Checks: roads 0 drops, shops 167/167, doors 1 one-way, glass 1 fault.
+
+### Big buildings' roofs capped at 5 m (2026-12-14)
+- Chasing the Prospect Street / Church Street junction mismatch (Street View: a 4-storey brick block with dormers and an archway): the LiDAR has 13 m over w162472511 (retail, layer 1, 659 cells) but it was built as 2-storey walls under an 8 m hipped roof. Its eaves read low from the open ground and archway inside the outline.
+- Rule: a big non-landmark building's roof rises at most 5 m; the walls go up to meet it. 54 buildings had roofs over 5 m, 20 of them big (flats, offices, shops): those now get 3-4 storeys of walls. Landmarks (churches, schools) keep theirs.
+- Not settled: which building is the white balconied block the game shows on the left of that view; the Street View spot is 10-20 m off, so I didn't change any looks from it.
+- Checks: roads 0 drops, shops 167/167, doors 1 one-way, glass 1 fault.

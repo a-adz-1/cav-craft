@@ -643,6 +643,10 @@ def prepare(G, P, layers, lidar, buildings):
         h = zlib.crc32(b["id"].encode())
         st = styles.get(streets.get(b["id"].lstrip("wr"), ""), None) or styles.get(streets.get(b["id"], ""), None)
         big = kind not in HOUSE_KINDS or inside.sum() > 400 or "part" in b
+        if big and not lm and rkind != "flat" and ridge - eave > 5:
+            # a big building's eaves read low where open ground or an archway is inside its outline: no roof
+            # here rises more than 5 m, so the walls go up to meet it (a 4-storey block, not 2 under a spire)
+            eave = ridge - 5
         if st is None:
             st = DEFAULT_STYLE if not big else {"walls": ["concrete", "red_brick", "buff_brick", "white_render"],
                                                   "roof": ["flat"], "tudor": 0}
