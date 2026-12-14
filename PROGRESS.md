@@ -773,3 +773,13 @@ Walked Church Street, Prospect Street, Bridge Street and lower Church Road in ga
   get it too: Rectory Road 1-17 ridge 8.1 -> 10.1 m over 5.6 m eaves.
 - Checks unchanged: roads 0, shops 167/167, doors 1 (known), glass 1 (known).
 - Capped-roof photo tour and the other areas' tours wait: the user's Minecraft is open, so no game shots.
+
+### Capped-roof tour and the outer areas: semis no longer read as bungalows (2026-12-14)
+- Photo tour of the 18 big non-landmark buildings whose roofs were capped at 5 m: all even pitched roofs, no lumps
+  (2 views blocked by trees). Nothing to change.
+- Toured 10 Street View spots each in Lower Caversham, Hemdean/St Anne's, Emmer Green, Caversham Park and the low
+  area (pairs kept local). The clear systematic fault: 1930s-70s two-storey semis built as bungalows (Onslow
+  Gardens). Their fitted ridge was 6.5-7 m, just under the 7 m two-storey cutoff, so the walls stayed 2.5 m.
+  The cutoff is now 6.3 m (bungalow ridges stop near 6 m): low-eave houses 2508 -> 1201 of 8366; Onslow Gardens
+  reshot as two-storey semis.
+- Checks: roads 0, shops 167/167, doors 1 (known), glass 1 (known).

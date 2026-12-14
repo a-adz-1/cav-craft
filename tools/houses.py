@@ -72,7 +72,7 @@ def fit_roof(rel, inside, edge, attached=None, force=None, ridge_pct=95, low=Fal
         ridge = min(ridge, 13.0 if vals.size <= 300 else 99.0, max(eave, 5.6) + max(float(d_in.max()) - 0.5, 1.0))
     # a house with a real upstairs has eaves at 4.5 m or more; only low ridges (bungalows) sit lower
     raw = min(eave, ridge)
-    eave = max(5.6 if ridge >= 7 and not low else 2.5, raw)   # two storeys: walls to y+6
+    eave = max(5.6 if ridge >= 6.3 and not low else 2.5, raw)   # two storeys: walls to y+6 (bungalow ridges stop near 6 m)
     if force is None and not low and (vals.size <= 400 or house):   # house: a long terrace row too
         # Minecraft storeys are taller than real ones: when the walls go up to fit two, the roof goes up with
         # them, so it keeps the pitch the LiDAR shows instead of being squashed flat
