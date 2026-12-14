@@ -764,3 +764,12 @@ Walked Church Street, Prospect Street, Bridge Street and lower Church Road in ga
   slabs stay.
 - Checks: roads 0 drops, shops 167/167, doors 1 one-way (known), glass 1 (known).
 - Not checked in pictures: the taller roofs and the parade fronts (the user's Minecraft opened mid-shoot).
+
+### Centre tour: terrace rows keep their roof pitch too (2026-12-14)
+- Toured 12 centre Street View spots (Prospect St, Short St, Wolsey Rd, Waller Ct, Rufus Isaacs Rd, South St,
+  Elliotts Way, Cromwell Rd, Tamesis Pl, Rectory Rd, St Stephens Cl, Cardinal Cl); pairs kept local.
+- Victorian terraces still looked low-roofed: the ridge lift skipped buildings over 400 cells, which is most single
+  OSM terrace rows. House kinds up to 1500 cells (not "yes" or "residential", which are often flats or sheds) now
+  get it too: Rectory Road 1-17 ridge 8.1 -> 10.1 m over 5.6 m eaves.
+- Checks unchanged: roads 0, shops 167/167, doors 1 (known), glass 1 (known).
+- Capped-roof photo tour and the other areas' tours wait: the user's Minecraft is open, so no game shots.

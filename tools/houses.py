@@ -49,7 +49,7 @@ DEFAULT_STYLE = {"walls": ["red_brick", "red_brick", "white_render", "pebbledash
                  "roof": ["dark_tile", "slate", "brown_tile"], "tudor": 0.0}
 
 
-def fit_roof(rel, inside, edge, attached=None, force=None, ridge_pct=95, low=False):
+def fit_roof(rel, inside, edge, attached=None, force=None, ridge_pct=95, low=False, house=False):
     """rel: DSM - floor (m) over the building's crop; returns (kind, eave, ridge, dist field).
     low: single-storey outbuildings (garages, sheds), which the DSM often confuses with trees over them."""
     vals = rel[inside]
@@ -73,7 +73,7 @@ def fit_roof(rel, inside, edge, attached=None, force=None, ridge_pct=95, low=Fal
     # a house with a real upstairs has eaves at 4.5 m or more; only low ridges (bungalows) sit lower
     raw = min(eave, ridge)
     eave = max(5.6 if ridge >= 7 and not low else 2.5, raw)   # two storeys: walls to y+6
-    if force is None and not low and vals.size <= 400:
+    if force is None and not low and (vals.size <= 400 or house):   # house: a long terrace row too
         # Minecraft storeys are taller than real ones: when the walls go up to fit two, the roof goes up with
         # them, so it keeps the pitch the LiDAR shows instead of being squashed flat
         ridge += min(eave - raw, 2.0)
@@ -637,7 +637,8 @@ def prepare(G, P, layers, lidar, buildings):
             d = fit_roof(rel, inside, edge, attached, force=rkind)[3] if rkind != "flat" else np.zeros_like(rel)
         else:
             rkind, eave, ridge, d = fit_roof(rel, inside, edge, attached,
-                                             low=kind in ("garage", "garages", "shed", "hut", "carport", "service"))
+                                             low=kind in ("garage", "garages", "shed", "hut", "carport", "service"),
+                                             house=kind in HOUSE_KINDS - {"yes", "residential"} and inside.sum() <= 1500)
         small_shop = kind in ("retail", "commercial") and inside.sum() <= 400
         if small_shop and not lm and rkind == "flat" and ridge - eave >= 2.5:
             # a high street shop whose LiDAR rises 2.5 m+ has a pitched front range (a flat back extension
