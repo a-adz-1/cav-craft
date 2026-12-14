@@ -596,3 +596,8 @@ Pushed 643d1ae, uploaded the rebuilt world to release v0.1 (43 MB), and swapped 
 - Corner dressings now accept `buff` (sandstone), the same as `cream`.
 - 2029 homes now carry a seen look; the build counts 2260 walls from sight and 234 hidden halves.
   The checks are unchanged.
+
+### 2026-12-14 — Gosbrook Road, Henley Road and Mayfield Drive house by house
+- Street View, house by house: Gosbrook Road 169 homes (Victorian red-brick and buff-quoined grey-brick terraces, rendered cottages, flint-faced pairs), Henley Road 110 (1930s brick-and-render semis, tudor gables, big Edwardian red-brick villas), Mayfield Drive 136 (brick ground floor, white or cream render above, brown tile).
+- Blurred homes left alone. docs/house_looks.json now has 2444 Street View homes.
+- Build: walls_seen 2721, walls_from_partner 280, no Traceback. Road 0 drops, shops 157/158 fine, doors 1 one-way, glass 1 fault (all unchanged).
