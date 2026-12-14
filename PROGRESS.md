@@ -644,3 +644,8 @@ Pushed 643d1ae, uploaded the rebuilt world to release v0.1 (43 MB), and swapped 
 - Recorded from Street View: Brackstone Close, Cromwell Road, Elmleigh Court, Westfield Road, Cawsam Gardens, Pembroke Place, Fishers Cottages, Marchwood Avenue, Douglas Road, Briar Close, Southdown Road, Kildare Gardens, Church Street (timber-framed cottages), Grass Hill (mostly hidden), Tylorstown, The Rise, Lowfield Road, Marsack Street: 188 homes.
 - Skipped: Lady Jane Court, Eagle Way, Fox Crescent, Sheldon Rise, Michael King Way (views never loaded); blurred homes left as they were.
 - Homes styled from Street View: 4,384. Build 46,967 chunks, no Traceback; roads 0 drops, shops 157/158 fine, doors 1 one-way, glass 1 fault (all unchanged).
+
+### Batch 20: twenty-eight more streets house by house (Symeon Place to Piggotts Road)
+- Recorded from Street View: Symeon Place, Mapledene, Balliol Road, The Mount, Blaenavon, Mardy, Raglan Gardens, Fallowfield Close, Onslow Gardens, Gifford Close, Champion Road, Anglefield Road (council semis, orange tile), Dovedale Close, Bramblings, Oak Grove, Banbury Gardens, Hawthorne Road, Brooklyn Drive, Talbot Close, Montague Street, High Meadow, Blossom Road, Cardinal Close, Valley Close, Buckingham Gate, Grove Mews, Piggotts Road: 206 homes.
+- Skipped: Saunders Drive and Jono View (views never loaded), Chiltern Heights and Barnes Road (trees only), Promenade Road and Tamesis Place (no views).
+- Homes styled from Street View: 4,590. Build 46,967 chunks, no Traceback; roads 0 drops, shops 157/158 fine, doors 1 one-way, glass 1 fault (all unchanged).
