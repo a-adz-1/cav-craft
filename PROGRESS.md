@@ -841,3 +841,8 @@ Walked Church Street, Prospect Street, Bridge Street and lower Church Road in ga
 - garden_life: a house's shed went at its garden's single furthest cell, which nearly always crossed into the next plot, so only 132 were built. Now it takes the furthest spot where the whole 3x3 and its doorstep are the same garden's level grass, and only in back gardens with 150 m2+ of lawn (so a small terrace garden isn't swallowed by one): 1372 sheds.
 - Sheds go into keep_clear (no tree trunk inside or on the doorstep) and a new G["shed_xz"], which OSM barrier fences skip (their lines are approximate; a fence ran across some shed doors).
 - Checks as before: roads 0 drops, shops 167/167, doors 1 one-way, glass 1 fault.
+
+### Back-garden fences join up (2026-12-15)
+- garden_fences: boundaries running diagonally only met at corners, so the fence was a dotted line of lone posts. Each diagonal step now gets one filler block (on level grass, not on anything else), and a post still standing alone is dropped. Lone fence/pane poles across the world: 68k -> 37.6k.
+- Checked the new patios, borders and sheds at ground level from inside four back gardens: patio strip, flowers along fences, sheds at the far end.
+- Checks: roads 0 drops, shops 167/167, doors 1 one-way; glass 3 faults (was 1): two garden fence arms point at a cell later covered by tall grass (2 of 212k fence blocks), left.

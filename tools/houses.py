@@ -1512,6 +1512,18 @@ def garden_fences(G, P, bid, surface, buildings, d, iz, ix, road, front=()):
         if k not in blocks:
             fence[k] = True
     fence.update(front)                      # front and side fences as one set, so they join where they meet
+    # a boundary running diagonally only touches at corners: fill one cell of each step so the fence joins up,
+    # then drop posts still standing alone
+    for (x, y, z) in list(fence):
+        for dx, dz in ((1, 1), (1, -1), (-1, 1), (-1, -1)):
+            if (x + dx, y, z + dz) in fence and (x + dx, y, z) not in fence and (x, y, z + dz) not in fence:
+                for fx, fz in ((x + dx, z), (x, z + dz)):
+                    k = (fx, int(ground[fz, fx]) + 1, fz)
+                    if k[1] == y and (surface[fz, fx] == 1) and not bid[fz, fx] and k not in blocks:
+                        fence[k] = True
+                        break
+    fence = {k: v for k, v in fence.items()
+             if any((k[0] + dx, k[1], k[2] + dz) in fence for dx, dz in DIRS.values())}
     for k, v in connect(fence, "spruce_fence", P, wall=False).items():
         blocks[k] = v
     print("garden fence blocks:", len(fence))
