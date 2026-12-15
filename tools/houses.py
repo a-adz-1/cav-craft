@@ -204,6 +204,21 @@ def church_dress(P, blocks, inside, edge, x0, z0, fl, ground, bidcrop):
                 blocks.setdefault((x0 + x, int(ground[z, x]) + dy, z0 + z), P("light", level=15))
 
 
+def bedside(P, blocks, ok, taken, x0, z0, y, a, c, fa, fc, dx, dz, rug):
+    """Beside a bed's head: a bedside cupboard with a lit candle; past its foot: a rug."""
+    for s_ in (1, -1):
+        ba, bc = a + dx * s_, c + dz * s_                   # sideways along the wall
+        if ok(ba, bc):
+            blocks.setdefault((x0 + bc, y, z0 + ba), P("barrel", facing="up", open="false"))
+            blocks.setdefault((x0 + bc, y + 1, z0 + ba), P("white_candle", candles="1", lit="true"))
+            taken.add((ba, bc))
+            break
+    for ra, rc in ((fa - dz, fc - dx), (fa + dx, fc + dz), (fa - dx, fc - dz)):
+        if ok(ra, rc):
+            blocks.setdefault((x0 + rc, y, z0 + ra), P(rug))
+            taken.add((ra, rc))
+
+
 def rooms(P, blocks, inner, edge, x0, z0, fl, ey, keep, hall, h, up=3):
     """Splits a house into a front room and a back room on each floor: a plastered wall across the middle
     of the long side with a doorway, kept off the stairs and the hall. The front (door side) is a lounge
@@ -301,6 +316,7 @@ def lounge(P, blocks, inner, edge, x0, z0, fl, ey, keep, h, up):
             blocks.setdefault((x0 + c, fl + 1 + up, z0 + a), P(colour + "_bed", facing=name, part="head", occupied="false"))
             blocks.setdefault((x0 + fc, fl + 1 + up, z0 + fa), P(colour + "_bed", facing=name, part="foot", occupied="false"))
             taken |= {(a, c), (fa, fc)}
+            bedside(P, blocks, ok, taken, x0, z0, fl + 1 + up, a, c, fa, fc, dx, dz, colour + "_carpet")
             break
     for a, c in wallside:
         if (a, c) not in taken:
@@ -309,7 +325,7 @@ def lounge(P, blocks, inner, edge, x0, z0, fl, ey, keep, h, up):
             blocks.setdefault((x0 + c, fl + 2 + up, z0 + a), P("barrel", facing=OPP[name], open="false"))
             taken.add((a, c))
             break
-    if free and ey - fl >= 7:
+    if free and ey - fl >= 6:
         a, c = free[len(free) // 2]
         blocks.setdefault((x0 + c, fl + 2 + up, z0 + a), P("lantern", hanging="true"))
 
@@ -368,6 +384,8 @@ def furnish(P, blocks, inner, edge, x0, z0, fl, ey, stair_cells, h, up=3):
             blocks.setdefault((x0 + c, fl + 1 + up, z0 + a), P(colour + "_bed", facing=name, part="head", occupied="false"))
             blocks.setdefault((x0 + fc, fl + 1 + up, z0 + fa), P(colour + "_bed", facing=name, part="foot", occupied="false"))
             taken |= {(a, c), (fa, fc)}
+            if up:
+                bedside(P, blocks, ok, taken, x0, z0, fl + 1 + up, a, c, fa, fc, dx, dz, colour + "_carpet")
             break
     for a, c in wallside:
         if (a, c) not in taken:
@@ -379,7 +397,7 @@ def furnish(P, blocks, inner, edge, x0, z0, fl, ey, stair_cells, h, up=3):
     if rest:
         a, c = rest[len(rest) // 2]
         blocks.setdefault((x0 + c, fl + 2, z0 + a), P("lantern", hanging="true"))
-        if up and ey - fl >= 7:
+        if up and ey - fl >= 6:
             blocks.setdefault((x0 + c, fl + 5, z0 + a), P("lantern", hanging="true"))
 
 

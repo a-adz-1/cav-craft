@@ -853,3 +853,4 @@ Walked Church Street, Prospect Street, Bridge Street and lower Church Road in ga
 - Bungalows (walls under 5 m) were left empty: now furnished on the ground floor (984), bed and all.
 - Furnishing now waits until the front door is placed, so the hall inside it and the cell past it stay clear.
 - Checks as before: roads 0 drops, shops 167/167, doors 1 one-way, glass 3 faults. Photographed a terrace, a detached house and a bungalow from inside (rooms, doorway, sofa/rug, bookcase, dining table, lights); upstairs not photographed.
+- Looked upstairs (terrace and detached, 2026-12-15): bedrooms were bare and dark, as the upstairs light needed walls of 7 m+ (nearly all are 5.6 -> ey = fl + 6). Now every upstairs gets a ceiling light, and each bed a bedside cupboard (barrel) with a lit candle beside its head and a rug past its foot. Narrow terraces stay one room per floor (the stairs fill the middle). Checks as before.
