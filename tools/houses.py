@@ -1610,12 +1610,16 @@ def front_paths(G, surface, bid):
         steps = int(max(abs(tz - z), abs(tx - x)))
         if steps > 20:
             continue
+        pz, px = z, x
         for k in range(steps + 1):
             cz = int(round(z + (tz - z) * k / max(steps, 1)))
             cx = int(round(x + (tx - x) * k / max(steps, 1)))
             if bid[cz, cx] or surface[cz, cx] not in (1, 9):
                 break
             surface[cz, cx] = 9   # "paved": a front path, not pavement (front walls follow pavements only)
+            if cz != pz and cx != px and not bid[pz, cx] and surface[pz, cx] == 1:
+                surface[pz, cx] = 9   # a slanting path joins edge to edge, not only at the corners
+            pz, px = cz, cx
         n += 1
         # driveway: 3 wide, parallel to the path, 4 m to one side, across the front garden (track = gravel)
         if steps < 3:

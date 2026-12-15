@@ -888,3 +888,7 @@ Walked Church Street, Prospect Street, Bridge Street and lower Church Road in ga
 - Raised views showed pale squares and holes in some low hipped roofs: the upstairs of a two-storey house whose roof comes down to the first floor. Upstairs furniture (the dividing wall, cupboards, candles) took the place of roof tiles where the slope met it, and the stairwell was cleared to 5 blocks above the floor, through the roof.
 - Furniture a house's rooms() adds at or above the roof line over its cell is dropped (a bed's other half with it): 278 blocks. The stairwell and landing are cleared only up to just under the roof.
 - Builds ran slow (about 18 minutes) while the machine was busy; checks: roads 0 drops, shops 167/167, doors 1 one-way, glass 1 fault.
+
+- Front paths that slant to the road now pave the corner block at each step, so they join edge to edge instead of
+  reading as a dotted line of single blocks across the lawn. Checks: roads 0 drops, shops 167/167, doors 1 known,
+  glass 1 known.
