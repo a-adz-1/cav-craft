@@ -704,6 +704,8 @@ def prepare(G, P, layers, lidar, buildings):
             rname = "flat" if big or lm else "felt"
         elif rname == "flat":
             rname = "slate"
+        if ROOFS[rname][0] == WALLS.get(wname):    # same block as the walls: the roof would vanish into them
+            rname = {"red_tile": "clay_tile", "clay_tile": "red_tile", "brown_tile": "dark_tile"}.get(rname, rname)
         full, stair, slab = ROOFS[rname]
         if ROOFLOG is not None:
             ROOFLOG.write(f"{b['id']}\t{kind}\t{int(inside.sum())}\t{big}\t{rkind}\t{rname}\t{eave:.1f}\t{ridge:.1f}\t{bool(lk)}\t{c_ in group_roof}\t{i in shared}\t{fl:.1f}\n")

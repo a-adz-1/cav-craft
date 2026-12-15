@@ -826,3 +826,8 @@ Walked Church Street, Prospect Street, Bridge Street and lower Church Road in ga
 - shared_roofs: a row joined a step at a time down a hill (floors more than 1 m apart) now shares its heights above each house's own floor, not one level roof line; the top houses had been left with bungalow walls (e.g. a 12-house row of semis rising 5 m).
 - fit_roof: lifting a low reading to 2.5 m bungalow walls no longer raises the ridge too; only an added storey does. 118 bungalows had 5-6 m tall roofs on 3-block walls; now 1.
 - Roof log gains "shared" and floor columns. Houses with two-storey LiDAR but walls under 4 m: 35 -> 28, mostly ridges near 6.2 m (chalet bungalows, left). Checks: roads 0 drops / 0 full-block jumps, shops 167/167, doors 1 one-way, glass 1 fault, as before.
+
+### Roofs no longer the same block as their walls (2026-12-15)
+- Red tile roofs were bricks (same as red brick walls), brown tile mud bricks (same as buff brick), clay tile granite (same as orange brick): the roof vanished into the walls. Where the roof block would equal the wall block it now swaps to the nearest other tile (red <-> clay, brown -> dark). 617 roofs changed: 220 red tile on red brick -> clay (granite), 397 brown tile on buff brick -> dark tile.
+- The dark wood beside some upper windows is the mock-Tudor beams (white render + dark oak), left as is.
+- Checks as before: roads 0 drops, shops 167/167, doors 1 one-way, glass 1 fault.
