@@ -795,6 +795,8 @@ def barriers(G, P):
             if len(set(run)) < 3:     # a scrap left between two gaps: a lone post, not a fence
                 continue
             for x, z in run:
+                if (x, z) in G.get("shed_xz", ()):
+                    continue                     # a garden shed stands there (OSM garden fences are approximate)
                 g = int(G["ground"][z, x])
                 for dy in range(1, height + 1):
                     if blk in conn:

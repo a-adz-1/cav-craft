@@ -836,3 +836,8 @@ Walked Church Street, Prospect Street, Bridge Street and lower Church Road in ga
 - garden_life: a polished andesite patio on the grass within 2 m of each house's back wall (85k blocks), and flower/shrub borders along the fences between back gardens (210k border cells, ~30% flowers, ~15% azalea shrubs; no lilacs so nothing tops a fence). Borders are placed after the sheds and skip shed doorsteps (a first try left 12 shed doors blocked by a shrub).
 - The lanes' ragged look was checked: diagonal service roads are the right width (6-7 cells per row for 4 m), the zig-zag is the block grid; left.
 - Checks as before: roads 0 drops / 0 full-block jumps, shops 167/167, doors 1 one-way, glass 1 fault.
+
+### Sheds that fit, in big gardens only (2026-12-15)
+- garden_life: a house's shed went at its garden's single furthest cell, which nearly always crossed into the next plot, so only 132 were built. Now it takes the furthest spot where the whole 3x3 and its doorstep are the same garden's level grass, and only in back gardens with 150 m2+ of lawn (so a small terrace garden isn't swallowed by one): 1372 sheds.
+- Sheds go into keep_clear (no tree trunk inside or on the doorstep) and a new G["shed_xz"], which OSM barrier fences skip (their lines are approximate; a fence ran across some shed doors).
+- Checks as before: roads 0 drops, shops 167/167, doors 1 one-way, glass 1 fault.

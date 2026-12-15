@@ -1554,14 +1554,23 @@ def garden_life(G, P, bid, surface, buildings, d, iz, ix, road, house, droad):
     # sheds: for each house, the back-garden cell furthest from the road (within 25 m) gets a 3x2 shed
     back = grass & (droad > droad[iz, ix] + 6) & (d >= 8) & (d <= 25)
     owner = np.where(back, bid[iz, ix], 0)
-    idx = ndimage.maximum_position(np.where(back, d, 0), owner, index=np.arange(1, len(buildings)))
+    # a spot where the whole 3x3 is this garden's level grass, with the door's step (2 north of the middle) too
+    gi = ground.astype(np.int32)
+    fit = (ndimage.minimum_filter(owner, 3) == ndimage.maximum_filter(owner, 3)) & (owner > 0) \
+        & (ndimage.minimum_filter(gi, 3) == ndimage.maximum_filter(gi, 3))
+    fit[2:] &= (owner[:-2] == owner[2:]) & (gi[:-2] == gi[2:])
+    fit[:2] = False
+    centre = ndimage.maximum_position(np.where(fit, d, 0), np.where(fit, owner, 0), index=np.arange(1, len(buildings)))
+    idx = [(zc - 1, xc - 1) for zc, xc in centre]                 # the shed's north-west corner
+    # only big back gardens: a 3x3 shed would swallow a small terrace garden
+    room = ndimage.sum(back, owner, index=np.arange(1, len(buildings)))
     wall, roof = P("spruce_planks"), P("dark_oak_slab", type="bottom")
     ns = 0
     for i, pos in enumerate(idx, start=1):
-        if not house[i] or (i * 2654435761) % 10 >= 6:
+        if not house[i] or (i * 2654435761) % 10 >= 6 or room[i - 1] < 150:
             continue
         z, x = pos
-        if not back[z, x]:
+        if not fit[z + 1, x + 1]:
             continue
         g = int(ground[z, x])
         # 3x3 with a room in the middle, the door in the middle of the north wall, so you go in, not round it
@@ -1580,7 +1589,8 @@ def garden_life(G, P, bid, surface, buildings, d, iz, ix, road, house, droad):
         blocks[(x + 1, g, z + 1)] = P("spruce_planks")                 # a wooden floor
         blocks[(x + 1, g + 1, z)] = P("spruce_door", facing="south", half="lower", hinge="left", open="false")
         blocks[(x + 1, g + 2, z)] = P("spruce_door", facing="south", half="upper", hinge="left", open="false")
-        G.setdefault("keep_clear", []).append((fx, fz))           # no tree trunk on the shed's doorstep
+        G.setdefault("keep_clear", []).extend([(fx, fz), (x + 1, z + 1)])   # no tree trunk in it or on its doorstep
+        G.setdefault("shed_xz", set()).update([(b, a) for a, b in cells] + [(fx, fz)])   # nor a mapped fence
         ns += 1
     print(f"front-garden flowers: {nf}, sheds: {ns}")
     # (after the sheds, so a flower never takes a shed's doorstep)
