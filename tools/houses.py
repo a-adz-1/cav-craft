@@ -1290,6 +1290,7 @@ def prepare(G, P, layers, lidar, buildings):
                                 G.setdefault("doorstep_blocks", {})[(X - dx, y, Z - dz)] = P("air")
                         G.setdefault("doorsteps", []).append((X + dx, fl, Z + dz))
                         G.setdefault("door_xz", set()).add((X + dx, Z + dz))
+                        G.setdefault("front_doors", []).append((X, Z, dx, dz))
                         doorstep(P, blocks, G, X, Z, dx, dz, fl, name)
                         # porch canopy over the door: a slab hood on brackets (Victorian/Edwardian), a tiled
                         # lean-to porch (1930s), a flat timber canopy (1960s)
@@ -1438,6 +1439,16 @@ def prepare(G, P, layers, lidar, buildings):
     stair &= sum(np.roll(np.roll(stair, s, 0), t, 1) for s in (1, -1) for t in (1, -1)) > 0   # steps touch corner to corner
     outer = outer | stair
     winok = winok | (stair & (xx % 3 == 1))
+    # a narrow front (the gable end to the street) can fall between the grid's windows and be all door:
+    # a window two cells either side of a front door with none near it
+    for X, Z, dx, dz in G.get("front_doors", []):
+        along = [(Z + dx * k, X + dz * k) for k in (-4, -3, -2, 2, 3, 4)]   # the door's own cell doesn't count
+        along = [(a, c) for a, c in along if 0 <= a < bid.shape[0] and 0 <= c < bid.shape[1] and bid[a, c] == bid[Z, X]]
+        if not any(winok[a, c] and outer[a, c] for a, c in along):
+            for k in (-2, 2):
+                a, c = Z + dx * k, X + dz * k
+                if 0 <= a < bid.shape[0] and 0 <= c < bid.shape[1] and outer[a, c]:
+                    winok[a, c] = True
     # over shops: one tall narrow sash every third cell, the rhythm of a Victorian shopping street
     winok5 = (outer & ~stair & (np.where(faces_ew, zz, xx) % 3 == 1)) | (stair & (xx % 3 == 1))
     G.update(h_out=outer, h_wok=winok, h_wok5=winok5)

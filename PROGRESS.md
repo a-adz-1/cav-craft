@@ -874,3 +874,8 @@ Walked Church Street, Prospect Street, Bridge Street and lower Church Road in ga
 ### Stepped walls and fences on slopes (2026-12-15)
 - Where a front wall or garden fence climbs a block from one cell to the next, the two pieces didn't join (walls only join at the same height). step_up() gives the lower piece a second block level with its higher neighbour, like a stepped garden wall. Garden fence blocks 213k -> 247k; lone poles 36831 -> 36449.
 - Checks: roads 0 drops, shops 167/167, doors 1 one-way, glass 1 fault.
+
+### Windows on narrow house fronts (2026-12-15)
+- Views from the road at six random spots: a row of houses with their gable ends to the street showed fronts with doors and number plaques but no windows. Windows follow one grid for the whole map (2 cells in every 5), so a 5-7 cell front can fall between them.
+- A front door with no window of its own house within 2-4 cells either side now gets one 2 cells to each side (where the wall is an outside wall, not a party wall or corner), on every storey.
+- Checks: roads 0 drops, shops 167/167, doors 1 one-way, glass 1 fault.
