@@ -76,7 +76,7 @@ def fit_roof(rel, inside, edge, attached=None, force=None, ridge_pct=95, low=Fal
     if force is None and not low and (vals.size <= 400 or house):   # house: a long terrace row too
         # Minecraft storeys are taller than real ones: when the walls go up to fit two, the roof goes up with
         # them, so it keeps the pitch the LiDAR shows instead of being squashed flat
-        ridge += min(eave - raw, 2.0)
+        ridge += min(eave - max(raw, 2.5), 2.0)   # only the storey added, not the lift to bungalow walls
     region = inside | (attached if attached is not None else False)
     lab, _ = ndimage.label(region)
     region = lab == np.bincount(lab[inside]).argmax()
@@ -154,8 +154,12 @@ def shared_roofs(buildings, bid, crop):
         fl_ = float(np.median([fits[i][3] for i in vote]))
         if ridge - fl_ >= 6.3:                 # two storeys by the ridge: a few bungalow-read halves mustn't pull the eaves down
             eave = max(eave, fl_ + 5.6)
+        fls = [fits[i][3] for i in members]
         for i in members:
-            out[i] = (kind, eave, ridge)
+            # a row stepping down a hill (joined a step at a time): each house keeps the group's heights above
+            # its own floor, so the top house isn't left with bungalow walls under one level roof line
+            off = fits[i][3] - fl_ if max(fls) - min(fls) > 1 else 0
+            out[i] = (kind, eave + off, ridge + off)
     print(f"shared roofs: {len(out)} houses in {sum(len(m) > 1 for m in groups.values())} attached groups")
     return out
 
@@ -702,7 +706,7 @@ def prepare(G, P, layers, lidar, buildings):
             rname = "slate"
         full, stair, slab = ROOFS[rname]
         if ROOFLOG is not None:
-            ROOFLOG.write(f"{b['id']}\t{kind}\t{int(inside.sum())}\t{big}\t{rkind}\t{rname}\t{eave:.1f}\t{ridge:.1f}\t{bool(lk)}\t{c_ in group_roof}\n")
+            ROOFLOG.write(f"{b['id']}\t{kind}\t{int(inside.sum())}\t{big}\t{rkind}\t{rname}\t{eave:.1f}\t{ridge:.1f}\t{bool(lk)}\t{c_ in group_roof}\t{i in shared}\t{fl:.1f}\n")
         ey = fl + max(3, int(round(eave)))
         ry = fl + max(3, int(round(ridge)))
         if rkind == "flat":

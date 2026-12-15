@@ -821,3 +821,8 @@ Walked Church Street, Prospect Street, Bridge Street and lower Church Road in ga
   half-step with it. Half-steps a stamp cleared to air are now put back after the stamps.
   `ROAD_LIMIT=0.5 road_check.py`: 0 full-block jumps anywhere on roads or pavements.
 - Checks: roads 0, shops 167/167, doors 1 (known), glass 1 (known).
+
+### Two-storey houses on hills, no bungalows under tall roofs (2026-12-15)
+- shared_roofs: a row joined a step at a time down a hill (floors more than 1 m apart) now shares its heights above each house's own floor, not one level roof line; the top houses had been left with bungalow walls (e.g. a 12-house row of semis rising 5 m).
+- fit_roof: lifting a low reading to 2.5 m bungalow walls no longer raises the ridge too; only an added storey does. 118 bungalows had 5-6 m tall roofs on 3-block walls; now 1.
+- Roof log gains "shared" and floor columns. Houses with two-storey LiDAR but walls under 4 m: 35 -> 28, mostly ridges near 6.2 m (chalet bungalows, left). Checks: roads 0 drops / 0 full-block jumps, shops 167/167, doors 1 one-way, glass 1 fault, as before.
