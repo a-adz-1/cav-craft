@@ -870,3 +870,7 @@ Walked Church Street, Prospect Street, Bridge Street and lower Church Road in ga
 - Street-level look at six random streets: front walls were broken by pseudo-random "gate" gaps every ~11 cells, each with a pair of brick piers, on top of the real gaps the front paths and drives already make. Random gaps gone (walls, hedges and front fences); gate piers now only beside a real path or drive, and never on a cell the house builder kept (a pier had blocked the Corner Store's side door).
 - On diagonal streets the wall only touched at corners, so each block stood as a lone post. fill_diagonals() (the back-fence fix, now shared) fills one cell per diagonal step for front walls too.
 - Checks: roads 0 drops, shops 167/167, doors 1 one-way, glass 1 fault; lone poles 37969 -> 36831.
+
+### Stepped walls and fences on slopes (2026-12-15)
+- Where a front wall or garden fence climbs a block from one cell to the next, the two pieces didn't join (walls only join at the same height). step_up() gives the lower piece a second block level with its higher neighbour, like a stepped garden wall. Garden fence blocks 213k -> 247k; lone poles 36831 -> 36449.
+- Checks: roads 0 drops, shops 167/167, doors 1 one-way, glass 1 fault.

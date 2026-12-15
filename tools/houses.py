@@ -1623,6 +1623,16 @@ def fill_diagonals(cells, ground, ok, blocks):
                         break
 
 
+def step_up(cells, blocks):
+    """On a slope a wall or fence steps up a block from one cell to the next, and the two don't join: the
+    lower one gets a second block, level with its higher neighbour, as a stepped garden wall has."""
+    for (x, y, z) in list(cells):
+        for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            if (x + dx, y + 1, z + dz) in cells and (x, y + 1, z) not in blocks:
+                cells[(x, y + 1, z)] = True
+                break
+
+
 def front_boundaries(G, P, bid, surface, buildings, styles, streets):
     """Front garden walls and hedges: on grass right beside the pavement or road, in front of houses, by family
     (Victorian brick walls, interwar privet hedges, open-plan 1960s lawns)."""
@@ -1673,6 +1683,7 @@ def front_boundaries(G, P, bid, surface, buildings, styles, streets):
                 blocks.setdefault((x, g + k, z), hedge)
         n += 1
     fill_diagonals(walls_at, ground, grass & (bid == 0), blocks)
+    step_up(walls_at, blocks)
     # gate piers: the wall cell either side of a front path or drive is a brick post with a stone cap
     for (x, y, z) in walls_at:
         if any(0 <= z + dz < surface.shape[0] and 0 <= x + dx < surface.shape[1]
@@ -1715,6 +1726,7 @@ def garden_fences(G, P, bid, surface, buildings, d, iz, ix, road, front=()):
     # a boundary running diagonally only touches at corners: fill one cell of each step so the fence joins up,
     # then drop posts still standing alone
     fill_diagonals(fence, ground, (surface == 1) & (bid == 0), blocks)
+    step_up(fence, blocks)
     fence = {k: v for k, v in fence.items()
              if any((k[0] + dx, k[1], k[2] + dz) in fence for dx, dz in DIRS.values())}
     for k, v in connect(fence, "spruce_fence", P, wall=False).items():
