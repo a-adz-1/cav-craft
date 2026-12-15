@@ -812,3 +812,12 @@ Walked Church Street, Prospect Street, Bridge Street and lower Church Road in ga
   trunk is planted within a metre of one.
 - Kelmscott Close's grass in the road is the real island in its turning head: left.
 - Checks: roads 0, shops 167/167, doors 1 (known), glass 1 (known).
+
+### Aerial look and the last road jump (2026-12-15)
+- Ten aerial views over the areas. Layout, roofs and roads read right. Gardens looked bare from above, so measured
+  the trees against the LiDAR: real canopy covers 19.6% of open land, the modelled crowns 18.4%, overlapping 69% of
+  it. Close enough; no change.
+- The last road jump (3173,3165): a doorstep's step up cleared the headroom above it, taking the pavement's
+  half-step with it. Half-steps a stamp cleared to air are now put back after the stamps.
+  `ROAD_LIMIT=0.5 road_check.py`: 0 full-block jumps anywhere on roads or pavements.
+- Checks: roads 0, shops 167/167, doors 1 (known), glass 1 (known).

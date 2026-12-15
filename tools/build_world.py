@@ -128,6 +128,13 @@ def make_chunk(cx, cz):
 
     for stamp in G.get("stamps", []):
         stamp(b, x0, z0, g, w, s, Y)
+    # a half-step a stamp cleared to air (a doorstep's headroom over the pavement) goes back
+    zz, xx = np.nonzero(get("ramp", False))
+    yy = g[zz, xx] + 1 - Y_MIN
+    ok = (yy >= 0) & (yy < H)
+    zz, xx, yy = zz[ok], xx[ok], yy[ok]
+    gone = b[yy, zz, xx] == AIR
+    b[yy[gone], zz[gone], xx[gone]] = np.where(s[zz[gone], xx[gone]] == SURFACE.index("footway"), FOOT_SLAB, ROAD_SLAB)
 
     # kerbs: the pavement's road edge stands half a block proud (a slab on top). Done after the stamps so anything
     # already on the pavement, and the tactile paving at crossings, stays as it is: those are the dropped kerbs.
