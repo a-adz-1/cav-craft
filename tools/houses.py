@@ -1140,14 +1140,15 @@ def prepare(G, P, layers, lidar, buildings):
                 for k, (a, c) in enumerate(path[1:4]):
                     X, Z = x0 + c, z0 + a
                     blocks[(X, fl + 1 + k, Z)] = P("oak_stairs", facing=name, half="bottom", shape="straight")
-                    for y in range(fl + 2 + k, min(fl + 5 + k, fl + 6)):   # not into the floor above
-                        blocks[(X, y, Z)] = P("air")                    # stairwell through the first floor
+                    for y in range(fl + 2 + k, min(fl + 5 + k, fl + 6, top[a, c])):   # not into the floor above
+                        blocks[(X, y, Z)] = P("air")                    # stairwell through the first floor (or the roof)
                 a, c = path[0]
                 for y in (fl + 1, fl + 2):
                     blocks[(x0 + c, y, z0 + a)] = P("air")              # the foot of the stairs
                 a, c = path[4]
                 for y in (fl + 4, fl + 5):
-                    blocks[(x0 + c, y, z0 + a)] = P("air")              # the landing
+                    if y < top[a, c]:
+                        blocks[(x0 + c, y, z0 + a)] = P("air")          # the landing
                 stair_xz = {(x0 + c, z0 + a) for a, c in path}
             furn = (inner, set(run[0]) if run else set(), 3)
         elif kind in HOUSE_KINDS and not big and not lm and inside.sum() >= 20:
@@ -1342,7 +1343,21 @@ def prepare(G, P, layers, lidar, buildings):
             inner_, keep_, up_ = furn
             if hall:                                           # the hall inside the front door and the cell past it
                 keep_ = keep_ | {hall, (2 * hall[0] - (Z - z0), 2 * hall[1] - (X - x0))}
+            before = set(blocks)
             two = rooms(P, blocks, inner_, edge, x0, z0, fl, ey, keep_, hall, h, up_)
+            # a low upstairs under a hipped roof: furniture where the roof comes down would replace the tiles
+            # (seen from above as holes); drop it, and a bed's other half with it
+            H_, W_ = top.shape
+            gone = {k for k in set(blocks) - before
+                    if 0 <= k[2] - z0 < H_ and 0 <= k[0] - x0 < W_ and k[1] >= top[k[2] - z0, k[0] - x0]}
+            for k in list(gone):
+                if P.entries[blocks[k]][0].endswith("_bed"):
+                    gone |= {(k[0] + a, k[1], k[2] + c) for a, c in ((1, 0), (-1, 0), (0, 1), (0, -1))
+                             if (k[0] + a, k[1], k[2] + c) in blocks and (k[0] + a, k[1], k[2] + c) not in before
+                             and P.entries[blocks[(k[0] + a, k[1], k[2] + c)]][0].endswith("_bed")}
+            for k in gone:
+                del blocks[k]
+            stats["under_roof"] = stats.get("under_roof", 0) + len(gone)
             if two:
                 stats["two_rooms"] = stats.get("two_rooms", 0) + 1
             if ROOMLOG is not None:                           # debug: a camera spot in the middle of each house
