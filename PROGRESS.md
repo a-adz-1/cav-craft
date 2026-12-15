@@ -831,3 +831,8 @@ Walked Church Street, Prospect Street, Bridge Street and lower Church Road in ga
 - Red tile roofs were bricks (same as red brick walls), brown tile mud bricks (same as buff brick), clay tile granite (same as orange brick): the roof vanished into the walls. Where the roof block would equal the wall block it now swaps to the nearest other tile (red <-> clay, brown -> dark). 617 roofs changed: 220 red tile on red brick -> clay (granite), 397 brown tile on buff brick -> dark tile.
 - The dark wood beside some upper windows is the mock-Tudor beams (white render + dark oak), left as is.
 - Checks as before: roads 0 drops, shops 167/167, doors 1 one-way, glass 1 fault.
+
+### Back gardens: patios and planted borders (2026-12-15)
+- garden_life: a polished andesite patio on the grass within 2 m of each house's back wall (85k blocks), and flower/shrub borders along the fences between back gardens (210k border cells, ~30% flowers, ~15% azalea shrubs; no lilacs so nothing tops a fence). Borders are placed after the sheds and skip shed doorsteps (a first try left 12 shed doors blocked by a shrub).
+- The lanes' ragged look was checked: diagonal service roads are the right width (6-7 cells per row for 4 m), the zig-zag is the block grid; left.
+- Checks as before: roads 0 drops / 0 full-block jumps, shops 167/167, doors 1 one-way, glass 1 fault.

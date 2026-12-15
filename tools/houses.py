@@ -1542,10 +1542,18 @@ def garden_life(G, P, bid, surface, buildings, d, iz, ix, road, house, droad):
             nf += 1
         elif r < 0.6:
             blocks.setdefault((int(x), g + 1, int(z)), shrub)
+    # back gardens: a stone patio against the back wall, and planted borders along the fences between gardens
+    behind = grass & (droad > droad[iz, ix] + 1) & (d <= 25)
+    patio = P("polished_andesite")
+    npat = 0
+    for z, x in zip(*np.nonzero(behind & (d <= 2))):
+        g = int(ground[z, x])
+        if (int(x), g + 1, int(z)) not in blocks and (int(x), g, int(z)) not in blocks:
+            blocks[(int(x), g, int(z))] = patio
+            npat += 1
     # sheds: for each house, the back-garden cell furthest from the road (within 25 m) gets a 3x2 shed
     back = grass & (droad > droad[iz, ix] + 6) & (d >= 8) & (d <= 25)
     owner = np.where(back, bid[iz, ix], 0)
-    from scipy import ndimage
     idx = ndimage.maximum_position(np.where(back, d, 0), owner, index=np.arange(1, len(buildings)))
     wall, roof = P("spruce_planks"), P("dark_oak_slab", type="bottom")
     ns = 0
@@ -1575,6 +1583,23 @@ def garden_life(G, P, bid, surface, buildings, d, iz, ix, road, house, droad):
         G.setdefault("keep_clear", []).append((fx, fz))           # no tree trunk on the shed's doorstep
         ns += 1
     print(f"front-garden flowers: {nf}, sheds: {ns}")
+    # (after the sheds, so a flower never takes a shed's doorstep)
+    near = bid[iz, ix]
+    split = np.zeros_like(behind)
+    split[:, :-1] |= near[:, :-1] != near[:, 1:]
+    split[:-1, :] |= near[:-1, :] != near[1:, :]
+    border = behind & (d > 3) & ~split & ndimage.binary_dilation(split & behind)
+    for x, z in G.get("keep_clear", []):
+        border[z, x] = False                                         # shed doorsteps
+    for z, x in zip(*np.nonzero(border)):
+        r = rng.random()
+        k = (int(x), int(ground[z, x]) + 1, int(z))
+        if r < 0.3:
+            f = flowers[rng.integers(len(flowers) - 1)]          # no lilac: tall ones would top the fence
+            blocks.setdefault(k, f)
+        elif r < 0.45:
+            blocks.setdefault(k, shrub)
+    print(f"back-garden patio blocks: {npat}, border cells: {int(border.sum())}")
 
 
 def connect(cells, name, P, wall=True):
