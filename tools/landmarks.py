@@ -166,6 +166,11 @@ LANDMARKS = {
     "w77508252": {"name": "Telephone Exchange", "walls": "red_brick", "roof": "brown_tile", "dress": "smooth_quartz",
                   "windows": "tall", "roof_kind": "hip", "eave": 9,
                   "gables": {"sides": ["north"], "width": 3, "depth": 2, "cope": "mud_bricks"}},
+    # the old chapel, Gosbrook Road (Street View): red brick, slate, its tall gable to the street with a round
+    # window, stone-dressed arched doorway; offices behind
+    "w137356908": {"name": "Gosbrook Road chapel", "walls": "red_brick", "roof": "slate", "dress": "smooth_sandstone",
+                   "windows": "lancet", "roof_kind": "hip", "eave": 7,
+                   "gables": {"sides": ["north"], "width": 9, "depth": 3, "count": 1, "cope": "smooth_sandstone"}},
     # Red Cow, Star Road: low red brick cottage pub, tile roof, gabled porches
     "w137733621": {"name": "Red Cow", "walls": "red_brick", "roof": "dark_tile", "dress": "bricks",
                    "windows": "house", "shopfront": "red_concrete", "roof_kind": "gable"},

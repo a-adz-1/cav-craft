@@ -801,3 +801,14 @@ Walked Church Street, Prospect Street, Bridge Street and lower Church Road in ga
 - A shared roof whose ridge is 6.3 m+ above the group's floor now has its eaves at 5.6 m or more.
 - Low-eave houses 1201 -> 981; of the 245 two-storey ones, 35 still have eaves under 4 m (borderline ridges).
 - Checks: roads 0, shops 167/167, doors 1 (known), glass 1 (known).
+
+### Second street-level round: Gosbrook Road chapel, trees off shed doorsteps (2026-12-15)
+- 56 more random Street View spots, 8 in each area (pairs kept local). Houses, hedges and roads broadly match now;
+  no new pattern across areas. Checked the Prospect Street parade in a picture: white fronts east, brick west.
+- The old red-brick chapel on Gosbrook Road (w137356908, untagged) was white render from an inferred look: now a
+  landmark with red brick, slate, sandstone dressings, arched windows and a coped gable to the street. (Its eave
+  setting doesn't apply: the outline includes the offices behind, which read single-storey.)
+- A birch trunk grew on a shed doorstep at 3041,1230 (door_check). Sheds now record their doorstep and no tree
+  trunk is planted within a metre of one.
+- Kelmscott Close's grass in the road is the real island in its turning head: left.
+- Checks: roads 0, shops 167/167, doors 1 (known), glass 1 (known).

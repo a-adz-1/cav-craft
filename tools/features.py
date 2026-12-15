@@ -115,6 +115,12 @@ def find_trees(G, vom):
     moved = hard[zs, xs]
     zs, xs = np.where(moved, sz[zs, xs], zs), np.where(moved, sx[zs, xs], xs)
     print("street trees moved off the road:", int(moved.sum()))
+    if G.get("keep_clear"):
+        kc = np.zeros(G["mask"].shape, bool)
+        for cx_, cz_ in G["keep_clear"]:
+            kc[max(0, cz_ - 1):cz_ + 2, max(0, cx_ - 1):cx_ + 2] = True
+        keep = ~kc[zs, xs]
+        zs, xs, hs = zs[keep], xs[keep], hs[keep]
     # crown radius: how far the canopy stays above half the peak height, sampled on 8 rays
     r = np.full(len(zs), 1.0)
     for dz, dx in ((0, 1), (0, -1), (1, 0), (-1, 0), (1, 1), (1, -1), (-1, 1), (-1, -1)):

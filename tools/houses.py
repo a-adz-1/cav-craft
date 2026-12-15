@@ -1566,6 +1566,7 @@ def garden_life(G, P, bid, surface, buildings, d, iz, ix, road, house, droad):
         blocks[(x + 1, g, z + 1)] = P("spruce_planks")                 # a wooden floor
         blocks[(x + 1, g + 1, z)] = P("spruce_door", facing="south", half="lower", hinge="left", open="false")
         blocks[(x + 1, g + 2, z)] = P("spruce_door", facing="south", half="upper", hinge="left", open="false")
+        G.setdefault("keep_clear", []).append((fx, fz))           # no tree trunk on the shed's doorstep
         ns += 1
     print(f"front-garden flowers: {nf}, sheds: {ns}")
 
