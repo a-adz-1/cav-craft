@@ -846,3 +846,10 @@ Walked Church Street, Prospect Street, Bridge Street and lower Church Road in ga
 - garden_fences: boundaries running diagonally only met at corners, so the fence was a dotted line of lone posts. Each diagonal step now gets one filler block (on level grass, not on anything else), and a post still standing alone is dropped. Lone fence/pane poles across the world: 68k -> 37.6k.
 - Checked the new patios, borders and sheds at ground level from inside four back gardens: patio strip, flowers along fences, sheds at the far end.
 - Checks: roads 0 drops, shops 167/167, doors 1 one-way; glass 3 faults (was 1): two garden fence arms point at a cell later covered by tall grass (2 of 212k fence blocks), left.
+
+### House interiors: rooms, a lounge, a second bedroom, bungalows furnished (2026-12-15)
+- Looked at how others do it: Arnis (OSM -> Minecraft, --interior) splits each storey into rooms with walls and doorways and furnishes each by use (beds, kitchen of furnace/crafting table/cauldron/barrel, bookshelves, ladders, a light within 3 blocks of most floor); vanilla furniture guides use stairs for sofas, carpets for rugs, cauldrons for sinks, barrels for cupboards. Storeys stay 3 blocks (2.4-3 m real; the LiDAR eaves depend on it).
+- houses.rooms(): houses of 30+ interior cells get a plastered (white terracotta) wall across the middle of the long side on each floor, with a doorway, kept off the stairs and the hall inside the front door. Front room: lounge() (3-seat sofa against a wall, 2x3 rug, bookcase with a plant, ceiling light; upstairs a second single bed, a two-high wardrobe, a light). Back room: furnish()'s kitchen-diner and main bedroom. 7074 houses have two rooms.
+- Bungalows (walls under 5 m) were left empty: now furnished on the ground floor (984), bed and all.
+- Furnishing now waits until the front door is placed, so the hall inside it and the cell past it stay clear.
+- Checks as before: roads 0 drops, shops 167/167, doors 1 one-way, glass 3 faults. Photographed a terrace, a detached house and a bungalow from inside (rooms, doorway, sofa/rug, bookcase, dining table, lights); upstairs not photographed.

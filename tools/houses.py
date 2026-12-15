@@ -204,7 +204,117 @@ def church_dress(P, blocks, inside, edge, x0, z0, fl, ground, bidcrop):
                 blocks.setdefault((x0 + x, int(ground[z, x]) + dy, z0 + z), P("light", level=15))
 
 
-def furnish(P, blocks, inner, edge, x0, z0, fl, ey, stair_cells, h):
+def rooms(P, blocks, inner, edge, x0, z0, fl, ey, keep, hall, h, up=3):
+    """Splits a house into a front room and a back room on each floor: a plastered wall across the middle
+    of the long side with a doorway, kept off the stairs and the hall. The front (door side) is a lounge
+    (sofa, rug, bookcase, light; upstairs a second bedroom), the back gets furnish()'s kitchen-diner and main
+    bedroom. Small or odd plans stay one room."""
+    H, W = inner.shape
+    zs, xs = np.nonzero(inner)
+    if len(zs) < 30:
+        furnish(P, blocks, inner, edge, x0, z0, fl, ey, keep, h, up)
+        return False
+    along_z = (zs.max() - zs.min()) >= (xs.max() - xs.min())    # cut across the long side
+    pos = zs if along_z else xs
+    m = int(round((pos.min() + pos.max()) / 2))
+    line = inner & ((np.arange(H)[:, None] == m) if along_z else (np.arange(W)[None, :] == m))
+    near = set(keep)
+    for a, c in list(keep):
+        near |= {(a + dz, c + dx) for dx, dz in DIRS.values()}
+    cells = [tuple(v) for v in np.argwhere(line)]
+    wall_cells = [v for v in cells if v not in near]
+    side_a = inner & ((np.arange(H)[:, None] < m) if along_z else (np.arange(W)[None, :] < m))
+    side_b = inner & ~side_a & ~line
+    if len(wall_cells) < 3 or side_a.sum() < 12 or side_b.sum() < 12:
+        furnish(P, blocks, inner, edge, x0, z0, fl, ey, keep, h, up)
+        return False
+    # the doorway: the wall cell nearest the middle of the line, unless the stairs or hall already open it
+    gap = [] if len(wall_cells) < len(cells) else [cells[len(cells) // 2]]
+    plaster = P("white_terracotta")
+    floors = (fl,) + ((fl + up,) if up else ())
+    for a, c in wall_cells:
+        if (a, c) in gap:
+            continue
+        for f in floors:
+            for y in (f + 1, f + 2):
+                blocks.setdefault((x0 + c, y, z0 + a), plaster)
+    clear = set(near) | {(a, c) for a, c in cells}
+    for a, c in gap:
+        clear |= {(a + dz, c + dx) for dx, dz in DIRS.values()}
+    front = side_a if hall is not None and side_a[hall] else side_b
+    back = side_b if front is side_a else side_a
+    furnish(P, blocks, back, edge | line, x0, z0, fl, ey, clear, h, up)
+    lounge(P, blocks, front, edge | line, x0, z0, fl, ey, clear, h, up)
+    return True
+
+
+def lounge(P, blocks, inner, edge, x0, z0, fl, ey, keep, h, up):
+    """Front room: a three-seat sofa (stairs) against a wall with a rug in front, a bookcase, a ceiling
+    light. Upstairs (if any): a single bed, a wardrobe (barrel) and a light."""
+    rng = np.random.default_rng(h + 1)
+    H, W = inner.shape
+    taken = set(keep)
+
+    def ok(a, c):
+        return 0 <= a < H and 0 <= c < W and inner[a, c] and (a, c) not in taken
+
+    def wall_dir(a, c):
+        for name, (dx, dz) in DIRS.items():
+            if 0 <= a + dz < H and 0 <= c + dx < W and edge[a + dz, c + dx]:
+                return name, dx, dz
+        return None
+    wallside = [tuple(v) for v in np.argwhere(inner) if wall_dir(*v) and ok(*v)]
+    rng.shuffle(wallside)
+    rug = ["light_gray", "red", "blue", "green", "brown", "cyan"][h % 6] + "_carpet"
+    for a, c in wallside:                                  # sofa: 3 along a wall, seats facing into the room
+        name, dx, dz = wall_dir(a, c)
+        ax, az = dz, dx
+        run = [(a + az * k, c + ax * k) for k in (-1, 0, 1)]
+        rug_cells = [(ra - dz * j, rc - dx * j) for ra, rc in run for j in (1, 2)]
+        if all(ok(*v) and wall_dir(*v) and wall_dir(*v)[0] == name for v in run) and all(ok(*v) for v in rug_cells):
+            for k, (ra, rc) in enumerate(run):
+                shape = "straight"
+                blocks.setdefault((x0 + rc, fl + 1, z0 + ra), P("spruce_stairs", facing=name, half="bottom", shape=shape))
+            for ra, rc in rug_cells:
+                blocks.setdefault((x0 + rc, fl + 1, z0 + ra), P(rug))
+            taken |= set(run) | set(rug_cells)
+            break
+    for a, c in wallside:
+        if ok(a, c):
+            blocks.setdefault((x0 + c, fl + 1, z0 + a), P("bookshelf"))
+            blocks.setdefault((x0 + c, fl + 2, z0 + a), P("flower_pot"))
+            taken.add((a, c))
+            break
+    free = [tuple(v) for v in np.argwhere(inner & ~ndimage.binary_dilation(edge)) if ok(*v)]
+    if free:
+        a, c = free[len(free) // 2]
+        blocks.setdefault((x0 + c, fl + 2, z0 + a), P("lantern", hanging="true"))
+    if not up:
+        return
+    colour = ["white", "light_blue", "yellow", "lime", "orange", "purple"][h % 6]
+    for a, c in wallside:
+        if (a, c) in taken:
+            continue
+        name, dx, dz = wall_dir(a, c)
+        fa, fc = a - dz, c - dx
+        if ok(fa, fc):
+            blocks.setdefault((x0 + c, fl + 1 + up, z0 + a), P(colour + "_bed", facing=name, part="head", occupied="false"))
+            blocks.setdefault((x0 + fc, fl + 1 + up, z0 + fa), P(colour + "_bed", facing=name, part="foot", occupied="false"))
+            taken |= {(a, c), (fa, fc)}
+            break
+    for a, c in wallside:
+        if (a, c) not in taken:
+            name = wall_dir(a, c)[0]
+            blocks.setdefault((x0 + c, fl + 1 + up, z0 + a), P("barrel", facing=OPP[name], open="false"))
+            blocks.setdefault((x0 + c, fl + 2 + up, z0 + a), P("barrel", facing=OPP[name], open="false"))
+            taken.add((a, c))
+            break
+    if free and ey - fl >= 7:
+        a, c = free[len(free) // 2]
+        blocks.setdefault((x0 + c, fl + 2 + up, z0 + a), P("lantern", hanging="true"))
+
+
+def furnish(P, blocks, inner, edge, x0, z0, fl, ey, stair_cells, h, up=3):
     """Furniture for a house you can walk into. Downstairs: a kitchen run along one wall (smoker, sink,
     worktop, cupboard), a dining table with two chairs, a ceiling light. Upstairs: a double bed with its head
     to a wall, a bookshelf, a ceiling light. Floors are 3 blocks apart (2 clear); only free cells are used."""
@@ -255,13 +365,13 @@ def furnish(P, blocks, inner, edge, x0, z0, fl, ey, stair_cells, h):
         name, dx, dz = wall_dir(a, c)
         fa, fc = a - dz, c - dx
         if ok(fa, fc):
-            blocks.setdefault((x0 + c, fl + 4, z0 + a), P(colour + "_bed", facing=name, part="head", occupied="false"))
-            blocks.setdefault((x0 + fc, fl + 4, z0 + fa), P(colour + "_bed", facing=name, part="foot", occupied="false"))
+            blocks.setdefault((x0 + c, fl + 1 + up, z0 + a), P(colour + "_bed", facing=name, part="head", occupied="false"))
+            blocks.setdefault((x0 + fc, fl + 1 + up, z0 + fa), P(colour + "_bed", facing=name, part="foot", occupied="false"))
             taken |= {(a, c), (fa, fc)}
             break
     for a, c in wallside:
         if (a, c) not in taken:
-            blocks.setdefault((x0 + c, fl + 4, z0 + a), P("bookshelf"))
+            blocks.setdefault((x0 + c, fl + 1 + up, z0 + a), P("bookshelf"))
             taken.add((a, c))
             break
     # a light hanging from each ceiling (first-floor planks at fl + 3, the next at fl + 6)
@@ -269,7 +379,7 @@ def furnish(P, blocks, inner, edge, x0, z0, fl, ey, stair_cells, h):
     if rest:
         a, c = rest[len(rest) // 2]
         blocks.setdefault((x0 + c, fl + 2, z0 + a), P("lantern", hanging="true"))
-        if ey - fl >= 7:
+        if up and ey - fl >= 7:
             blocks.setdefault((x0 + c, fl + 5, z0 + a), P("lantern", hanging="true"))
 
 
@@ -943,6 +1053,7 @@ def prepare(G, P, layers, lidar, buildings):
                                                                       shape="straight", waterlogged="false"))
         # inside: a staircase up to the first floor along one wall, and a few furnishings per floor
         stair_xz = set()
+        furn, hall = None, None
         pas = passage[z0:z1, x0:x1] & inside
         pas_wall = ndimage.binary_dilation(pas, structure=np.ones((3, 3), bool)) & inside & ~pas & ~edge
         if i in shop_units and ws != 1:                      # a shop: fitted out for what it sells, no stairs
@@ -979,7 +1090,10 @@ def prepare(G, P, layers, lidar, buildings):
                 for y in (fl + 4, fl + 5):
                     blocks[(x0 + c, y, z0 + a)] = P("air")              # the landing
                 stair_xz = {(x0 + c, z0 + a) for a, c in path}
-            furnish(P, blocks, inner, edge, x0, z0, fl, ey, set(run[0]) if run else set(), h)
+            furn = (inner, set(run[0]) if run else set(), 3)
+        elif kind in HOUSE_KINDS and not big and not lm and inside.sum() >= 20:
+            stats["one_storey"] = stats.get("one_storey", 0) + 1     # a bungalow: bed and all on the ground floor
+            furn = (inside & ~edge, set(), 0)
         elif big and ws != 1 and kind not in ("garage", "garages", "shed", "hut", "carport", "church", "chapel") \
                 and inside.sum() >= 40:
             n = big_interior(P, blocks, inside, edge, top, x0, z0, fl, kind in ("school", "college") or st.get("family") == "school")
@@ -1110,6 +1224,7 @@ def prepare(G, P, layers, lidar, buildings):
                         X, Z = x0 + dx_, z0 + dz_
                         blocks[(X, fl + 1, Z)] = P(door, facing=name, half="lower", hinge="left", open="false")
                         blocks[(X, fl + 2, Z)] = P(door, facing=name, half="upper", hinge="left", open="false")
+                        hall = (Z - dz - z0, X - dx - x0)
                         if (X - dx, Z - dz) not in stair_xz:          # the hall inside the door stays clear,
                             for y in (fl + 1, fl + 2):                    # stamped again last like the steps
                                 blocks[(X - dx, y, Z - dz)] = P("air")
@@ -1163,6 +1278,12 @@ def prepare(G, P, layers, lidar, buildings):
                             stats["numbered"] = stats.get("numbered", 0) + 1
                             plaqued.add(b["id"])
                         break
+        if furn:
+            inner_, keep_, up_ = furn
+            if hall:                                           # the hall inside the front door and the cell past it
+                keep_ = keep_ | {hall, (2 * hall[0] - (Z - z0), 2 * hall[1] - (X - x0))}
+            if rooms(P, blocks, inner_, edge, x0, z0, fl, ey, keep_, hall, h, up_):
+                stats["two_rooms"] = stats.get("two_rooms", 0) + 1
     # wings split off one big building (layers.split_big): a doorway through the wall between two of them
     # where their floors are level, so the inside joins up
     links = {}
