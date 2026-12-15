@@ -865,3 +865,8 @@ Walked Church Street, Prospect Street, Bridge Street and lower Church Road in ga
 ### Fences by the water (2026-12-15)
 - The two new glass faults were garden fences on a chunk edge whose arm pointed at waterside tall grass: the waterside stamp wrote grass over fence cells after the house builder, and trim_arms can't see across a chunk edge. Waterside grass now skips cells the house builder already filled.
 - Checks: roads 0 drops, shops 167/167, doors 1 one-way, glass 1 fault (the old countryside post at 4000,80,1748).
+
+### Front garden walls (2026-12-15)
+- Street-level look at six random streets: front walls were broken by pseudo-random "gate" gaps every ~11 cells, each with a pair of brick piers, on top of the real gaps the front paths and drives already make. Random gaps gone (walls, hedges and front fences); gate piers now only beside a real path or drive, and never on a cell the house builder kept (a pier had blocked the Corner Store's side door).
+- On diagonal streets the wall only touched at corners, so each block stood as a lone post. fill_diagonals() (the back-fence fix, now shared) fills one cell per diagonal step for front walls too.
+- Checks: roads 0 drops, shops 167/167, doors 1 one-way, glass 1 fault; lone poles 37969 -> 36831.

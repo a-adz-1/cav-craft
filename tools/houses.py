@@ -1610,6 +1610,19 @@ def front_paths(G, surface, bid):
     print("front paths:", n)
 
 
+def fill_diagonals(cells, ground, ok, blocks):
+    """A wall or fence running diagonally only touches at corners (a row of posts): fill one cell of each
+    step, on ok ground at the same height, so it joins up."""
+    for (x, y, z) in list(cells):
+        for dx, dz in ((1, 1), (1, -1), (-1, 1), (-1, -1)):
+            if (x + dx, y, z + dz) in cells and (x + dx, y, z) not in cells and (x, y, z + dz) not in cells:
+                for fx, fz in ((x + dx, z), (x, z + dz)):
+                    k = (fx, int(ground[fz, fx]) + 1, fz)
+                    if k[1] == y and ok[fz, fx] and k not in blocks:
+                        cells[k] = True
+                        break
+
+
 def front_boundaries(G, P, bid, surface, buildings, styles, streets):
     """Front garden walls and hedges: on grass right beside the pavement or road, in front of houses, by family
     (Victorian brick walls, interwar privet hedges, open-plan 1960s lawns)."""
@@ -1635,7 +1648,7 @@ def front_boundaries(G, P, bid, surface, buildings, styles, streets):
         kind = st["front"] if "front" in st else FRONT.get(st.get("family"), None)   # surveyed, or by era
         if kind == "mixed":                          # a different boundary house by house
             kind = ("hedge", "wall", "fence", None)[zlib.crc32(b["id"].encode()) % 4]
-        if not kind or (x * 7 + z * 13) % 11 == 0:   # gaps for gates and drives
+        if not kind:                                 # (front paths and drives already break it: the gateways)
             continue
         g = int(ground[z, x])
         h_ = zlib.crc32(b["id"].encode())
@@ -1659,13 +1672,16 @@ def front_boundaries(G, P, bid, surface, buildings, styles, streets):
             for k in range(1, tall + 1):
                 blocks.setdefault((x, g + k, z), hedge)
         n += 1
-    # gate piers: the wall cell either side of a gap is a brick post with a stone cap
+    fill_diagonals(walls_at, ground, grass & (bid == 0), blocks)
+    # gate piers: the wall cell either side of a front path or drive is a brick post with a stone cap
     for (x, y, z) in walls_at:
-        if any(((x + dx) * 7 + (z + dz) * 13) % 11 == 0 and (x + dx, y, z + dz) not in walls_at
+        if any(0 <= z + dz < surface.shape[0] and 0 <= x + dx < surface.shape[1]
+               and surface[z + dz, x + dx] in (7, 9) and (x + dx, y, z + dz) not in walls_at
                and (x - dx, y, z - dz) in walls_at             # the gap is in line with the wall, not beside it
                for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1))):
-            blocks[(x, y, z)] = P("bricks")
-            blocks.setdefault((x, y + 1, z), P("smooth_stone_slab", type="bottom"))
+            if (x, y, z) not in blocks:                 # never over a doorstep the house builder kept
+                blocks[(x, y, z)] = P("bricks")
+                blocks.setdefault((x, y + 1, z), P("smooth_stone_slab", type="bottom"))
     for k, v in connect(walls_at, "brick_wall", P).items():
         blocks.setdefault(k, v)
     fences_at = {k: True for k in fences_at if k not in blocks}    # joined up with the garden fences below
@@ -1698,14 +1714,7 @@ def garden_fences(G, P, bid, surface, buildings, d, iz, ix, road, front=()):
     fence.update(front)                      # front and side fences as one set, so they join where they meet
     # a boundary running diagonally only touches at corners: fill one cell of each step so the fence joins up,
     # then drop posts still standing alone
-    for (x, y, z) in list(fence):
-        for dx, dz in ((1, 1), (1, -1), (-1, 1), (-1, -1)):
-            if (x + dx, y, z + dz) in fence and (x + dx, y, z) not in fence and (x, y, z + dz) not in fence:
-                for fx, fz in ((x + dx, z), (x, z + dz)):
-                    k = (fx, int(ground[fz, fx]) + 1, fz)
-                    if k[1] == y and (surface[fz, fx] == 1) and not bid[fz, fx] and k not in blocks:
-                        fence[k] = True
-                        break
+    fill_diagonals(fence, ground, (surface == 1) & (bid == 0), blocks)
     fence = {k: v for k, v in fence.items()
              if any((k[0] + dx, k[1], k[2] + dz) in fence for dx, dz in DIRS.values())}
     for k, v in connect(fence, "spruce_fence", P, wall=False).items():
