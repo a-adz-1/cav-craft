@@ -1033,8 +1033,9 @@ def waterside(G, P):
             blocks[(x, int(w[z, x]) + 1, z)] = P("lily_pad")
     edge = land & ndimage.binary_dilation(water)
     zs, xs = np.nonzero(edge & (G["surface"] == 1))
+    taken = G.get("h_blocks", {})                       # garden fences and sheds by the water stay
     for z, x in zip(zs, xs):
-        if rng.random() < 0.35:
+        if rng.random() < 0.35 and (x, int(g[z, x]) + 1, z) not in taken:
             y = int(g[z, x]) + 1
             blocks[(x, y, z)] = P("tall_grass", half="lower")
             blocks[(x, y + 1, z)] = P("tall_grass", half="upper")

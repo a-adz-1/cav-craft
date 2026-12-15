@@ -861,3 +861,7 @@ Walked Church Street, Prospect Street, Bridge Street and lower Church Road in ga
 - extras(): rooms past 25 m2 get one more piece per 15 m2 against the walls, spaced apart (armchair, potted plant, bookcase, cupboard; bedrooms a desk and chest).
 - CAV_ROOMLOG=file logs each house's interior size, whether it split and a camera spot in the middle.
 - Checks as before: roads 0 drops, shops 167/167, doors 1 one-way, glass 3 faults.
+
+### Fences by the water (2026-12-15)
+- The two new glass faults were garden fences on a chunk edge whose arm pointed at waterside tall grass: the waterside stamp wrote grass over fence cells after the house builder, and trim_arms can't see across a chunk edge. Waterside grass now skips cells the house builder already filled.
+- Checks: roads 0 drops, shops 167/167, doors 1 one-way, glass 1 fault (the old countryside post at 4000,80,1748).
