@@ -42,6 +42,7 @@ FASCIAS = ["black_concrete", "blue_concrete", "green_concrete", "red_concrete", 
            "gray_concrete", "purple_concrete", "orange_concrete"]
 DOORS = ["oak_door", "spruce_door", "dark_oak_door", "birch_door", "jungle_door"]
 
+ROOMLOG = open(os.environ["CAV_ROOMLOG"], "w") if os.environ.get("CAV_ROOMLOG") else None   # debug: where each house's rooms are
 ROOFLOG = open(os.environ["CAV_ROOFLOG"], "w") if os.environ.get("CAV_ROOFLOG") else None   # debug: why each roof
 HOUSE_KINDS = {"house", "detached", "semidetached_house", "terrace", "bungalow", "residential", "yes",
                "cottage", "farm"}
@@ -204,6 +205,32 @@ def church_dress(P, blocks, inside, edge, x0, z0, fl, ground, bidcrop):
                 blocks.setdefault((x0 + x, int(ground[z, x]) + dy, z0 + z), P("light", level=15))
 
 
+def extras(P, blocks, inner, ok, wall_dir, wallside, taken, x0, z0, y, kinds):
+    """Bigger rooms get more against the walls: one piece per 15 m2 past 25, spaced apart, from kinds
+    ("armchair" is a single seat facing into the room)."""
+    n = min(len(kinds), max(0, (int(inner.sum()) - 25) // 15))
+    placed = set()
+    for a, c in wallside:
+        if n == 0:
+            break
+        if not ok(a, c) or any((a + i, c + j) in taken | placed for i in (-1, 0, 1) for j in (-1, 0, 1)):
+            continue
+        name = wall_dir(a, c)[0]
+        kind = kinds[len(placed)]
+        if kind == "armchair":
+            blk = P("spruce_stairs", facing=name, half="bottom", shape="straight")
+        elif kind == "desk":
+            blk = P("spruce_slab", type="top")
+        elif kind == "barrel":
+            blk = P("barrel", facing="up", open="false")
+        else:
+            blk = P(kind)
+        blocks.setdefault((x0 + c, y, z0 + a), blk)
+        placed.add((a, c))
+        n -= 1
+    taken |= placed
+
+
 def bedside(P, blocks, ok, taken, x0, z0, y, a, c, fa, fc, dx, dz, rug):
     """Beside a bed's head: a bedside cupboard with a lit candle; past its foot: a rug."""
     for s_ in (1, -1):
@@ -219,15 +246,17 @@ def bedside(P, blocks, ok, taken, x0, z0, y, a, c, fa, fc, dx, dz, rug):
             taken.add((ra, rc))
 
 
-def rooms(P, blocks, inner, edge, x0, z0, fl, ey, keep, hall, h, up=3):
+def rooms(P, blocks, inner, edge, x0, z0, fl, ey, keep, hall, h, up=3, split=True, back_fn=None):
     """Splits a house into a front room and a back room on each floor: a plastered wall across the middle
     of the long side with a doorway, kept off the stairs and the hall. The front (door side) is a lounge
     (sofa, rug, bookcase, light; upstairs a second bedroom), the back gets furnish()'s kitchen-diner and main
-    bedroom. Small or odd plans stay one room."""
+    bedroom. Small or odd plans stay one room. Big halves (50+ m2) split once more, so a big house has
+    four rooms a floor (the front pair both lounge-type: lounge and dining room, two more bedrooms)."""
+    back_fn = back_fn or furnish
     H, W = inner.shape
     zs, xs = np.nonzero(inner)
     if len(zs) < 30:
-        furnish(P, blocks, inner, edge, x0, z0, fl, ey, keep, h, up)
+        back_fn(P, blocks, inner, edge, x0, z0, fl, ey, keep, h, up)
         return False
     along_z = (zs.max() - zs.min()) >= (xs.max() - xs.min())    # cut across the long side
     pos = zs if along_z else xs
@@ -241,7 +270,7 @@ def rooms(P, blocks, inner, edge, x0, z0, fl, ey, keep, hall, h, up=3):
     side_a = inner & ((np.arange(H)[:, None] < m) if along_z else (np.arange(W)[None, :] < m))
     side_b = inner & ~side_a & ~line
     if len(wall_cells) < 3 or side_a.sum() < 12 or side_b.sum() < 12:
-        furnish(P, blocks, inner, edge, x0, z0, fl, ey, keep, h, up)
+        back_fn(P, blocks, inner, edge, x0, z0, fl, ey, keep, h, up)
         return False
     # the doorway: the wall cell nearest the middle of the line, unless the stairs or hall already open it
     gap = [] if len(wall_cells) < len(cells) else [cells[len(cells) // 2]]
@@ -256,10 +285,17 @@ def rooms(P, blocks, inner, edge, x0, z0, fl, ey, keep, hall, h, up=3):
     clear = set(near) | {(a, c) for a, c in cells}
     for a, c in gap:
         clear |= {(a + dz, c + dx) for dx, dz in DIRS.values()}
-    front = side_a if hall is not None and side_a[hall] else side_b
+    if hall is not None:
+        front = side_a if side_a[hall] else side_b
+    else:                                                  # no hall here: the lounge side takes the stairs, the kitchen needs the wall
+        front = side_a if sum(side_a[v] for v in keep if 0 <= v[0] < H and 0 <= v[1] < W) > sum(
+            side_b[v] for v in keep if 0 <= v[0] < H and 0 <= v[1] < W) else side_b
     back = side_b if front is side_a else side_a
-    furnish(P, blocks, back, edge | line, x0, z0, fl, ey, clear, h, up)
-    lounge(P, blocks, front, edge | line, x0, z0, fl, ey, clear, h, up)
+    for room, fn, h_ in ((back, back_fn, h), (front, lounge, h + 3)):
+        if split and room.sum() >= 50:
+            rooms(P, blocks, room, edge | line, x0, z0, fl, ey, clear, None, h_, up, False, fn)
+        else:
+            fn(P, blocks, room, edge | line, x0, z0, fl, ey, clear, h_, up)
     return True
 
 
@@ -304,6 +340,7 @@ def lounge(P, blocks, inner, edge, x0, z0, fl, ey, keep, h, up):
     if free:
         a, c = free[len(free) // 2]
         blocks.setdefault((x0 + c, fl + 2, z0 + a), P("lantern", hanging="true"))
+    extras(P, blocks, inner, ok, wall_dir, wallside, taken, x0, z0, fl + 1, ["armchair", "potted_azalea_bush", "bookshelf", "armchair"])
     if not up:
         return
     colour = ["white", "light_blue", "yellow", "lime", "orange", "purple"][h % 6]
@@ -325,6 +362,7 @@ def lounge(P, blocks, inner, edge, x0, z0, fl, ey, keep, h, up):
             blocks.setdefault((x0 + c, fl + 2 + up, z0 + a), P("barrel", facing=OPP[name], open="false"))
             taken.add((a, c))
             break
+    extras(P, blocks, inner, ok, wall_dir, wallside, taken, x0, z0, fl + 1 + up, ["desk", "potted_fern", "barrel"])
     if free and ey - fl >= 6:
         a, c = free[len(free) // 2]
         blocks.setdefault((x0 + c, fl + 2 + up, z0 + a), P("lantern", hanging="true"))
@@ -392,6 +430,9 @@ def furnish(P, blocks, inner, edge, x0, z0, fl, ey, stair_cells, h, up=3):
             blocks.setdefault((x0 + c, fl + 1 + up, z0 + a), P("bookshelf"))
             taken.add((a, c))
             break
+    if up:                                                  # the kitchen-diner, then the main bedroom
+        extras(P, blocks, inner, ok, wall_dir, wallside, taken, x0, z0, fl + 1, ["barrel", "potted_fern", "bookshelf", "barrel"])
+        extras(P, blocks, inner, ok, wall_dir, wallside, taken, x0, z0, fl + 1 + up, ["barrel", "desk", "potted_azalea_bush"])
     # a light hanging from each ceiling (first-floor planks at fl + 3, the next at fl + 6)
     rest = [v for v in free if v not in taken]
     if rest:
@@ -1300,8 +1341,12 @@ def prepare(G, P, layers, lidar, buildings):
             inner_, keep_, up_ = furn
             if hall:                                           # the hall inside the front door and the cell past it
                 keep_ = keep_ | {hall, (2 * hall[0] - (Z - z0), 2 * hall[1] - (X - x0))}
-            if rooms(P, blocks, inner_, edge, x0, z0, fl, ey, keep_, hall, h, up_):
+            two = rooms(P, blocks, inner_, edge, x0, z0, fl, ey, keep_, hall, h, up_)
+            if two:
                 stats["two_rooms"] = stats.get("two_rooms", 0) + 1
+            if ROOMLOG is not None:                           # debug: a camera spot in the middle of each house
+                a_, c_ = np.unravel_index(np.argmax(ndimage.distance_transform_cdt(inner_)), inner_.shape)
+                ROOMLOG.write(f"{b['id']}\t{kind}\t{int(inner_.sum())}\t{two}\t{x0 + c_}\t{z0 + a_}\t{fl}\t{up_}\n")
     # wings split off one big building (layers.split_big): a doorway through the wall between two of them
     # where their floors are level, so the inside joins up
     links = {}

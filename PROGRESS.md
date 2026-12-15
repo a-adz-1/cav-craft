@@ -854,3 +854,10 @@ Walked Church Street, Prospect Street, Bridge Street and lower Church Road in ga
 - Furnishing now waits until the front door is placed, so the hall inside it and the cell past it stay clear.
 - Checks as before: roads 0 drops, shops 167/167, doors 1 one-way, glass 3 faults. Photographed a terrace, a detached house and a bungalow from inside (rooms, doorway, sofa/rug, bookcase, dining table, lights); upstairs not photographed.
 - Looked upstairs (terrace and detached, 2026-12-15): bedrooms were bare and dark, as the upstairs light needed walls of 7 m+ (nearly all are 5.6 -> ey = fl + 6). Now every upstairs gets a ceiling light, and each bed a bedside cupboard (barrel) with a lit candle beside its head and a rug past its foot. Narrow terraces stay one room per floor (the stairs fill the middle). Checks as before.
+
+### Bigger houses get four rooms a floor (2026-12-15)
+- Looked inside semis (fine: kitchen, dining table, light, dividing wall, rug upstairs) and small terraces (2-3 blocks wide inside: rightly one room).
+- Big detached houses had two huge, bare rooms a floor. rooms() now splits a half of 50+ m2 once more (2262 houses): downstairs a kitchen-diner, a lounge, a sitting room and a stair hall; upstairs up to four bedrooms. With no hall in a half, the lounge-type room takes the stairs so the kitchen run fits.
+- extras(): rooms past 25 m2 get one more piece per 15 m2 against the walls, spaced apart (armchair, potted plant, bookcase, cupboard; bedrooms a desk and chest).
+- CAV_ROOMLOG=file logs each house's interior size, whether it split and a camera spot in the middle.
+- Checks as before: roads 0 drops, shops 167/167, doors 1 one-way, glass 3 faults.
