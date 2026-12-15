@@ -1560,6 +1560,7 @@ def front_paths(G, surface, bid):
     # houses set well back (a wide verge or a slip road in front): a pavement runs along the row ~8 m out from
     # the doors, joining each house to its neighbours, and the front paths stop at it
     SET_BACK, OUT = 14, 8
+    drive = G.setdefault("drive", np.zeros(surface.shape, np.int8))
     far = []
     for x, _, z in G.get("doorsteps", []):
         if 0 <= z < surface.shape[0] and 0 <= x < surface.shape[1]:
@@ -1606,6 +1607,7 @@ def front_paths(G, surface, bid):
             continue
         dz_, dx_ = (tz - z) / steps, (tx - x) / steps
         side = (-dx_, dz_)
+        cells = set()
         for off in (4, 5, 6):
             for k in range(steps + 1):
                 cz = int(round(z + dz_ * k + side[0] * off))
@@ -1614,7 +1616,17 @@ def front_paths(G, surface, bid):
                     break
                 if bid[cz, cx] or surface[cz, cx] not in (1, 7):
                     continue
-                surface[cz, cx] = 7
+                cells.add((cz, cx))
+        for a, c in list(cells):              # a slanting drive's rounding leaves holes: fill any with drive both sides
+            for da, dc in ((1, 0), (0, 1)):
+                h_ = (a + da, c + dc)
+                if (a + 2 * da, c + 2 * dc) in cells and h_ not in cells and 0 <= h_[0] < surface.shape[0] \
+                        and 0 <= h_[1] < surface.shape[1] and surface[h_] == 1 and not bid[h_]:
+                    cells.add(h_)
+        kind_ = 1 + (x * 31 + z * 17) % 3     # gravel, tarmac or block paving, house by house
+        for a, c in cells:
+            surface[a, c] = 7
+            drive[a, c] = kind_
         drives = G.setdefault("drives", [])
         drives.append((int(round(z + dz_ * (steps // 2) + side[0] * 5)), int(round(x + dx_ * (steps // 2) + side[1] * 5)),
                        abs(dx_) > abs(dz_)))

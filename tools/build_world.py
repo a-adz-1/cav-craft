@@ -54,6 +54,7 @@ FOOT_SLAB = P("polished_andesite_slab", type="bottom")
 STONE_SLAB = P("smooth_stone_slab", type="bottom")       # kerb on paved (town centre) pavements
 SUB = {"sand": SAND, "water": DIRT, "railway": GRAVEL, "rock": STONE}
 TOP_LUT = np.array([TOP[n] for n in SURFACE], np.int32)
+DRIVE_LUT = np.array([TOP["track"], GRAVEL, P("gray_concrete"), P("mud_bricks")], np.int32)
 SUB_LUT = np.array([SUB.get(n, DIRT) for n in SURFACE], np.int32)
 
 PLANTS = {
@@ -98,6 +99,8 @@ def make_chunk(cx, cz):
     sub = (Y >= g - 3) & (Y < g)
     b[:] = np.where(sub, SUB_LUT[s][None], b)
     b[:] = np.where(Y == g, TOP_LUT[s][None], b)
+    if "drive" in G:                                       # front drives: gravel, tarmac or block paving
+        b[:] = np.where((Y == g) & (s == SURFACE.index("track")), DRIVE_LUT[get("drive")][None], b)
     # road steps: a half slab on each road cell that sits a block below a road neighbour makes a ramp
     # (worked out for the whole world in ramp_cells, so steps across chunk borders get one too)
     zz, xx = np.nonzero(get("ramp", False))

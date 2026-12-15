@@ -879,3 +879,7 @@ Walked Church Street, Prospect Street, Bridge Street and lower Church Road in ga
 - Views from the road at six random spots: a row of houses with their gable ends to the street showed fronts with doors and number plaques but no windows. Windows follow one grid for the whole map (2 cells in every 5), so a 5-7 cell front can fall between them.
 - A front door with no window of its own house within 2-4 cells either side now gets one 2 cells to each side (where the wall is an outside wall, not a party wall or corner), on every storey.
 - Checks: roads 0 drops, shops 167/167, doors 1 one-way, glass 1 fault.
+
+### Driveways (2026-12-15)
+- Raised street views: drives were coarse dirt (the farm-track block) and slanting ones were ragged, H-shaped strips where the rounding skipped cells. Drives keep the track surface (dropped kerbs, gate piers, cars still find them) but a new drive layer gives each house gravel, tarmac (grey concrete) or buff block paving (mud bricks), and a hole with drive on both sides is filled.
+- Checks: roads 0 drops, shops 167/167, doors 1 one-way, glass 1 fault.
