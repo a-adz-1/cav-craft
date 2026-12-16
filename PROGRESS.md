@@ -911,3 +911,9 @@ Walked Church Street, Prospect Street, Bridge Street and lower Church Road in ga
   the town centre (where shops sit at an angle, not squared) 9 roofs changed and the two looked at closely have
   straighter bands and a neater valley, no roof changed kind. A slanting street of squared houses (1800-1880,
   2040-2110) has no change at all.
+
+- Spawn moved (user's choice) from a river wall under Caversham Bridge to the shopping centre: 3 m inside St Martins
+  Precinct from Church Street (3322, 40, 3414), facing south down the precinct between the shopfronts; level.dat
+  now carries a SpawnAngle (write_level_dat angle=). The credits sign follows the spawn. Only the downloadable world
+  is affected; the server's players keep their own spawn points. Checks: roads 0 drops, shops 167/167, doors 1
+  known, glass 1 known.

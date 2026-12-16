@@ -26,16 +26,14 @@ def setup(G, P, lidar):
         pad = [""] * ((4 - len(lines)) // 2)
         G["block_entities"].setdefault((x // 16, z // 16), []).append(
             lock.sign_entity(x, y, z, (pad + [l.replace('"', "'") for l in lines])[:4], *colour))
-    # spawn on the north bank at Caversham Bridge
-    br = [b for b in json.load(open("build/bridges.json")) if "Caversham Bridge" in (b["tags"].get("name"), b["tags"].get("bridge:name"))]
-    e, n = np.mean([p for b in br for p in b["pts"]], axis=0)
-    # nearest open grass to the bridge's north end, facing the river
-    bx, bz = xz(e, n)
-    ok = G["mask"] & (G["water"] == -999) & (G["building"] == 0) & (G["surface"] == 1)
-    zz, xx = np.nonzero(ok[bz - 120:bz, bx - 60:bx + 60])
-    i = np.argmin((zz - 120 + 25) ** 2 + (xx - 60) ** 2)
-    x, z = int(xx[i] + bx - 60), int(zz[i] + bz - 120)
+    # spawn in the shopping centre: just inside St Martins Precinct (an outline) from its Church Street (north)
+    # side, looking south down it between the shops
+    way = next(l for l in json.load(open("build/osm.json"))["lines"] if l["tags"].get("name") == "St Martins Precinct")
+    pts = np.array([xz(*p) for p in way["pts"]], float)
+    north = pts[pts[:, 1] <= pts[:, 1].min() + 1]
+    x, z = int(round(north[:, 0].mean())), int(round(north[:, 1].mean())) + 3
     G["spawn"] = (x, int(G["ground"][z, x]) + 1, z)
+    G["spawn_yaw"] = 0.0                                  # Minecraft yaw 0 = facing south
 
     bridge_setup(G, lidar)
     # bridge_setup raises some road: grade the roads again so those lifts ease in, before anything stands on them
