@@ -146,6 +146,9 @@ def plain_front(x, z):
 
 # shops whose real doors are known: (name, map point, {doors: where they are, plain: no shop window})
 SPECIAL = [
+    # Alto Lounge, 30-32A Church Street (Henley Standard, Nov 2026; the user's photo after the Dec 2026 refit):
+    # mustard-yellow window frames and fascia across both units; the wall between them is opened (houses.JOINS)
+    ("Alto Lounge", (3296, 3386), {"front": "yellow_terracotta", "fascia": "yellow_concrete", "r": 20}),
     # Fourbears Books, Prospect Street (the user's photo): white fascia, dark blue-grey shopfront, a library inside
     # It isn't on the map: placed by its number, 23, two doors up from no. 21 in the long row (an estimate).
     ("Fourbears Books", (3534, 3321), {"front": "cyan_terracotta", "fascia": "white_concrete",
@@ -496,7 +499,11 @@ def fit(G, P, blocks, inside, edge, bidcrop, x0, z0, fl, units, d_road, h, stats
 
 # shops the map doesn't have: (x, z, tags)
 EXTRA = [(3534, 3321, {"shop": "books", "name": "Fourbears Books"}),
-         (3395, 3433, {"shop": "supermarket", "name": "Waitrose"})]   # the street-face wing of the store
+         (3395, 3433, {"shop": "supermarket", "name": "Waitrose"}),   # the street-face wing of the store
+         # Alto Lounge took over no. 30 Church Street (the old Thames Hospice shop) next door; reopened 16 Dec 2026
+         (3290, 3388, {"amenity": "restaurant", "name": "Alto Lounge", "brand": "Lounges"})]
+# map points for businesses no longer in that ground-floor unit
+GONE = {"Asian Rose Massage"}   # its point is in no. 30, now Alto Lounge's
 
 
 def addr_key(t):
@@ -517,7 +524,7 @@ def units_by_building(osm, bid, buildings, E0, N1):
             addr.setdefault(addr_key(b["tags"]), []).append(i)
     for nd in osm["nodes"] + [{"tags": t_, "pt": (x_ + E0, N1 - z_)} for x_, z_, t_ in EXTRA]:
         t = nd["tags"]
-        if not (t.get("shop") or t.get("amenity") in SHOP_AMENITIES):
+        if not (t.get("shop") or t.get("amenity") in SHOP_AMENITIES) or t.get("name") in GONE:
             continue
         x, z = int(nd["pt"][0] - E0), int(N1 - nd["pt"][1])
         if not (0 <= z < Hh and 0 <= x < Ww):

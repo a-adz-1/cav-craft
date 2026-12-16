@@ -44,6 +44,8 @@ DOORS = ["oak_door", "spruce_door", "dark_oak_door", "birch_door", "jungle_door"
 
 ROOMLOG = open(os.environ["CAV_ROOMLOG"], "w") if os.environ.get("CAV_ROOMLOG") else None   # debug: where each house's rooms are
 ROOFLOG = open(os.environ["CAV_ROOFLOG"], "w") if os.environ.get("CAV_ROOFLOG") else None   # debug: why each roof
+# separate buildings that are one business inside: a wide doorway through the wall between them
+JOINS = {frozenset(("w968604071", "w140485408"))}   # Alto Lounge: no. 30 and 32-32a Church Street
 HOUSE_KINDS = {"house", "detached", "semidetached_house", "terrace", "bungalow", "residential", "yes",
                "cottage", "farm"}
 DEFAULT_STYLE = {"walls": ["red_brick", "red_brick", "white_render", "pebbledash", "buff_brick"],
@@ -1371,7 +1373,9 @@ def prepare(G, P, layers, lidar, buildings):
         a_, b_ = bid[:bid.shape[0] - dz, :bid.shape[1] - dx], bid[dz:, dx:]
         for z, x in zip(*np.nonzero((a_ != b_) & (a_ > 0) & (b_ > 0))):
             p, q = int(a_[z, x]), int(b_[z, x])
-            if "part" in buildings[p] and buildings[p]["id"] == buildings[q]["id"] and base[z, x] == base[z + dz, x + dx]:
+            joined = frozenset((buildings[p]["id"], buildings[q]["id"])) in JOINS
+            if (joined or "part" in buildings[p] and buildings[p]["id"] == buildings[q]["id"]) \
+                    and base[z, x] == base[z + dz, x + dx]:
                 links.setdefault((p, q, dz), []).append((z, x))
     for (p, q, dz), cells in links.items():
         dx = 1 - dz
@@ -1380,9 +1384,11 @@ def prepare(G, P, layers, lidar, buildings):
         if cells:
             z, x = cells[len(cells) // 2]
             fl = int(base[z, x])
-            for k in (-1, 0, 1, 2):
-                for y in (fl + 1, fl + 2):
-                    blocks[(x + k * dx, y, z + k * dz)] = P("air")
+            wide = (-1, 0, 1) if frozenset((buildings[p]["id"], buildings[q]["id"])) in JOINS else (0,)
+            for j in wide:                                   # along the wall
+                for k in (-1, 0, 1, 2):                      # through it, both buildings' walls
+                    for y in (fl + 1, fl + 2):
+                        blocks[(x + k * dx + j * dz, y, z + k * dz + j * dx)] = P("air")
     print("doorways between wings:", len(links))
     missed = [b_ for b_ in buildings[1:] if b_ and b_["id"] not in plaqued
               and (b_["tags"].get("addr:housenumber") or b_["tags"].get("addr:housename"))

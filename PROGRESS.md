@@ -922,3 +922,12 @@ Walked Church Street, Prospect Street, Bridge Street and lower Church Road in ga
   had no mapped furniture and read as an empty yard. features.precincts() puts, every 8 m on paving 3 m+ from any
   wall (so never in a shop door), in turn a bench pair back to back, a moss planter with a flowering azalea and a
   dark oak lamp post: 17 pieces. Checks: roads 0 drops, shops 167/167, doors 1 known, glass 1 known.
+
+- Alto Lounge (32-32A Church Street) has taken over no. 30 next door, the old Thames Hospice shop (Henley Standard,
+  Nov 2026: licence for 30-32A, new signage approved Nov 2025, reopened 16 Dec 2026 after a refit). No. 30
+  (w968604071) is now an Alto Lounge unit (shops.EXTRA) with tables, and its OSM point for Asian Rose Massage is
+  dropped (shops.GONE). Both units have mustard-yellow window frames and fascia (shops.SPECIAL, from the user's photo
+  of the new frontage). New houses.JOINS: separate buildings that are one business inside get a 3-wide doorway
+  through the wall between them where their floors are level; Alto's two rooms now join up. Not done: the pavement
+  tables behind barriers, the green tiles under the windows. Checks: roads 0 drops, shops 167/167, doors 1 known,
+  glass 1 known.
