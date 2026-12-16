@@ -53,6 +53,7 @@ def setup(G, P, lidar):
     animals(G, P)
     G["stamps"].append(furniture(G, P))
     G["stamps"].append(precincts(G, P))
+    G["stamps"].append(alto_terrace(G, P))
     G["stamps"].append(cars(G, P))
     G["stamps"].append(christchurch_mast(G, P))
     G["stamps"].append(churchyards(G, P))
@@ -940,6 +941,25 @@ def precincts(G, P):
             k += 1
             n += 1
     print("precinct furniture:", n)
+    return block_stamp(blocks)
+
+
+def alto_terrace(G, P):
+    """Alto Lounge's pavement seating, Church Street (the user's photo, Dec 2026): bistro tables with a chair
+    each side, behind a run of black screens along the kerb side with a gap opposite the door (x 3301)."""
+    blocks = {}
+    z = 3392                                              # one block out from the front, the row at the glass kept clear
+    for tx in (3296, 3305):
+        g = int(G["ground"][z, tx])
+        blocks[(tx, g + 1, z)] = P("dark_oak_fence")
+        blocks[(tx, g + 2, z)] = P("birch_pressure_plate")
+        blocks[(tx - 1, g + 1, z)] = P("birch_stairs", facing="west", half="bottom", shape="straight")
+        blocks[(tx + 1, g + 1, z)] = P("birch_stairs", facing="east", half="bottom", shape="straight")
+    run = [x for x in range(3294, 3308) if not 3299 <= x <= 3303]
+    for x in run:
+        g = int(G["ground"][3393, x])
+        blocks[(x, g + 1, 3393)] = P("black_stained_glass_pane", north="false", south="false",
+                                     east="true" if x + 1 in run else "false", west="true" if x - 1 in run else "false")
     return block_stamp(blocks)
 
 

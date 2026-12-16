@@ -931,3 +931,9 @@ Walked Church Street, Prospect Street, Bridge Street and lower Church Road in ga
   through the wall between them where their floors are level; Alto's two rooms now join up. Not done: the pavement
   tables behind barriers, the green tiles under the windows. Checks: roads 0 drops, shops 167/167, doors 1 known,
   glass 1 known.
+
+- Alto Lounge's pavement seating (features.alto_terrace, from the user's photo): two bistro tables (dark oak fence
+  with a birch pressure plate) with a birch-stair chair each side, one block out from the windows, and a run of
+  black glass-pane screens along the kerb side with a gap opposite the door. Checked by block slice; not seen in a
+  picture yet (the user's game was open). Checks: roads 0 drops, shops 167/167, doors 1 known, glass 1 known
+  (lone poles +2: the two table legs).
