@@ -917,3 +917,8 @@ Walked Church Street, Prospect Street, Bridge Street and lower Church Road in ga
   now carries a SpawnAngle (write_level_dat angle=). The credits sign follows the spawn. Only the downloadable world
   is affected; the server's players keep their own spawn points. Checks: roads 0 drops, shops 167/167, doors 1
   known, glass 1 known.
+
+- Pedestrian precincts (OSM highway=pedestrian areas: St Martins Precinct by the new spawn, and a riverside plaza)
+  had no mapped furniture and read as an empty yard. features.precincts() puts, every 8 m on paving 3 m+ from any
+  wall (so never in a shop door), in turn a bench pair back to back, a moss planter with a flowering azalea and a
+  dark oak lamp post: 17 pieces. Checks: roads 0 drops, shops 167/167, doors 1 known, glass 1 known.

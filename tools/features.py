@@ -52,6 +52,7 @@ def setup(G, P, lidar):
     moorings(G, P)
     animals(G, P)
     G["stamps"].append(furniture(G, P))
+    G["stamps"].append(precincts(G, P))
     G["stamps"].append(cars(G, P))
     G["stamps"].append(christchurch_mast(G, P))
     G["stamps"].append(churchyards(G, P))
@@ -899,6 +900,47 @@ def moorings(G, P, n=70):
         b["Type"] = kinds[k % len(kinds)]
         lock.add_entity(G, b)
     print("moored boats:", len(picks))
+
+
+# ---- pedestrian precincts: benches, planters and lamps down the middle -------------------------
+
+def precincts(G, P):
+    """Mapped pedestrian areas (St Martins Precinct, Meadway Precinct) have no furniture in OSM, so they read as
+    an empty yard. Every 8 m along a grid, on paving at least 3 m from any wall (clear of shop doors), in turn: a
+    bench pair back to back, a planter (moss with a flowering azalea) and a lamp post."""
+    from PIL import Image, ImageDraw
+    from scipy import ndimage
+    Hh, Ww = G["mask"].shape
+    blocks, n = {}, 0
+    walls = ndimage.distance_transform_cdt(G["building"] == 0, metric="chessboard")
+    for l in json.load(open("build/osm.json"))["lines"]:
+        t = l["tags"]
+        if t.get("highway") != "pedestrian" or t.get("area") != "yes":
+            continue
+        img = Image.new("L", (Ww, Hh), 0)
+        ImageDraw.Draw(img).polygon([xz(*p) for p in l["pts"]], fill=1)
+        ok = np.asarray(img).astype(bool) & G["mask"] & (G["water"] == -999) & (walls >= 3) \
+            & np.isin(G["surface"], (5, 9))                        # footway, paved
+        k = 0
+        for z, x in zip(*np.nonzero(ok)):
+            if x % 8 or z % 8 or not ok[z, x + 1] or not ok[z + 1, x]:
+                continue
+            g = int(G["ground"][z, x])
+            kind = k % 3
+            if kind == 0:                                          # two seats back to back
+                blocks[(x, g + 1, z)] = P("dark_oak_stairs", facing="south", half="bottom", shape="straight")
+                blocks[(x, g + 1, z + 1)] = P("dark_oak_stairs", facing="north", half="bottom", shape="straight")
+            elif kind == 1:
+                blocks[(x, g + 1, z)] = P("moss_block")
+                blocks[(x, g + 2, z)] = P("flowering_azalea")
+            else:
+                for dy in (1, 2, 3):
+                    blocks[(x, g + dy, z)] = P("dark_oak_fence")
+                blocks[(x, g + 4, z)] = P("lantern")
+            k += 1
+            n += 1
+    print("precinct furniture:", n)
+    return block_stamp(blocks)
 
 
 # ---- street furniture from OSM points ----------------------------------------------------------
