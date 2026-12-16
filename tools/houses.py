@@ -81,7 +81,8 @@ def fit_roof(rel, inside, edge, attached=None, force=None, ridge_pct=95, low=Fal
     region = inside | (attached if attached is not None else False)
     lab, _ = ndimage.label(region)
     region = lab == np.bincount(lab[inside]).argmax()
-    d_hip = ndimage.distance_transform_edt(np.pad(region, 1)) [1:-1, 1:-1]
+    # chessboard, not euclidean: an inside corner then gets a straight valley, not wavy circular bands
+    d_hip = ndimage.distance_transform_cdt(np.pad(region, 1), metric="chessboard")[1:-1, 1:-1].astype(float)
     zz, xx = np.nonzero(region)
     pts = np.stack([xx, zz], 1).astype(float)
     c = pts.mean(0)

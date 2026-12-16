@@ -901,3 +901,9 @@ Walked Church Street, Prospect Street, Bridge Street and lower Church Road in ga
 - Tried and dropped: smoothing the hip distance field on big outlines (over 400 cells) to calm the wavy roof bands on
   Priory Court (w140485405). In the game the bands were no smoother and the corners rounded off; undone and rebuilt.
   Random interiors, parks and public buildings were looked at too; nothing else needed fixing this round.
+
+- Hipped roofs measure each cell's distance to the eaves on the grid (chessboard) instead of in a straight line.
+  Straight-line distance bends into circles round an inside corner, so where a wing met the main range (Priory
+  Court's U, every L-shaped house) the roof stepped in wavy bands; now the valley is a clean diagonal and the bands
+  run straight. Rectangles are unchanged. Checked on the block data (the game was open, so no picture yet).
+  Checks: roads 0 drops, shops 167/167, doors 1 known, glass 1 known.
