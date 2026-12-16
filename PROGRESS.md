@@ -905,5 +905,9 @@ Walked Church Street, Prospect Street, Bridge Street and lower Church Road in ga
 - Hipped roofs measure each cell's distance to the eaves on the grid (chessboard) instead of in a straight line.
   Straight-line distance bends into circles round an inside corner, so where a wing met the main range (Priory
   Court's U, every L-shaped house) the roof stepped in wavy bands; now the valley is a clean diagonal and the bands
-  run straight. Rectangles are unchanged. Checked on the block data (the game was open, so no picture yet).
+  run straight. Grid-aligned rectangles are unchanged.
   Checks: roads 0 drops, shops 167/167, doors 1 known, glass 1 known.
+- Roof change checked in the game: Priory Court's join is straight steps; 6 L-shaped houses look the same as before; in
+  the town centre (where shops sit at an angle, not squared) 9 roofs changed and the two looked at closely have
+  straighter bands and a neater valley, no roof changed kind. A slanting street of squared houses (1800-1880,
+  2040-2110) has no change at all.
