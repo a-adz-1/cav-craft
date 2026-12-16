@@ -892,3 +892,8 @@ Walked Church Street, Prospect Street, Bridge Street and lower Church Road in ga
 - Front paths that slant to the road now pave the corner block at each step, so they join edge to edge instead of
   reading as a dotted line of single blocks across the lawn. Checks: roads 0 drops, shops 167/167, doors 1 known,
   glass 1 known.
+
+- Lone one-block bumps and pits in open ground (grass, fields, woods, cemeteries; LiDAR noise) are levelled to
+  their neighbours before anything is built: 3035 bumps and 2511 pits, so ridges no longer have single-block
+  notches and lawns no longer have single raised blocks. Checks: roads 0 drops, shops 167/167, doors 1 known,
+  glass 1 known.

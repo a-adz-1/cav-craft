@@ -286,6 +286,16 @@ def main():
     lidar = np.load("build/lidar.npz")
     buildings = json.load(open("build/buildings.json"))
     G.update(layers)
+    # lone one-block bumps and pits in open ground (LiDAR noise) are levelled to their neighbours
+    g = G["ground"]
+    soft = np.isin(G["surface"], [SURFACE.index(n) for n in
+                                  ("grass", "farmland", "allotment", "woodland", "scrub", "cemetery", "wetland")]) \
+        & (G["building"] == 0)
+    c, nb = g[1:-1, 1:-1], np.stack([g[:-2, 1:-1], g[2:, 1:-1], g[1:-1, :-2], g[1:-1, 2:]])
+    lo, hi = nb.min(0), nb.max(0)
+    s_ = soft[1:-1, 1:-1]
+    print("lone bumps/pits levelled:", int((s_ & (c > hi)).sum()), int((s_ & (c < lo)).sum()))
+    c[:] = np.where(s_ & (c > hi), hi, np.where(s_ & (c < lo), lo, c))
     import houses
     houses.prepare(G, P, layers, lidar, buildings)
     import features
