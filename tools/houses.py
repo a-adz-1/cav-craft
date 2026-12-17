@@ -729,8 +729,12 @@ def prepare(G, P, layers, lidar, buildings):
     plaqued = set()
     # shop names from OSM points (most shops are mapped as a point inside the building, not on the outline)
     shop_names = {}
+    import shops
     for nd in json.load(open("build/osm.json"))["nodes"]:
         tt = nd["tags"]
+        tt = shops.NOW.get(tt.get("name")) or shops.NOW.get(shops.addr_key(tt)) or tt   # changed hands since mapped
+        if tt.get("name") in shops.GONE:
+            continue
         if tt.get("name") and (tt.get("shop") or tt.get("amenity") in ("cafe", "restaurant", "fast_food", "pub", "bar",
                                                                     "bank", "pharmacy", "post_office", "dentist")):
             from box import E0 as _E0, N1 as _N1
@@ -973,7 +977,7 @@ def prepare(G, P, layers, lidar, buildings):
                 stats.setdefault("shopfronts", 0)
                 stats["shopfronts"] += 1
                 # the shop's real name on a sign on the fascia, facing the street
-                sname = t.get("name") or (shop_names.get(b["id"]) if not b.get("part") else None)
+                sname = (shops.NOW.get(t.get("name")) or t).get("name") or (shop_names.get(b["id"]) if not b.get("part") else None)
                 snum = num_text(t.get("addr:housenumber"))
                 if (sname or snum) and not (lm or {}).get("gables", {}).get("sign"):   # else it goes on the gable
                     fz, fx = np.argwhere(front)[len(np.argwhere(front)) // 2]

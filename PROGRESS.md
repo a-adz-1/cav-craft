@@ -937,3 +937,10 @@ Walked Church Street, Prospect Street, Bridge Street and lower Church Road in ga
   black glass-pane screens along the kerb side with a gap opposite the door. Checked by block slice; not seen in a
   picture yet (the user's game was open). Checks: roads 0 drops, shops 167/167, doors 1 known, glass 1 known
   (lone poles +2: the two table legs).
+
+- Shops that changed hands since the map was drawn (shops.NOW, by old name or by number and street; also used for
+  the fascia name in houses.py, and shops.GONE is honoured there too): 2A Prospect Street is Slowtime Mondays,
+  menswear, opened Oct 2026 in The Edit's old unit (Henley Standard); Berkshire Vapers (closed Nov 2025) is
+  Casa 35, a Mediterranean deli (B Radio, Nov 2026). Not done: The Edit moved to 57 Church Street, but the map
+  has no unit for 57 (the building is no. 59 with Cadeaux in it), so it isn't placed. Shop list confirms both
+  names; not looked at closely in a picture. Checks: roads 0 drops, shops 167/167, doors 1 known, glass 1 known.

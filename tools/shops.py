@@ -504,6 +504,14 @@ EXTRA = [(3534, 3321, {"shop": "books", "name": "Fourbears Books"}),
          (3290, 3388, {"amenity": "restaurant", "name": "Alto Lounge", "brand": "Lounges"})]
 # map points for businesses no longer in that ground-floor unit
 GONE = {"Asian Rose Massage"}   # its point is in no. 30, now Alto Lounge's
+# shops that have changed hands since the map was drawn: old name, or (number, street word), -> what is there now
+NOW = {
+    # Slowtime Mondays, menswear, opened Oct 2026 in The Edit's old unit (Henley Standard, rdg.today)
+    ("2a", "prospect"): {"shop": "clothes", "name": "Slowtime Mondays", "addr:housenumber": "2A",
+                         "addr:street": "Prospect Street"},
+    # Berkshire Vapers closed Nov 2025; Casa 35, a Mediterranean deli, takes the unit (B Radio, Nov 2026)
+    "Berkshire Vapers": {"shop": "deli", "name": "Casa 35"},
+}
 
 
 def addr_key(t):
@@ -524,6 +532,7 @@ def units_by_building(osm, bid, buildings, E0, N1):
             addr.setdefault(addr_key(b["tags"]), []).append(i)
     for nd in osm["nodes"] + [{"tags": t_, "pt": (x_ + E0, N1 - z_)} for x_, z_, t_ in EXTRA]:
         t = nd["tags"]
+        t = NOW.get(t.get("name")) or NOW.get(addr_key(t)) or t
         if not (t.get("shop") or t.get("amenity") in SHOP_AMENITIES) or t.get("name") in GONE:
             continue
         x, z = int(nd["pt"][0] - E0), int(N1 - nd["pt"][1])
@@ -542,7 +551,7 @@ def units_by_building(osm, bid, buildings, E0, N1):
     tagged = [i for i, b in enumerate(buildings) if i and b and not b.get("part") and
               (b["tags"].get("shop") or b["tags"].get("amenity") in SHOP_AMENITIES)]
     for i, (cz, cx) in zip(tagged, ndimage.center_of_mass(bid > 0, bid, tagged) if tagged else []):
-        t = buildings[i]["tags"]
+        t = NOW.get(buildings[i]["tags"].get("name")) or buildings[i]["tags"]
         if cz == cz and not any(u[2].get("name") == t.get("name") for u in out.get(i, [])):
             out.setdefault(i, []).append((int(cx), int(cz), t))
     return out
