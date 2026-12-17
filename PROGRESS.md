@@ -944,3 +944,16 @@ Walked Church Street, Prospect Street, Bridge Street and lower Church Road in ga
   Casa 35, a Mediterranean deli (B Radio, Nov 2026). Not done: The Edit moved to 57 Church Street, but the map
   has no unit for 57 (the building is no. 59 with Cadeaux in it), so it isn't placed. Shop list confirms both
   names; not looked at closely in a picture. Checks: roads 0 drops, shops 167/167, doors 1 known, glass 1 known.
+
+- Checked, nothing changed (2026-12-17):
+  - Lone poles (35,997): almost all meant. Spruce fence under a pressure plate = indoor table legs (8.1k); dark oak
+    fence columns = lamp posts (8.2k); cobblestone/stone brick/andesite walls standing alone on grass east of
+    x 4500 = cemetery headstones; brick wall singles = gate piers.
+  - Vacant units in Caversham: 15 Bridge Street is still advertised to let (LoopNet); no news found for the Hemdean
+    Road ones or the Church Street one at 3331,3430, so they stay vacant.
+  - The two standing faults: the one-way door (3345,40,3377) is a tiny outbuilding off Church Road whose door
+    faces a neighbour's brick wall; the glass fault (4000,80,1748) is a field fence end with an arm pointing at air.
+    Both left.
+  - eye_view (offline) raised views of the Emmer Green, Henley Road, Caversham Park Village, Fox and Hounds and
+    Bridge Street parades while the user's game was open: nothing clearly broken, but too coarse to judge
+    shopfronts; to look at again in game.
