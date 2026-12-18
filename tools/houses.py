@@ -1768,6 +1768,10 @@ def garden_fences(G, P, bid, surface, buildings, d, iz, ix, road, front=()):
     split[:, :-1] |= near[:, :-1] != near[:, 1:]
     split[:-1, :] |= near[:-1, :] != near[1:, :]
     cells = ok & split
+    for z, x in zip(*np.nonzero(cells)):     # a house across the road isn't this garden's (verges at junctions)
+        t = np.linspace(0, 1, int(d[z, x]) + 2)
+        if road[np.rint(z + (iz[z, x] - z) * t).astype(int), np.rint(x + (ix[z, x] - x) * t).astype(int)].any():
+            cells[z, x] = False
     ground = G["ground"]
     blocks = G["h_blocks"]
     fence = {}

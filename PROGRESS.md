@@ -968,3 +968,5 @@ Walked Church Street, Prospect Street, Bridge Street and lower Church Road in ga
   NVRM "can't alloc VA space for mapping" (out of BAR1 space). An app of the user's (opensquelch's WebKit view)
   holds 4.3 GB of video memory. Needs a reboot or that app restarted; not touched. The parade tour waits for it.
 - Checks: roads 0 drops, shops 168/168, doors 1 known, glass 1 known.
+
+- 2026-12-18: In-game parade tour (GPU mapping space freed): Church Street (The Edit, behind the Christmas tree), Emmer Green parade and corner, Henley Road Co-op, Caversham Park, Prospect Street. One fault: a "#" grid of garden fences on the Kidmore End Road / Grove Road verge, from houses across the road. Garden fences now drop a cell whose straight line to its nearest house crosses a road. Garden fence blocks 247k -> 238k; corner shot clean. Checks: roads 0, shops 168/168, doors 1 one-way (known), glass 1 (known).
