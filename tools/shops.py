@@ -146,6 +146,8 @@ def plain_front(x, z):
 
 # shops whose real doors are known: (name, map point, {doors: where they are, plain: no shop window})
 SPECIAL = [
+    # The Edit, 57 Church Street (estimated unit, see EXTRA): its door on the Church Street front, not round the side
+    ("The Edit", (3436, 3431), {"force_doors": [(3433, 3429, "north")], "r": 10, "extent": (3430, 3428, 3440, 3443)}),
     # Alto Lounge, 30-32A Church Street (Henley Standard, Nov 2026; the user's photo after the Dec 2026 refit):
     # mustard-yellow window frames and fascia across both units; the wall between them is opened (houses.JOINS)
     ("Alto Lounge", (3296, 3386), {"front": "yellow_terracotta", "fascia": "yellow_concrete", "r": 20}),
@@ -501,7 +503,11 @@ def fit(G, P, blocks, inside, edge, bidcrop, x0, z0, fl, units, d_road, h, stats
 EXTRA = [(3534, 3321, {"shop": "books", "name": "Fourbears Books"}),
          (3395, 3433, {"shop": "supermarket", "name": "Waitrose"}),   # the street-face wing of the store
          # Alto Lounge took over no. 30 Church Street (the old Thames Hospice shop) next door; reopened 16 Dec 2026
-         (3290, 3388, {"amenity": "restaurant", "name": "Alto Lounge", "brand": "Lounges"})]
+         (3290, 3388, {"amenity": "restaurant", "name": "Alto Lounge", "brand": "Lounges"}),
+         # The Edit, womenswear, moved from 2A Prospect Street to 57 Church Street in 2026 (its own site). The map
+         # has no unit for 57: estimated as the east half of the 20 m frontage Cadeaux had to itself (odd numbers
+         # rise eastward here: Waitrose is 51, the office at 59 is just east)
+         (3436, 3431, {"shop": "clothes", "name": "The Edit", "addr:housenumber": "57", "addr:street": "Church Street"})]
 # map points for businesses no longer in that ground-floor unit
 GONE = {"Asian Rose Massage"}   # its point is in no. 30, now Alto Lounge's
 # shops that have changed hands since the map was drawn: old name, or (number, street word), -> what is there now

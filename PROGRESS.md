@@ -957,3 +957,14 @@ Walked Church Street, Prospect Street, Bridge Street and lower Church Road in ga
   - eye_view (offline) raised views of the Emmer Green, Henley Road, Caversham Park Village, Fox and Hounds and
     Bridge Street parades while the user's game was open: nothing clearly broken, but too coarse to judge
     shopfronts; to look at again in game.
+
+- The Edit, womenswear, has moved to 57 Church Street (its own site, theeditshop.co.uk). The map has no unit for
+  57: the building (w162472511, tagged 59) had Cadeaux alone across its 20 m Church Street frontage, and odd numbers
+  rise eastward here (Waitrose 51, the office at 59 just east), so The Edit is estimated as the east half
+  (shops.EXTRA at 3436,3431), kept to the Church Street block ("extent") with its door forced on that front at
+  3433,3429. Cadeaux keeps the west half. First try fitted it out in the back wing, unreachable from the door
+  (shop check caught it). Checked by block slice and shop check; no in-game picture.
+- In-game pictures are blocked: gamescope fails "vkCreateDevice failed (VkResult: -3)" and the kernel log shows
+  NVRM "can't alloc VA space for mapping" (out of BAR1 space). An app of the user's (opensquelch's WebKit view)
+  holds 4.3 GB of video memory. Needs a reboot or that app restarted; not touched. The parade tour waits for it.
+- Checks: roads 0 drops, shops 168/168, doors 1 known, glass 1 known.
