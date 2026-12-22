@@ -1449,6 +1449,11 @@ def prepare(G, P, layers, lidar, buildings):
         same = np.roll(bid, sh, ax) == bid
         lo = np.where(same & (bid > 0), np.minimum(lo, np.roll(roofY, sh, ax).astype(np.int32) + 1), lo)
     lo = np.minimum(lo, roofY)
+    # a lone top tile (every neighbour lower) would only touch them at its edges: fill one under it
+    nbmax = np.full(roofY.shape, -999, np.int32)
+    for ax, sh in ((0, 1), (0, -1), (1, 1), (1, -1)):
+        nbmax = np.where(np.roll(bid, sh, ax) == bid, np.maximum(nbmax, np.roll(roofY, sh, ax).astype(np.int32)), nbmax)
+    lo = np.where((bid > 0) & (nbmax > -999) & (nbmax < roofY), np.minimum(lo, roofY.astype(np.int32) - 1), lo)
     # windows only in outside walls: a wall cell with one side open to the garden (not a party wall, not the wall
     # between a house and its extension, not a stepped corner), 2 wide with 3 of wall between, like real houses
     diff = sum((np.roll(bid, s, a) != bid).astype(np.int8) for a in (0, 1) for s in (1, -1))
